@@ -148,6 +148,17 @@ El repositorio GitHub contiene los archivos JSON con el estado de cada objeto SA
 | `objectReleaseInfo_PCE2023_3.json` | S/4HANA PCE 2023 FPS03 | `...src/objectReleaseInfo_PCE2023_3.json` |
 | `objectClassifications_SAP.json` | Nuevo formato (Note 3565942) | `...src/objectClassifications_SAP.json` |
 
+### Copias locales en esta skill (`references/`, descargadas del repositorio oficial el 31-oct-2026)
+
+| Archivo | Uso | Entradas |
+|---------|-----|----------|
+| `objectReleaseInfo_PCELatest.json` | **S/4HANA on-premise / Private Edition** — el que corresponde a la mayoría de los proyectos | 45.148 |
+| `objectReleaseInfoLatest.json` | SAP Cloud ERP (pública) | 37.030 |
+| `objectClassifications_SAP.json` | Clasificación clean core: `classicAPI` (B), `internalAPI` (C con sucesora), `noAPI` (D) | 8.601 |
+| `objectClassifications.json` | Formato anterior; ya no existe en el repositorio oficial. No usar | — |
+
+Para buscar un objeto: campo `objectKey` (nombre) + `tadirObject` (tipo); la sucesora está en `successors[]`. Son una **foto**: SAP los actualiza con cada release/feature pack, y se renuevan con esta skill (Skills → Actualizar Skills). ABIX las usa en `/validar todo` para dar a cada hallazgo ATC su nivel A-D y su sucesora.
+
 ### Estados de un objeto en el repositorio
 
 | Estado | Nivel resultante | ATC |
