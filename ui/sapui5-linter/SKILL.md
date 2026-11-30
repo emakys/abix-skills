@@ -8,6 +8,7 @@ description: >-
   típicas: «correr el ui5 linter», «APIs deprecadas en mi app», «preparar la app para UI5 2.0».
 license: GPL-3.0
 metadata:
+  abix_modifications: "Modificado por ABIX Studio (desde 2026-08): descripción en español en el frontmatter y secciones marcadas ABIX. Distribuido bajo GPL-3.0 (ver LICENSE)."
   maintainer: "Eduard Jiglau"
   maintainer_email: "hello@sap-ai-skills.com"
   website: "https://sap-ai-skills.com"

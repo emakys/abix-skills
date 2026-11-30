@@ -9,6 +9,7 @@ description: >-
   contenedor HDI», «conectar hana-cli a HANA Cloud».
 license: GPL-3.0
 metadata:
+  abix_modifications: "Modificado por ABIX Studio (desde 2026-08): descripción en español en el frontmatter y secciones marcadas ABIX. Distribuido bajo GPL-3.0 (ver LICENSE)."
   maintainer: "Eduard Jiglau"
   maintainer_email: "hello@sap-ai-skills.com"
   website: "https://sap-ai-skills.com"
