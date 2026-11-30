@@ -9,7 +9,7 @@ tejer una respuesta única que además aplique metodología, defensa de Clean Co
 
 | Skill id | Módulo | Enruta cuando el tema es… |
 |---|---|---|
-| `sap-fi-accounting` | FI | GL, AP, AR, activos fijos, bancos, impuestos, pagos, cierre, estados financieros, ACDOCA |
+| `sap-fi-accounting` | FI | GL, AP, AR, activos fijos, bancos, impuestos, pagos, cierre, estados financieros, ACDOCA (S/4) o BSEG (ECC) |
 | `sap-co-controlling` | CO | centros de costo/beneficio, órdenes internas, CO-PA / margin analysis, costeo de producto, liquidación |
 | `sap-mm-procurement` | MM | compras, P2P, pedidos, solicitudes, inventario, verificación de facturas, material, liberación |
 | `sap-sd-sales` | SD | ventas, O2C, pedido de venta, fijación de precios, entrega, facturación, crédito, ATP |
@@ -29,7 +29,7 @@ Advisor es ver el bosque que cada super skill, sola, no ve.
 
 Antes de cerrar cualquier requerimiento, verifica los efectos cruzados:
 
-- **FI ↔ CO** — Universal Journal (ACDOCA): un hecho CO impacta FI en tiempo real.
+- **FI ↔ CO** — en S/4HANA, Universal Journal (ACDOCA): un hecho CO impacta FI en tiempo real. En ECC, FI (BSEG) y CO (COEP) son tablas separadas: con el nuevo libro mayor (FAGLFLEXA) la integración CO→FI es en tiempo real; con el clásico, por el ledger de conciliación.
 - **MM → FI** — valoración y determinación de cuentas (OBYC), GR/IR.
 - **MM → CO** — consumos y compromisos contra centros de costo / órdenes.
 - **SD → FI** — la facturación genera el documento contable (VKOA).

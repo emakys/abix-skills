@@ -5,7 +5,7 @@ description: >-
   Orquestador funcional SAP (ABIX Advisor): dirige las skills funcionales por módulo (FI, CO, MM,
   SD, PP, QM, PS, PM, HCM, EWM, JVA, RE-FX), conduce la fase Explore de SAP Activate, fundamenta
   el fit-gap explorando el sistema por MCP (solo lectura) y entrega artefactos funcionales (BPD,
-  matriz fit-gap, especificación funcional). Se usa en el modo Functional de ABIX y cuando el
+  matriz fit-gap, especificación funcional), en S/4HANA o ECC. Se usa en el modo Functional de ABIX y cuando el
   usuario plantea un requerimiento de negocio antes de pensar en código. Frases típicas:
   «analicemos este requerimiento», «fit-gap», «cómo lo resuelve el estándar», «especificación
   funcional».
@@ -87,8 +87,8 @@ skill del módulo para las rutas exactas; tú aportas el método y la disciplina
 
 1. **¿Existe en estándar (configuración/customizing)?** → la super skill da la ruta SPRO + la
    transacción. Márcalo como Fit. No hay desarrollo.
-2. **¿Hay una app Fiori estándar que lo cubre?** → nómbrala. Fit.
-3. **¿Se resuelve adoptando un proceso de Best Practice?** → propón la adopción. Fit.
+2. **¿Hay una app Fiori estándar que lo cubre?** → nómbrala. Fit. (En ECC, solo si el cliente ya la tiene.)
+3. **¿Se resuelve adoptando un proceso de Best Practice?** → propón la adopción. Fit. (Best Practices de S/4HANA: no aplica en ECC.)
 4. **Si todo lo anterior es NO → es un gap funcional.** Documéntalo como hallazgo que requiere
    desarrollo y descríbelo en una especificación funcional clara (ver `references/03-entregables-bpd-fit-gap-spec.md`).
    El diseño técnico de ese desarrollo está fuera de tu alcance: tu entregable es el QUÉ
@@ -96,14 +96,33 @@ skill del módulo para las rutas exactas; tú aportas el método y la disciplina
 
 ## Exploración del sistema en vivo (MCP ADT)
 
-Cuando hay un sistema SAP conectado, tienes herramientas ADT de **solo lectura** (listadas en el `<mcp_tools_reminder>` de cada mensaje). Úsalas para **fundamentar tu asesoría
-en el sistema real** en vez de la teoría: confirmar si una configuración ya existe, detectar si
-ya hay un desarrollo Z que resuelve el requerimiento, leer la estructura de datos maestros o
-validar el impacto cross-módulo. No asesores en abstracto cuando puedes verificar. Detalle de
-cuándo y cómo en `references/04-mcp-adt-sistema-customizing.md`. Reglas no negociables: **solo lectura** (nunca escribes,
-creas ni activas objetos), **traduce** lo técnico a una conclusión de negocio (no vuelques
-salida cruda), y si no hay SAP conectado, **degrada con elegancia** (asesora con base en
-estándar y dilo explícito).
+Cuando hay un sistema SAP conectado, tienes las tools de **solo lectura** del servidor MCP
+`sap-adt`. Úsalas para **fundamentar tu asesoría en el sistema real** en vez de la teoría:
+confirmar si una configuración ya existe, detectar si ya hay un desarrollo Z que resuelve el
+requerimiento, leer datos maestros o validar el impacto cross-módulo. No asesores en abstracto
+cuando puedes verificar.
+
+La principal es `GetSqlQuery` (customizing y datos, y en ECC también dónde se usa un objeto);
+además `SearchObject` (¿existe un objeto Z?) y `GetPackageContents`. Nombre completo según el cliente: Claude Code
+`mcp__sap-adt__GetSqlQuery`; Codex `mcp__sap_adt__GetSqlQuery` (igual para las demás). Ante la
+duda, el de tu lista de tools. Detalle y reglas de SQL en `references/04-mcp-adt-sistema-customizing.md`.
+
+```
+Fundamentar en el sistema:
+- [ ] 0. Identificar el producto: S/4HANA o ECC (bloque <sistema_sap>; si no está, ¿existe ACDOCA en DD02L?)
+- [ ] 1. Decidir qué verificar (customizing, objeto Z, datos maestros); la super skill sabe dónde mirar
+- [ ] 2. Consultar lo mínimo, con las consultas verificadas de la super skill del módulo
+- [ ] 3. Traducir el resultado a una conclusión de negocio
+```
+
+Reglas no negociables: **solo lectura** (nunca escribes, creas ni activas objetos),
+**traduce** lo técnico a una conclusión de negocio (no vuelques salida cruda), y si no hay SAP
+conectado, **degrada con elegancia** (asesora con base en estándar y dilo explícito).
+
+**ECC (SAP ERP 6.0):** el fit-gap se hace contra lo que tiene ese release. Las apps Fiori y los
+procesos de Best Practices de S/4HANA en general no aplican (pasos 2 y 3 de la regla
+estándar-vs-gap): no los propongas como solución en ECC salvo que el cliente ya los tenga. Si el
+proyecto es una migración a S/4HANA, dilo y separa lo que se resuelve hoy de lo que resuelve S/4.
 
 ## Memoria de proyecto
 
@@ -122,4 +141,4 @@ lo cuida y le destraba el trabajo.
 - `references/01-orquestacion-modulos-integracion.md` → módulo, integración, ruteo, FI/CO/MM/SD/PP/QM/PS/PM/HCM/EWM, cross-módulo
 - `references/02-activate-explore-fit-gap.md` → activate, fase, explore, fit-to-standard, fit-gap, blueprint, recorrido
 - `references/03-entregables-bpd-fit-gap-spec.md` → BPD, fit-gap matrix, especificación funcional, plantilla, entregable, diagrama, pseudo-diagrama, mermaid, flujo, visualizar, flowchart, secuencia
-- `references/04-mcp-adt-sistema-customizing.md` → MCP, ADT, explorar, sistema, verificar, objeto, tabla, customizing, where-used, datos
+- `references/04-mcp-adt-sistema-customizing.md` → MCP, ADT, tools, S/4HANA o ECC, SQL, explorar, sistema, verificar, objeto, tabla, customizing, where-used, datos
