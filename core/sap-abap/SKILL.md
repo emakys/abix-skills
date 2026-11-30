@@ -46,7 +46,8 @@ Con SAP conectado, lo que el código va a usar se verifica en el sistema, no se 
 - **Vista o tabla SAP en un objeto ABAP Cloud** (versión de lenguaje `5`, o `2` en Key User): debe estar liberada. Consulta `ARS_W_API_STATE` (`RELEASE_STATE = 'RELEASED'`, contrato `C1`); sin fila = no liberada; con `SUCCESSOR_OBJECT_NAME` = usa ese sucesor. Procedimiento completo y casos reales en la skill `sap-clean-core`, sección 0. Ejemplos: `TCURX` → `I_CURRENCY`, `BSEG` → `I_OPERATIONALACCTGDOCITEM`, `I_TAXITEM` → `I_OPERATIONALACCTGDOCTAXITEM`.
 - **Versión de lenguaje de una clase:** `SELECT UCCHECK FROM PROGDIR WHERE NAME LIKE 'ZCL_X=%CP' AND STATE = 'A'` (vacío/`X` = Standard ABAP, `5` = ABAP Cloud, `2` = Key User).
 
-El SQL libre de ADT no acepta líneas de más de 255 caracteres: deja espacios dentro de las listas `IN ( … )`.
+SQL libre de ADT (`GetSqlQuery`): la consulta en **una sola línea** de 255 caracteres como máximo (en ECC 7.50
+las líneas se unen sin espacio y falla), con alias `A~CAMPO` (no `A.CAMPO`) y espacios dentro de las listas `IN ( … )`.
 <!-- /ABIX -->
 
 ## Version Compatibility

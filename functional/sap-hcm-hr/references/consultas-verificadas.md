@@ -8,6 +8,10 @@ tabla se escribe `A~CAMPO` (`A.CAMPO` corta la sentencia) y no acepta líneas de
 
 Son datos personales: traer solo los campos necesarios.
 
+Cada consulta va en UNA sola línea de 200 caracteres como máximo, contando los valores ya reemplazados: en ECC (SAP_BASIS 7.50) el SQL libre
+de ADT une las líneas sin espacio (`FROM DD02L` + `WHERE` → `DD02LWHERE`) y una línea más larga falla;
+en S/4HANA el mismo formato funciona.
+
 ## Contenido
 - Asignación y estado vigentes
 - Medidas
@@ -18,15 +22,11 @@ Son datos personales: traer solo los campos necesarios.
 ## Asignación y estado vigentes
 
 ```sql
-SELECT PERNR, BEGDA, ENDDA, BUKRS, WERKS, BTRTL, PERSG, PERSK, ABKRS, KOSTL, ORGEH, PLANS
-  FROM PA0001
- WHERE PERNR = '{numero_personal}' AND BEGDA <= '{fecha}' AND ENDDA >= '{fecha}'
+SELECT PERNR, BEGDA, ENDDA, BUKRS, WERKS, BTRTL, PERSG, PERSK, ABKRS, KOSTL, ORGEH, PLANS FROM PA0001 WHERE PERNR = '{numero_personal}' AND BEGDA <= '{fecha}' AND ENDDA >= '{fecha}'
 ```
 
 ```sql
-SELECT PERNR, BEGDA, ENDDA, MASSN, MASSG, STAT2
-  FROM PA0000
- WHERE PERNR = '{numero_personal}' AND BEGDA <= '{fecha}' AND ENDDA >= '{fecha}'
+SELECT PERNR, BEGDA, ENDDA, MASSN, MASSG, STAT2 FROM PA0000 WHERE PERNR = '{numero_personal}' AND BEGDA <= '{fecha}' AND ENDDA >= '{fecha}'
 ```
 
 ## Medidas
@@ -34,10 +34,7 @@ SELECT PERNR, BEGDA, ENDDA, MASSN, MASSG, STAT2
 Historial de medidas con su texto:
 
 ```sql
-SELECT A~BEGDA, A~ENDDA, A~MASSN, B~MNTXT, A~MASSG, A~STAT2
-  FROM PA0000 AS A INNER JOIN T529T AS B ON B~MASSN = A~MASSN
- WHERE A~PERNR = '{numero_personal}' AND B~SPRSL = '{idioma}'
- ORDER BY A~BEGDA
+SELECT A~BEGDA, A~ENDDA, A~MASSN, B~MNTXT, A~MASSG, A~STAT2 FROM PA0000 AS A INNER JOIN T529T AS B ON B~MASSN = A~MASSN WHERE A~PERNR = '{numero_personal}' AND B~SPRSL = '{idioma}' ORDER BY A~BEGDA
 ```
 
 ## Estructura organizativa
@@ -45,18 +42,17 @@ SELECT A~BEGDA, A~ENDDA, A~MASSN, B~MNTXT, A~MASSG, A~STAT2
 Unidad organizativa y sus posiciones (relación `B 003`):
 
 ```sql
-SELECT A~OBJID, A~STEXT, B~RSIGN, B~RELAT, B~SCLAS, B~SOBID
-  FROM HRP1000 AS A INNER JOIN HRP1001 AS B ON B~PLVAR = A~PLVAR AND B~OTYPE = A~OTYPE AND B~OBJID = A~OBJID
- WHERE A~PLVAR = '01' AND A~OTYPE = 'O' AND A~OBJID = '{unidad}' AND A~ENDDA >= '{fecha}' AND B~ENDDA >= '{fecha}'
+SELECT RSIGN, RELAT, SCLAS, SOBID, BEGDA, ENDDA FROM HRP1001 WHERE PLVAR = '01' AND OTYPE = 'O' AND OBJID = '{unidad}' AND ENDDA >= '{fecha}'
+```
+
+```sql
+SELECT STEXT FROM HRP1000 WHERE PLVAR = '01' AND OTYPE = 'O' AND OBJID = '{unidad}' AND ENDDA >= '{fecha}' AND LANGU = '{idioma}'
 ```
 
 ## Nómina
 
 ```sql
-SELECT SEQNR, ABKRS, FPPER, INPER, FPBEG, FPEND, PAYDT, SRTZA, VOID
-  FROM HRPY_RGDIR
- WHERE PERNR = '{numero_personal}'
- ORDER BY SEQNR DESCENDING
+SELECT SEQNR, ABKRS, FPPER, INPER, FPBEG, FPEND, PAYDT, SRTZA, VOID FROM HRPY_RGDIR WHERE PERNR = '{numero_personal}' ORDER BY SEQNR DESCENDING
 ```
 
 ## Customizing por país
