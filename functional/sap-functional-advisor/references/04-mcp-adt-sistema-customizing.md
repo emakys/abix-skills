@@ -31,9 +31,10 @@ Nombre completo de cada tool según el cliente: Claude Code `mcp__sap-adt__<Tool
 | Saber si ya existe un objeto Z | `SearchObject` | `object_name` (admite `Z*`), `object_type` opcional |
 | Qué hay en un paquete Z | `GetPackageContents` | `package_name` |
 | Ver dónde se usa un objeto (S/4HANA) | `GetWhereUsed` | `object_name`, `object_type` (`class`, `table`, `program`…) |
+| Ampliaciones de un objeto estándar (S/4HANA) | `GetEnhancements` | `object_name`, `object_type` (`program`…) |
 
-En ECC, `GetWhereUsed`, `GetTransaction` y `GetEnhancements` fallan o no están implementadas.
-Usa SQL, que vale en los dos sistemas:
+En ECC, `GetWhereUsed` y `GetEnhancements` fallan; `GetTransaction` responde "Not implemented"
+en los dos sistemas. Usa SQL, que vale en ambos:
 
 ```sql
 SELECT TCODE, PGMNA, DYPNO FROM TSTC WHERE TCODE = '{transaccion}'
