@@ -4,7 +4,7 @@ name: sap-btp-master-data-integration
 description: >-
   SAP Master Data Integration (MDI) en BTP: tenants, conexión de aplicaciones (S/4HANA,
   SuccessFactors, Ariba, Fieldglass), modelos de distribución, One Domain Model, APIs SOAP de
-  business partner y troubleshooting de replicación de datos maestros. Úsala al configurar o
+  business partner y troubleshooting de replicación de datos maestros. Se usa al configurar o
   diagnosticar la distribución de datos maestros vía MDI. Frases típicas: «replicar business
   partners con MDI», «distribution model».
 license: GPL-3.0

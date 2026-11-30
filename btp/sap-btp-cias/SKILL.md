@@ -3,8 +3,8 @@ name: sap-btp-cias
 # ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
 description: >-
   SAP Cloud Integration Automation Service (CIAS): suscripción, destinos, roles, planificación de
-  escenarios de integración guiados, tareas en My Inbox y monitoreo. Úsala cuando se usa CIAS para
-  integrar productos SAP (S/4HANA, SuccessFactors, IBP, servicios BTP). Frases típicas:
+  escenarios de integración guiados, tareas en My Inbox y monitoreo. Se usa cuando se usa CIAS
+  para integrar productos SAP (S/4HANA, SuccessFactors, IBP, servicios BTP). Frases típicas:
   «configurar CIAS», «escenario guiado de integración», «rol CIASIntegrationAdministrator».
 license: GPL-3.0
 metadata:

@@ -4,7 +4,7 @@ name: sap-btp-job-scheduling
 description: >-
   SAP BTP Job Scheduling Service: creación y gestión de jobs, tipos de schedule (cron,
   recurrentes, una vez), API REST, OAuth con XSUAA, tareas de Cloud Foundry, Kyma, multitenancy y
-  monitoreo con Cloud ALM. Úsala al programar ejecuciones periódicas de aplicaciones en BTP.
+  monitoreo con Cloud ALM. Se usa al programar ejecuciones periódicas de aplicaciones en BTP.
   Frases típicas: «programar un job en BTP», «jobscheduler cron», «cf task programada».
 license: GPL-3.0
 metadata:

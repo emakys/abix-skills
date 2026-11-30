@@ -4,7 +4,7 @@ name: sap-datasphere
 description: >-
   SAP Datasphere: Data Builder (tablas, vistas, data flows, replication flows, task chains),
   Business Builder, modelos analíticos, conexiones, espacios y usuarios, control de acceso a
-  datos, transporte de contenido y datasphere CLI. Úsala al modelar o integrar datos en
+  datos, transporte de contenido y datasphere CLI. Se usa al modelar o integrar datos en
   Datasphere. Frases típicas: «crear una replication flow», «modelo analítico en Datasphere»,
   «conectar S/4HANA a Datasphere».
 license: GPL-3.0

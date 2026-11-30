@@ -1,7 +1,7 @@
 {
   "name": "sap-qm-quality",
   "description": "SAP QM Quality Management — Super Skill funcional + tecnico. Inspection Planning, Inspection Lots, Results Recording, Usage Decision, Quality Notifications, Quality Certificates, Calibration, Stability Study, Audit Management. Integrado con MM (GR inspection), PP (in-process), SD (certificates). Optimizado para S/4HANA 2023 (MATDOC, ACDOCA, Fiori, Embedded Analytics).",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "category": "functional",
   "keywords": [
     "quality",

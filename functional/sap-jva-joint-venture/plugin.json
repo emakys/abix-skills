@@ -1,7 +1,7 @@
 {
   "name": "sap-jva-joint-venture",
   "description": "SAP JVA Joint Venture Accounting — Super Skill funcional + tecnico. Venture, Equity Group, Recovery Indicator, Cutback, Joint Interest Billing (JIB), Cash Calls, Overhead Recovery, AFE, Non-Consent, Farm-in/Farm-out, Carried Interest. Modulo de industria Oil & Gas/Energy que se apoya sobre FI/CO. Integrado con FI (AR de partners), CO (objetos JV-relevantes), MM (compras JV-relevantes), PS (WBS/AFE), SD (offtake compartido). Optimizado para S/4HANA 2023 (ACDOCA, Universal Journal, JVA embebido).",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "category": "functional",
   "keywords": [
     "joint venture accounting",

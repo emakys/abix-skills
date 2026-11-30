@@ -4,7 +4,7 @@ name: sap-cloud-sdk-ai
 description: >-
   SAP Cloud SDK for AI en JavaScript/TypeScript y Java: chat completion, embeddings, streaming,
   function calling, filtrado de contenido, data masking, grounding y Prompt Registry contra AI
-  Core / Generative AI Hub, e integración con LangChain y Spring AI. Úsala al escribir código de
+  Core / Generative AI Hub, e integración con LangChain y Spring AI. Se usa al escribir código de
   aplicación que llama a modelos de IA a través de SAP BTP. Frases típicas: «llamar a GPT desde mi
   app CAP con el SDK», «orchestration client», «embeddings con SAP Cloud SDK».
 license: GPL-3.0

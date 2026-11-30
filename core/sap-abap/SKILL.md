@@ -5,7 +5,7 @@ description: >-
   Desarrollo ABAP en general: sintaxis moderna (7.40+), tablas internas, ABAP SQL, expresiones
   constructoras, orientación a objetos, excepciones, field-symbols y referencias, RTTI,
   procesamiento de strings, RAP/EML, ABAP Unit, y las diferencias entre ABAP clásico y ABAP for
-  Cloud Development. Úsala al escribir, revisar, corregir u optimizar código ABAP (clases,
+  Cloud Development. Se usa al escribir, revisar, corregir u optimizar código ABAP (clases,
   programas, módulos de función, includes). Frases típicas: «crea una clase que…», «corrige este
   método», «optimiza este SELECT», «por qué da este error de sintaxis», «cómo hago un LOOP AT
   GROUP», «convierte esto a ABAP moderno».

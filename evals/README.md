@@ -19,6 +19,12 @@ ABIX que toque la selección o inyección de skills (`src/services/skillSelectio
 | `audit-mcp-tool-names.mjs` | Revisa que toda tool MCP que nombran las skills exista en el `tools/list` real. Sale con código 1 si encuentra nombres inexistentes (revisar a mano: algunos son ejemplos legítimos, p. ej. en `sap-api-style`). |
 | `apply-descriptions.mjs` | Fuente de las descripciones en español de las 53 skills (marca `# ABIX:`). Re-aplicarlo después de sincronizar con secondsky. |
 | `add-cases-batch2.mjs` | Cómo se agregó el lote 2 de casos (idempotente). |
+| `audit-sql-columns.mjs` | Verifica las consultas SQL de una skill contra el diccionario real (DD02L/DD03L): tablas y campos inexistentes, y alias con punto (`A.CAMPO`; el SQL libre de ADT exige `A~CAMPO`). |
+| `fix-ession-corruption.mjs` | Detecta y propone la reconstrucción de nombres de campo corrompidos con "ESSION" (defecto del texto original de may-2026). **Solo propone**: la revisión manual mostró ~25% de propuestas erróneas aun con un único candidato. |
+| `run-skill-queries.mjs` | EJECUTA las consultas de un `.md` contra el sistema conectado, con valores de prueba que se pasan aparte (nunca quedan en la skill). Atrapa lo que el diccionario no ve: alias con punto, tipos incompatibles (p. ej. `MATID` RAW16 vs CHAR22 en EWM). |
+| `sync-descriptions-source.mjs` / `snapshot-descriptions.mjs` | Regenera la fuente de descripciones desde los `SKILL.md` / compara descripciones parseadas antes y después de reformatear. |
+| `regrade.mjs` | Recalifica una corrida guardada con los checks actuales, sin volver a llamar al modelo. |
+| `check-cases.mjs` | Valida que las regex de `cases.json` compilen y no estén dañadas. **Agregar o editar casos siempre desde un archivo**, nunca por la terminal: por la terminal se pierden las barras (`\s` → `s`, `\b` → control) y un check "no debe" dañado pasa siempre. |
 
 ```bash
 node evals/run-evals.mjs                         # variantes antes,ahora; todos los casos
@@ -42,8 +48,11 @@ node evals/audit-mcp-tool-names.mjs
 
 Cada caso: `prompt`, `origen` (chat o error real), `verify` (cómo se verificó la respuesta correcta) y
 `checks`. Tipos de check: `must` / `mustNot` (regex sobre TODO el texto que ve el usuario),
-`maxCodeLine` (largo máximo de línea en bloques de código), `skillsMust` / `skillsNot` (qué skills
-seleccionó ABIX). `noSap: true` corre el caso sin MCP.
+`codeMust` / `codeMustNot` (regex solo sobre los bloques de código: explicar un error no cuenta como
+cometerlo), `maxCodeLine` (largo máximo de línea en bloques de código), `skillsMust` / `skillsNot`
+(qué skills seleccionó ABIX). `noSap: true` corre el caso sin MCP; `module: "FI"` simula un workspace
+de ese módulo. `ABIX_SKILLS_DIR=<carpeta>` usa otra carpeta de skills (p. ej. para probar una skill
+funcional que no está activa en el repo de trabajo).
 
 **Los datos de sistema se verificaron en S4T** (S/4HANA 2023 FPS03, mandante 400). Contra otro
 sistema, re-verificar los casos con `verify` de tipo customizing (sociedad, clases de documento, tablas Z).
@@ -56,6 +65,7 @@ sistema, re-verificar los casos con `verify` de tipo customizing (sociedad, clas
 | Vía nativa sola vs inyección ABIX | 55% vs 100% (el modelo abrió skills en 2 de 10 casos) |
 | References: solo índice vs híbrido | 92% vs 100% (0 `Read` en 13 casos con solo índice) |
 | Banco completo, 30 casos, variante `ahora` (30-nov-2026) | 100% |
+| sap-fi-accounting 2.0 (3 casos sin SAP, 2 corridas): sin skill / vieja / nueva | 89% / 89% / 100% |
 
 Ojo al leer un 100%: varios casos del lote 2 (ACDOCA, MATDOC, VBAK…) el modelo ya los sabe sin
 skills; sirven para detectar retrocesos, no para medir aporte. Los que discriminan son los de API

@@ -6,7 +6,7 @@ description: >-
   no, key user, extension include, user/customer exit, append, ampliación explícita/implícita,
   modificación), cómo encontrar el BAdI de un proceso, BAdIs nuevos y clásicos (GET BADI/CALL
   BADI, filtros, fallback), checks ATC de ampliaciones y auditoría de ampliaciones existentes
-  leyendo el sistema. Úsala al decidir dónde y cómo ampliar un proceso estándar. Frases típicas:
+  leyendo el sistema. Se usa al decidir dónde y cómo ampliar un proceso estándar. Frases típicas:
   «qué BAdI uso para…», «hay un exit para…», «implementar un BAdI», «esta ampliación es clean
   core?».
 ---

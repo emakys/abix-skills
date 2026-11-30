@@ -5,7 +5,7 @@ description: >-
   Migración de código ABAP clásico hacia niveles clean core más altos: adaptación de código
   custom, reemplazo de objetos no liberados por APIs liberadas o clásicas, generación de wrappers,
   construcciones de lenguaje incompatibles, checks ATC de cloud readiness y planes de remediación
-  paso a paso. Úsala cuando hay que llevar código existente a ABAP Cloud o bajar su nivel C/D.
+  paso a paso. Se usa cuando hay que llevar código existente a ABAP Cloud o bajar su nivel C/D.
   Frases típicas: «migrar este programa a ABAP Cloud», «eliminar el nivel D», «reemplazar esta
   tabla por una API liberada», «plan de remediación».
 ---

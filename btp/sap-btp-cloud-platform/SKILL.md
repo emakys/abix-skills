@@ -4,7 +4,7 @@ name: sap-btp-cloud-platform
 description: >-
   Referencia general de SAP BTP: cuentas, entitlements y cuotas, Cloud Foundry, Kyma, entorno ABAP
   (Steampunk), XSUAA e identity providers, btp CLI y cf CLI, aplicaciones MTA (mta.yaml),
-  destinos, CI/CD y troubleshooting de servicios. Úsala para tareas de plataforma BTP que no
+  destinos, CI/CD y troubleshooting de servicios. Se usa para tareas de plataforma BTP que no
   tienen una skill más específica. Frases típicas: «cf push falla», «crear un service instance»,
   «mta.yaml», «xs-security.json», «entitlements del subaccount».
 license: GPL-3.0

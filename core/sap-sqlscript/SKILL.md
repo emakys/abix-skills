@@ -4,7 +4,7 @@ name: sap-sqlscript
 description: >-
   SQLScript de SAP HANA: procedimientos y funciones de tabla, AMDP (métodos ABAP que ejecutan
   SQLScript), manejo de excepciones (EXIT HANDLER, SIGNAL), cursores, funciones de ventana y
-  rendimiento code-to-data. Úsala solo cuando el usuario escribe o depura SQLScript o un AMDP.
+  rendimiento code-to-data. Se usa solo cuando el usuario escribe o depura SQLScript o un AMDP.
   Frases típicas: «crea un AMDP», «table function para la CDS», «procedimiento HANA», «optimiza
   este SQLScript», «window function». No la uses para ABAP SQL normal (SELECT en ABAP): eso es
   sap-abap.

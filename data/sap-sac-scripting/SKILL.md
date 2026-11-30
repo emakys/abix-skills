@@ -4,9 +4,9 @@ name: sap-sac-scripting
 description: >-
   Scripting de SAP Analytics Cloud en Analytics Designer y Optimized Story Experience: API
   DataSource, eventos de widgets, filtros, tablas y gráficos por script, rendimiento y depuración.
-  Úsala al escribir o depurar scripts de una story o aplicación analítica. Frases típicas: «script
-  para filtrar la tabla en SAC», «onSelect del gráfico», «API de Optimized Story Experience». Para
-  data actions y procesos de planificación usa sap-sac-planning.
+  Se usa al escribir o depurar scripts de una story o aplicación analítica. Frases típicas:
+  «script para filtrar la tabla en SAC», «onSelect del gráfico», «API de Optimized Story
+  Experience». Para data actions y procesos de planificación usa sap-sac-planning.
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

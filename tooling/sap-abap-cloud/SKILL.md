@@ -4,7 +4,7 @@ name: sap-abap-cloud
 description: >-
   Modelo de desarrollo ABAP Cloud (ABAP for Cloud Development, Steampunk embebido): restricciones
   de la versión de lenguaje, qué se puede y qué no en ABAP Cloud, wrappers para APIs no liberadas,
-  contratos de estabilidad, extensibilidad de desarrollador y de key user. Úsala al diseñar o
+  contratos de estabilidad, extensibilidad de desarrollador y de key user. Se usa al diseñar o
   escribir código en ABAP Cloud o explicar sus reglas. Frases típicas: «qué no puedo usar en ABAP
   Cloud», «crear un wrapper», «developer extensibility». Para verificar si un objeto concreto está
   liberado usa sap-clean-core; para migrar código existente, sap-abap-cloud-migration.

@@ -4,7 +4,7 @@ name: sap-btp-developer-guide
 description: >-
   Guía de desarrollo de aplicaciones en SAP BTP con CAP (Node.js/Java) o ABAP Cloud: arquitectura,
   Fiori, conexión a sistemas remotos, SaaS multitenant, extensiones de S/4HANA o SuccessFactors,
-  CI/CD y observabilidad. Úsala para decidir el enfoque de una aplicación nueva en BTP o seguir
+  CI/CD y observabilidad. Se usa para decidir el enfoque de una aplicación nueva en BTP o seguir
   las prácticas recomendadas de SAP. Frases típicas: «cómo construyo una extensión side-by-side»,
   «CAP o ABAP Cloud para esto», «app multitenant en BTP».
 license: GPL-3.0

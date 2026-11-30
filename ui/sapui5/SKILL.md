@@ -5,8 +5,8 @@ description: >-
   Desarrollo SAPUI5/OpenUI5: apps freestyle y Fiori Elements, MVC (XML views y controllers),
   manifest.json, data binding y modelos (JSON, OData V2/V4), routing, controles sap.m y
   sap.ui.mdc, controles propios, pruebas QUnit/OPA5, mock server, seguridad, rendimiento y
-  accesibilidad. Úsala al escribir o depurar código UI5. Frases típicas: «crea una vista XML», «el
-  binding no muestra datos», «routing entre vistas», «custom control», «test OPA5».
+  accesibilidad. Se usa al escribir o depurar código UI5. Frases típicas: «crea una vista XML»,
+  «el binding no muestra datos», «routing entre vistas», «custom control», «test OPA5».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

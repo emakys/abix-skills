@@ -5,7 +5,7 @@ description: >-
   BRF+ (BRFplus, FDT) en S/4HANA: aplicaciones, funciones, rulesets, reglas, expresiones (tablas
   de decisión, fórmulas), objetos de datos y binding DDIC, versionado, transporte, simulación y
   traza, API ABAP (CL_FDT_FACTORY, CL_FDT_FUNCTION_PROCESS), lectura por SQL (FDT_ADMN_*,
-  FDT_EXPR_*), XML y usos en S/4 (output management OPD, crédito, MDG). Úsala al leer, diseñar,
+  FDT_EXPR_*), XML y usos en S/4 (output management OPD, crédito, MDG). Se usa al leer, diseñar,
   modificar o depurar reglas BRF+. Frases típicas: «qué regla determina esto en BRF+», «tabla de
   decisión», «simular la función», «/brf leer».
 ---

@@ -1,7 +1,7 @@
 {
   "name": "sap-ps-projects",
   "description": "SAP PS Project System — Super Skill funcional + tecnico. Work Breakdown Structures (WBS), Networks, Activities, Milestones, Budgeting, Revenue Recognition, Settlement, Progress Analysis, Project Versions, Claims Management. Integrado con CO (cost collection), MM (procurement), SD (billing), PM (maintenance), FI (settlement). Optimizado para S/4HANA 2023 (ACDOCA, Universal Journal, Fiori, Commercial Project Management).",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "category": "functional",
   "keywords": [
     "project system",

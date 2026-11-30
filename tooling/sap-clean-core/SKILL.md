@@ -5,7 +5,7 @@ description: >-
   Clean Core y modelo de extensibilidad A-B-C-D de SAP, y la verificación de si un objeto SAP se
   puede usar desde código ABAP Cloud: estado de liberación (ARS_W_API_STATE, contrato C1),
   sucesores de tablas y vistas no liberadas, repositorio de cloudificación (objectReleaseInfo),
-  versión de lenguaje, wrappers y SYCM. Úsala antes de usar una tabla o vista SAP en un objeto
+  versión de lenguaje, wrappers y SYCM. Se usa antes de usar una tabla o vista SAP en un objeto
   ABAP Cloud y siempre que SAP diga «The use of … is not permitted». Frases típicas: «¿está
   liberada esta vista?», «¿qué uso en lugar de BSEG/TCURX?», «nivel clean core de esta extensión»,
   «es ABAP Cloud o estándar».

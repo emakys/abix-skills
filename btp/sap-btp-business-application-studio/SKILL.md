@@ -3,8 +3,8 @@ name: sap-btp-business-application-studio
 # ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
 description: >-
   SAP Business Application Studio (BAS): suscripción, dev spaces, conexión a sistemas, despliegue
-  de MTA, Git, runtimes, generadores y depuración. Úsala cuando el usuario trabaja dentro de BAS o
-  tiene problemas con su dev space. Frases típicas: «crear un dev space», «BAS no se conecta al
+  de MTA, Git, runtimes, generadores y depuración. Se usa cuando el usuario trabaja dentro de BAS
+  o tiene problemas con su dev space. Frases típicas: «crear un dev space», «BAS no se conecta al
   sistema», «desplegar desde BAS», «clonar el repo en BAS».
 license: GPL-3.0
 metadata:

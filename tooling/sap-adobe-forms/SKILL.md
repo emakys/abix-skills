@@ -5,7 +5,7 @@ description: >-
   SAP Interactive Forms by Adobe (SFP): interfaz SFPI, contexto, layout XFA/XDP, scripting
   FormCalc/JavaScript, programa de impresión (FP_JOB_OPEN, SFPOUTPUTPARAMS), salida a
   impresora/PDF/correo, gestión de salidas S/4HANA (BRF+/OPD, formularios maestros, fragmentos),
-  textos SO10, códigos de barras/QR, ADS y el flujo /adobeform de ABIX. Úsala al crear, modificar
+  textos SO10, códigos de barras/QR, ADS y el flujo /adobeform de ABIX. Se usa al crear, modificar
   o diagnosticar un formulario Adobe. Frases típicas: «crea un formulario Adobe», «el PDF sale en
   blanco», «agregar un campo al formulario», «error de ADS», «programa de impresión».
 ---

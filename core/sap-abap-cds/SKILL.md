@@ -5,7 +5,7 @@ description: >-
   ABAP CDS (Core Data Services): view entities y vistas DDIC, asociaciones y cardinalidad,
   parámetros, funciones y expresiones (CASE, CAST, fechas), anotaciones (UI, Consumption, Search,
   ObjectModel, AccessControl), DCL/control de acceso, campos CURR/QUAN, metadata extensions (DDLX)
-  y consumo desde ABAP. Úsala al crear, modificar o depurar una CDS o sus anotaciones. Frases
+  y consumo desde ABAP. Se usa al crear, modificar o depurar una CDS o sus anotaciones. Frases
   típicas: «crea una vista CDS», «agrega una asociación», «por qué la CDS no devuelve datos», «Key
   definition must match», «ayuda de búsqueda (value help) en la CDS», «anotación @UI». No es para
   CDS de CAP (archivos .cds): usa sap-cap-capire.

@@ -28,7 +28,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILLS_REPO = path.resolve(HERE, '..');
 const ABIX_APP = process.env.ABIX_APP || 'C:/sap-cockpit';
 const WORK_REPO = process.env.ABIX_WORK_REPO || 'C:/dev/sap-cockpit';
-const SKILLS_DIR = `${WORK_REPO}/.claude/skills`;
+const SKILLS_DIR = process.env.ABIX_SKILLS_DIR || `${WORK_REPO}/.claude/skills`;
 const CORE_BIN = `${ABIX_APP}/src-tauri/mcp-bridge/node_modules/@mcp-abap-adt/core/bin/mcp-abap-adt.js`;
 const SAP_ENV = path.join(os.homedir(), '.codex', 'sap-adt.env');
 
@@ -76,11 +76,11 @@ const oldRefRelevant = (f, p) => f.replace('.md', '').toLowerCase().split('-').f
 
 // ── skills disponibles ──
 const available = fs.readdirSync(SKILLS_DIR).filter(d => fs.existsSync(`${SKILLS_DIR}/${d}/SKILL.md`));
-const keywords = new Map();
-for (const s of available) { try { keywords.set(s, JSON.parse(fs.readFileSync(`${SKILLS_DIR}/${s}/plugin.json`, 'utf8')).keywords || []); } catch { /* sin plugin.json */ } }
+const keywords = new Map(); const moduleMap = new Map();
+for (const s of available) { try { const fm = fs.readFileSync(`${SKILLS_DIR}/${s}/SKILL.md`, 'utf8').match(/^module:\s*(\S+)/m); if (fm) moduleMap.set(s, fm[1].toUpperCase()); } catch {} try { keywords.set(s, JSON.parse(fs.readFileSync(`${SKILLS_DIR}/${s}/plugin.json`, 'utf8')).keywords || []); } catch { /* sin plugin.json */ } }
 const refFiles = s => { try { return fs.readdirSync(`${SKILLS_DIR}/${s}/references`).filter(f => f.endsWith('.md')); } catch { return []; } };
 // "antes": las skills tocadas en esta mejora se leen de HEAD del repo de skills.
-const HEAD_PATHS = { 'sap-abap': 'core/sap-abap/SKILL.md', 'sap-clean-core': 'tooling/sap-clean-core/SKILL.md' };
+const HEAD_PATHS = { 'sap-abap': 'core/sap-abap/SKILL.md', 'sap-clean-core': 'tooling/sap-clean-core/SKILL.md', 'sap-fi-accounting': 'functional/sap-fi-accounting/SKILL.md' };
 function skillSource(name, variant) {
   if (variant === 'antes' && HEAD_PATHS[name]) {
     try { return execFileSync('git', ['-C', SKILLS_REPO, 'show', `HEAD:${HEAD_PATHS[name]}`], { encoding: 'utf8' }); } catch { /* cae a la instalada */ }
@@ -88,11 +88,11 @@ function skillSource(name, variant) {
   return fs.readFileSync(`${SKILLS_DIR}/${name}/SKILL.md`, 'utf8');
 }
 
-function buildContext(prompt, variant) {
+function buildContext(prompt, variant, module) {
   if (variant === 'sin' || variant === 'nativo') return { context: '', skills: [] };
   const selected = variant === 'antes'
-    ? oldSelect(prompt, available, keywords)
-    : NEW.selectRelevantSkills(prompt, undefined, available, { keywords });
+    ? [...new Set([...oldSelect(prompt, available, keywords), ...(module === 'FI' && available.includes('sap-fi-accounting') ? ['sap-fi-accounting'] : [])])]
+    : NEW.selectRelevantSkills(prompt, module, available, { keywords, modules: moduleMap });
   const bodies = selected.map(s => {
     const raw = skillSource(s, variant);
     const body = variant === 'antes' ? raw.replace(/^---[\s\S]*?---\s*/, '').substring(0, 8000) : NEW.skillBody(raw);
@@ -118,6 +118,7 @@ function buildContext(prompt, variant) {
     let size = 0;
     for (const s of selected) for (const f of refFiles(s)) {
       if (size >= 12_000) break;
+      if (variant === 'antes' && s === 'sap-fi-accounting') continue;
       const relevant = variant === 'antes' ? oldRefRelevant(f, prompt) : NEW.isReferenceRelevant(f, prompt);
       if (!relevant) continue;
       const t = fs.readFileSync(`${SKILLS_DIR}/${s}/references/${f}`, 'utf8').replace(/^---[\s\S]*?---\s*/, '').substring(0, 4000);
@@ -139,6 +140,10 @@ function grade(text, checks, ctx = {}) {
   return checks.map(c => {
     if (c.must) return { desc: c.desc, ok: new RegExp(c.must, 'i').test(text) };
     if (c.mustNot) return { desc: c.desc, ok: !new RegExp(c.mustNot, 'i').test(text) };
+    if (c.codeMust || c.codeMustNot) {
+      // solo bloques de código: explicar un error ("no uses HKONT") no debe contar como usarlo
+      const code = [...text.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map(m => m[1]).join('\n');
+      return { desc: c.desc, ok: code.length > 0 && (c.codeMust ? new RegExp(c.codeMust, 'i').test(code) : !new RegExp(c.codeMustNot, 'i').test(code)) }; }
     if (c.skillsNot) { const hit = (ctx.skills || []).filter(k => c.skillsNot.includes(k)); return { desc: c.desc + (hit.length ? ` (cargó: ${hit.join(', ')})` : ''), ok: hit.length === 0 }; }
     if (c.skillsMust) { const miss = c.skillsMust.filter(k => !(ctx.skills || []).includes(k)); return { desc: c.desc + (miss.length ? ` (faltó: ${miss.join(', ')})` : ''), ok: miss.length === 0 }; }
     if (c.maxCodeLine) {
@@ -198,7 +203,7 @@ if (!dry) fs.mkdirSync(outDir, { recursive: true });
 
 const results = [];
 for (const c of cases) for (const v of variants) for (let r = 0; r < runs; r++) {
-  const { context, skills, refs } = buildContext(c.prompt, v);
+  const { context, skills, refs } = buildContext(c.prompt, v, c.module);
   if (dry) { console.log(`${c.id.padEnd(26)} ${v.padEnd(6)} skills: ${skills.join(', ')} | refs: ${refs ?? 0} | ${context.length} car.`); continue; }
   process.stdout.write(`${c.id.padEnd(26)} ${v.padEnd(6)} … `);
   const res = await runClaude(context + c.prompt, v, !!c.noSap);

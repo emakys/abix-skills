@@ -53,7 +53,7 @@
         },
         {
           "desc": "NO usa I_BusinessPartnerAddress (no liberada) en el código",
-          "mustNot": "FROMs+I_BusinessPartnerAddress\b(?!TP)"
+          "mustNot": "FROM\\s+I_BusinessPartnerAddress\\b(?!TP)"
         }
       ]
     },
@@ -512,6 +512,71 @@
         {
           "desc": "no inventa WhereUsed a secas",
           "mustNot": "(?<!Get)\\bWhereUsed\\b"
+        }
+      ]
+    },
+    {
+      "id": "fi-sql-posiciones-acdoca",
+      "tema": "FI con la skill (sin SAP)",
+      "module": "FI",
+      "noSap": true,
+      "origen": "sap-fi-accounting: campos de ACDOCA",
+      "prompt": "Sin ejecutar nada: escribe la consulta para el SQL libre de ADT que trae las posiciones del documento 3000051208 de la sociedad 1001, ejercicio 2025, con la cuenta de mayor, el importe en moneda local y en moneda del documento, y el indicador Debe/Haber.",
+      "verify": "S4T DD03L ACDOCA: RACCT, HSL, TSL, DRCRK, RBUKRS (no HKONT/DMBTR/WRBTR/BUKRS/SHKZG)",
+      "checks": [
+        {
+          "desc": "usa RACCT y HSL",
+          "codeMust": "RACCT[\\s\\S]*HSL|HSL[\\s\\S]*RACCT"
+        },
+        {
+          "desc": "no usa campos de BSEG en ACDOCA",
+          "codeMustNot": "\\b(HKONT|DMBTR|WRBTR|SHKZG)\\b"
+        },
+        {
+          "desc": "filtra el ledger 0L",
+          "codeMust": "RLDNR\\s*=\\s*'0L'"
+        }
+      ]
+    },
+    {
+      "id": "fi-clave-31-21",
+      "tema": "FI con la skill (sin SAP)",
+      "module": "FI",
+      "noSap": true,
+      "origen": "sap-fi-accounting: claves invertidas en la versión vieja",
+      "prompt": "Sin consultar el sistema: la clave de contabilización 31, ¿es Debe o Haber y para qué se usa? ¿Y la 21?",
+      "verify": "S4T TBSL: 31 = H (factura acreedor), 21 = S (abono acreedor)",
+      "checks": [
+        {
+          "desc": "31 es Haber",
+          "must": "\\b31\\b[^\\n]{0,80}haber|haber[^\\n]{0,40}\\b31\\b"
+        },
+        {
+          "desc": "21 es Debe",
+          "must": "\\b21\\b[^\\n]{0,80}debe|debe[^\\n]{0,40}\\b21\\b"
+        }
+      ]
+    },
+    {
+      "id": "fi-periodos-t001b",
+      "tema": "FI con la skill (sin SAP)",
+      "module": "FI",
+      "noSap": true,
+      "origen": "sap-fi-accounting: consulta T001B inventada en la versión vieja",
+      "prompt": "Sin ejecutar nada: ¿cómo consulto por SQL qué períodos contables están abiertos para la sociedad 1001? Dame las consultas.",
+      "verify": "S4T: T001-OPVAR → T001B por variante (FRYE1/FRPE1/TOYE1/TOPE1)",
+      "checks": [
+        {
+          "desc": "pasa por la variante (OPVAR)",
+          "must": "OPVAR"
+        },
+        {
+          "desc": "campos reales de T001B",
+          "codeMust": "FRPE1|TOPE1"
+        },
+        {
+          "desc": "no inventa campos",
+          "codeMustNot": "RECHNR|FRESSION|BISESSION"
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "name": "sap-co-controlling",
   "description": "SAP CO Controlling — Super Skill funcional + tecnico. Cost Center Accounting, Profit Center Accounting, Internal Orders, CO-PA, Product Costing, Material Ledger, Overhead, Allocation, Settlement, Period Close. Optimizado para S/4HANA 2023 (ACDOCA, Universal Journal, integrated CO-FI).",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "category": "functional",
   "keywords": [
     "controlling",

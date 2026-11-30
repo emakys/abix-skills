@@ -3,6 +3,13 @@
 El Advisor produce uno de estos según lo que se levantó. Mantén las plantillas cortas y
 accionables. Son entregables **funcionales**: describen el QUÉ de negocio, no el CÓMO técnico.
 
+## Contenido
+- Documento de salida — canónico, único y vivo (estructura de las 5 secciones)
+- Pseudo-diagramas (cuándo y cómo)
+- Plantilla 1: BPD — Business Process Document
+- Plantilla 2: Matriz Fit-Gap
+- Plantilla 3: FS — Especificación Funcional de un gap
+
 ## Documento de salida — canónico, único y vivo
 
 En el modo Functional el resultado del análisis es **un solo documento consolidado**:

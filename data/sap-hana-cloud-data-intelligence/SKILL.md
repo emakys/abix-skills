@@ -4,7 +4,7 @@ name: sap-hana-cloud-data-intelligence
 description: >-
   SAP Data Intelligence Cloud: grafos/pipelines con operadores (Gen1/Gen2), integración con
   ABAP/S4HANA, replication flows, escenarios de ML con JupyterLab y Data Transformation Language.
-  Úsala cuando el usuario trabaja en Data Intelligence. Frases típicas: «pipeline en Data
+  Se usa cuando el usuario trabaja en Data Intelligence. Frases típicas: «pipeline en Data
   Intelligence», «operador Python en DI», «leer tablas de S/4 desde DI».
 license: GPL-3.0
 metadata:

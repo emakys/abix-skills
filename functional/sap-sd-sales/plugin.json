@@ -1,7 +1,7 @@
 {
   "name": "sap-sd-sales",
   "description": "SAP SD Sales & Distribution — Super Skill funcional + tecnico. Order-to-Cash, pricing, shipping, billing, credit management, ATP, partner determination, returns. Optimizado para S/4HANA 2023.",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "category": "functional",
   "keywords": [
     "sales",

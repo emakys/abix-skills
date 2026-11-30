@@ -1,7 +1,7 @@
 {
   "name": "sap-pm-maintenance",
   "description": "SAP PM Plant Maintenance — Super Skill funcional + tecnico. Equipment, Functional Locations, Maintenance Plans, Maintenance Orders, Notifications, Task Lists, Measuring Points, Breakdown Maintenance, Preventive Maintenance, Refurbishment, Calibration, Fleet Management. Integrado con CO (cost collection), MM (spare parts), PP (production), PS (projects), QM (inspection). Optimizado para S/4HANA 2023 (ACDOCA, Asset Management, Fiori, Intelligent Asset Management).",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "category": "functional",
   "keywords": [
     "plant maintenance",

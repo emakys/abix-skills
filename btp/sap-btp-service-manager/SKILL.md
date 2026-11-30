@@ -3,7 +3,7 @@ name: sap-btp-service-manager
 # ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
 description: >-
   SAP Service Manager en BTP: instancias, bindings, brokers y plataformas en Cloud Foundry, Kyma y
-  Kubernetes, con SMCTL, btp CLI, API REST y el SAP BTP Service Operator. Úsala al aprovisionar o
+  Kubernetes, con SMCTL, btp CLI, API REST y el SAP BTP Service Operator. Se usa al aprovisionar o
   diagnosticar servicios BTP entre entornos. Frases típicas: «crear un service binding en Kyma»,
   «smctl», «ServiceInstance CRD».
 license: GPL-3.0

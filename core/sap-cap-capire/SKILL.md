@@ -4,8 +4,8 @@ name: sap-cap-capire
 description: >-
   SAP Cloud Application Programming Model (CAP) según Capire: modelos CDS de CAP (archivos .cds),
   servicios, handlers en Node.js o Java, CQL/CSN, OData, base de datos (HANA, SQLite, PostgreSQL),
-  autorización, multitenancy, mensajería y despliegue a BTP (Cloud Foundry, Kyma). Úsala cuando el
-  proyecto es CAP. Frases típicas: «crea un servicio CAP», «cds watch», «handler before/after»,
+  autorización, multitenancy, mensajería y despliegue a BTP (Cloud Foundry, Kyma). Se usa cuando
+  el proyecto es CAP. Frases típicas: «crea un servicio CAP», «cds watch», «handler before/after»,
   «modelo en db/schema.cds», «desplegar CAP a BTP». No es para CDS de ABAP (.ddls): usa
   sap-abap-cds.
 license: GPL-3.0

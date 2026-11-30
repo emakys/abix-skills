@@ -1,7 +1,7 @@
 {
   "name": "sap-hcm-hr",
   "description": "SAP HCM Human Capital Management — Super Skill funcional + tecnico. Personnel Administration (PA), Organizational Management (OM), Time Management (TM), Payroll (PY), Benefits, Recruitment, Personnel Development, Training & Event Management, Compensation Management, Employee Self-Service (ESS), Manager Self-Service (MSS). Integrado con FI (payroll posting), CO (cost distribution), PM (CATS). Optimizado para S/4HANA 2023 (HCM on-premise, ACDOCA posting, Fiori, SuccessFactors integration).",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "category": "functional",
   "keywords": [
     "hcm",

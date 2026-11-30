@@ -3,8 +3,8 @@ name: sap-btp-intelligent-situation-automation
 # ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
 description: >-
   SAP BTP Intelligent Situation Automation (ISA) — servicio archivado: exportación de datos,
-  desuscripción y revisión de configuraciones existentes (Event Mesh, destinos, situaciones).
-  Úsala solo para mantener tenants ISA existentes o entender instalaciones históricas. Frases
+  desuscripción y revisión de configuraciones existentes (Event Mesh, destinos, situaciones). Se
+  usa solo para mantener tenants ISA existentes o entender instalaciones históricas. Frases
   típicas: «exportar datos de ISA antes de darlo de baja», «situation automation».
 license: GPL-3.0
 metadata:

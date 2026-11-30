@@ -4,7 +4,7 @@ name: sap-btp-build-work-zone-advanced
 description: >-
   SAP Build Work Zone, advanced edition: workspaces, workpages y sitios, UI Integration Cards,
   paquetes de contenido, plantillas, integración con Microsoft 365/Teams/Google, chatbots, SCIM,
-  temas y SSO. Úsala al crear o administrar un sitio o lugar de trabajo digital en Work Zone.
+  temas y SSO. Se usa al crear o administrar un sitio o lugar de trabajo digital en Work Zone.
   Frases típicas: «crear una UI Integration Card», «sitio de Work Zone», «integrar Teams con Work
   Zone».
 license: GPL-3.0

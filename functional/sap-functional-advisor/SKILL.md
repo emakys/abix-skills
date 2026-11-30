@@ -5,7 +5,7 @@ description: >-
   Orquestador funcional SAP (ABIX Advisor): dirige las skills funcionales por módulo (FI, CO, MM,
   SD, PP, QM, PS, PM, HCM, EWM, JVA, RE-FX), conduce la fase Explore de SAP Activate, fundamenta
   el fit-gap explorando el sistema por MCP (solo lectura) y entrega artefactos funcionales (BPD,
-  matriz fit-gap, especificación funcional). Úsala en el modo Functional de ABIX y cuando el
+  matriz fit-gap, especificación funcional). Se usa en el modo Functional de ABIX y cuando el
   usuario plantea un requerimiento de negocio antes de pensar en código. Frases típicas:
   «analicemos este requerimiento», «fit-gap», «cómo lo resuelve el estándar», «especificación
   funcional».
@@ -117,7 +117,7 @@ Cálido, directo y con autoridad de senior. Frenas el over-engineering con respe
 soberbia. El consultor debe terminar cada turno sintiendo que tiene un partner que sabe más,
 lo cuida y le destraba el trabajo.
 
-## Punteros a references (el motor inyecta por match de keyword)
+## References (las relevantes para el mensaje llegan cargadas; las demás, leerlas con Read si hacen falta)
 
 - `references/01-orquestacion-modulos-integracion.md` → módulo, integración, ruteo, FI/CO/MM/SD/PP/QM/PS/PM/HCM/EWM, cross-módulo
 - `references/02-activate-explore-fit-gap.md` → activate, fase, explore, fit-to-standard, fit-gap, blueprint, recorrido

@@ -3,9 +3,9 @@ name: sapui5-cli
 # ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
 description: >-
   UI5 Tooling CLI (@ui5/cli): ui5.yaml y ui5-workspace.yaml, build de apps y librerías, servidor
-  de desarrollo, tareas y middleware propios, monorepos y migración entre versiones del CLI. Úsala
-  al configurar o diagnosticar el build o el servidor local de un proyecto UI5. Frases típicas:
-  «ui5 build falla», «configurar ui5.yaml», «middleware proxy para el backend».
+  de desarrollo, tareas y middleware propios, monorepos y migración entre versiones del CLI. Se
+  usa al configurar o diagnosticar el build o el servidor local de un proyecto UI5. Frases
+  típicas: «ui5 build falla», «configurar ui5.yaml», «middleware proxy para el backend».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

@@ -1,7 +1,7 @@
 {
   "name": "sap-re-fx-real-estate",
   "description": "SAP RE-FX Flexible Real Estate Management — Super Skill funcional + tecnico. Business Entity, Property, Building, Rental Object, Architectural Object, contratos lease-out (arrendador/ingreso) y lease-in (arrendatario/gasto, IFRS 16), condiciones y ajuste de renta (indexado, escalonado, comparativo, variable por ventas), liquidacion de gastos comunes (service charge settlement), gestion de vacancia, integracion con Business Partner. Integrado con FI (AR/AP del inquilino/arrendador), FI-AA (activo por derecho de uso ROU), CO (centro de coste/beneficio del objeto), PM (objeto tecnico compartido), PS (proyectos de refaccion). Optimizado para S/4HANA 2023 (ACDOCA, Universal Journal, Business Partner unico, Fiori).",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "category": "functional",
   "keywords": [
     "real estate management",

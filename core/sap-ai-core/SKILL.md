@@ -4,7 +4,7 @@ name: sap-ai-core
 description: >-
   SAP AI Core y AI Launchpad en BTP: Generative AI Hub, orchestration (templating, filtrado,
   grounding, data masking), RAG con bases vectoriales, despliegue de modelos, pipelines de ML con
-  Argo, Prompt Registry, planes de servicio y proveedores de modelos. Úsala cuando el usuario
+  Argo, Prompt Registry, planes de servicio y proveedores de modelos. Se usa cuando el usuario
   construye o configura IA sobre SAP BTP. Frases típicas: «desplegar un modelo en AI Core»,
   «orchestration service», «grounding con documentos», «Generative AI Hub», «prompt registry».
 license: GPL-3.0

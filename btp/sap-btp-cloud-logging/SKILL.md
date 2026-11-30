@@ -3,7 +3,7 @@ name: sap-btp-cloud-logging
 # ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
 description: >-
   SAP Cloud Logging en BTP: instancias y planes, ingesta de logs desde Cloud Foundry o Kyma,
-  OpenTelemetry (logs, métricas, trazas), OpenSearch Dashboards, SAML y certificados. Úsala al
+  OpenTelemetry (logs, métricas, trazas), OpenSearch Dashboards, SAML y certificados. Se usa al
   configurar observabilidad o analizar logs de aplicaciones BTP. Frases típicas: «ver los logs de
   mi app en BTP», «configurar Cloud Logging», «OpenTelemetry en Kyma».
 license: GPL-3.0

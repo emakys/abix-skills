@@ -5,9 +5,9 @@ description: >-
   Guía de las tools MCP de SAP ADT (@mcp-abap-adt/core 8.13.0) con las que se lee y opera S/4HANA:
   nombres exactos y parámetros de cada tool, cuál existe en cada exposición (readonly vs
   readonly,high: Read* vs Get*), SQL libre (GetSqlQuery), where-used (GetWhereUsed), syntax check,
-  activación, dumps (RuntimeListFeeds), profiler, unit tests, transportes y orden de deploy. Úsala
-  antes de llamar una tool MCP de SAP cuya firma no conozcas con certeza, o cuando una tool falle
-  por nombre o parámetros.
+  activación, dumps (RuntimeListFeeds), profiler, unit tests, transportes y orden de deploy. Se
+  usa antes de llamar una tool MCP de SAP cuya firma no conozcas con certeza, o cuando una tool
+  falle por nombre o parámetros.
 ---
 
 # SAP MCP Tools — Guia de Uso para @mcp-abap-adt/core v8.13.0

@@ -4,7 +4,7 @@ name: sap-btp-integration-suite
 description: >-
   SAP Integration Suite: Cloud Integration (iFlows, adaptadores, scripts Groovy/JavaScript), API
   Management, Event Mesh, Edge Integration Cell, Integration Advisor y Trading Partner Management
-  (B2B/EDI). Úsala al construir, revisar o depurar integraciones o iFlows de CPI. Frases típicas:
+  (B2B/EDI). Se usa al construir, revisar o depurar integraciones o iFlows de CPI. Frases típicas:
   «crea un iFlow», «script Groovy en CPI», «mapeo de mensaje», «API proxy», «el iFlow falla en el
   adaptador SFTP».
 license: GPL-3.0

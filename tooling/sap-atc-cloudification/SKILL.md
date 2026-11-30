@@ -4,7 +4,7 @@ name: sap-atc-cloudification
 description: >-
   Configuración del ATC (ABAP Test Cockpit) para clean core y cloud readiness con el repositorio
   de cloudificación de SAP: variantes de check, URLs de los JSON de objectReleaseInfo, exenciones,
-  changelog de objetos SAP y cómo mapear cada hallazgo ATC a un nivel A-D. Úsala al configurar el
+  changelog de objetos SAP y cómo mapear cada hallazgo ATC a un nivel A-D. Se usa al configurar el
   ATC o interpretar sus resultados. Frases típicas: «configurar ATC cloud readiness», «qué nivel
   es este hallazgo», «qué JSON corresponde a mi versión», «exención ATC». Para correr el ATC desde
   ABIX existe el comando /atc.

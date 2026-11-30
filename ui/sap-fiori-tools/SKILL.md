@@ -5,9 +5,9 @@ description: >-
   SAP Fiori tools en VS Code y Business Application Studio: generar apps Fiori Elements o
   freestyle, Page Editor (List Report, Object Page), anotaciones y Service Modeler, despliegue a
   ABAP o Cloud Foundry, adaptation projects, Guided Development, preview con datos mock o reales y
-  configuración del launchpad. Úsala al crear o ajustar una app Fiori. Frases típicas: «genera una
-  app Fiori Elements», «agregar una columna al List Report», «adaptation project», «desplegar la
-  app Fiori al ABAP».
+  configuración del launchpad. Se usa al crear o ajustar una app Fiori. Frases típicas: «genera
+  una app Fiori Elements», «agregar una columna al List Report», «adaptation project», «desplegar
+  la app Fiori al ABAP».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

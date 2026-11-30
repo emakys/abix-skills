@@ -4,7 +4,7 @@ name: sap-hana-ml
 description: >-
   Librería Python hana-ml: machine learning dentro de SAP HANA con PAL/APL, HANA DataFrame,
   AutoML, clasificación, regresión, clustering, series de tiempo, persistencia de modelos y
-  explicabilidad (SHAP). Úsala cuando el usuario trabaja con Python contra HANA para ML. Frases
+  explicabilidad (SHAP). Se usa cuando el usuario trabaja con Python contra HANA para ML. Frases
   típicas: «entrenar un modelo con hana-ml», «PAL desde Python», «ConnectionContext», «forecast
   con ARIMA en HANA».
 license: GPL-3.0

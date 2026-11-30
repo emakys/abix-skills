@@ -4,7 +4,7 @@ name: sap-btp-cloud-transport-management
 description: >-
   SAP Cloud Transport Management en BTP: nodos y rutas de transporte, colas de importación,
   transporte de MTAs entre subaccounts de Cloud Foundry, integración con CI/CD y transportes del
-  entorno ABAP. Úsala al montar o diagnosticar el paisaje de transporte en la nube. Frases
+  entorno ABAP. Se usa al montar o diagnosticar el paisaje de transporte en la nube. Frases
   típicas: «configurar TMS en BTP», «ruta de transporte DEV→QAS», «la importación del MTA falló».
   No es para órdenes de transporte clásicas de SAP GUI (SE09/STMS).
 license: GPL-3.0

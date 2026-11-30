@@ -4,7 +4,7 @@ name: sap-hana-cli
 description: >-
   SAP HANA Developer CLI (hana-cli): conexión a bases HANA, inspección de tablas, vistas y
   procedimientos, contenedores HDI, ejecución de SQL, conversión de metadata a CDS/EDMX/OpenAPI y
-  gestión de instancias HANA Cloud. Úsala cuando el usuario trabaja con hana-cli o administra
+  gestión de instancias HANA Cloud. Se usa cuando el usuario trabaja con hana-cli o administra
   objetos HANA desde la línea de comandos. Frases típicas: «hana-cli tables», «inspeccionar un
   contenedor HDI», «conectar hana-cli a HANA Cloud».
 license: GPL-3.0

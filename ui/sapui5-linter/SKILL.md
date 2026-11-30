@@ -4,8 +4,8 @@ name: sapui5-linter
 description: >-
   UI5 Linter (@ui5/linter): análisis estático de apps y librerías UI5 — APIs obsoletas, variables
   globales, violaciones de CSP, problemas del manifest — con autofix, reglas, CI/CD y preparación
-  para UI5 2.x. Úsala al revisar la calidad o preparar la migración de código UI5. Frases típicas:
-  «correr el ui5 linter», «APIs deprecadas en mi app», «preparar la app para UI5 2.0».
+  para UI5 2.x. Se usa al revisar la calidad o preparar la migración de código UI5. Frases
+  típicas: «correr el ui5 linter», «APIs deprecadas en mi app», «preparar la app para UI5 2.0».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

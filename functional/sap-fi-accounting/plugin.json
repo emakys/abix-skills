@@ -1,6 +1,6 @@
 {
   "name": "sap-fi-accounting",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Consultor funcional SAP FI senior — Financial Accounting. General Ledger, AP, AR, Asset Accounting, Bank, Tax, Payments, Closing, Reporting. Optimizado para S/4HANA 2023 (ACDOCA, Universal Journal, Central Finance).",
   "keywords": [
     "fi",

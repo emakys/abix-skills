@@ -4,7 +4,7 @@ name: sap-sac-planning
 description: >-
   Planificación en SAP Analytics Cloud: modelos de planificación, stories con planificación, data
   actions, multi actions, versiones, bloqueo de datos, calendario, asignaciones, value driver
-  trees, BPC live y Seamless Planning con Datasphere. Úsala para diseñar o depurar procesos de
+  trees, BPC live y Seamless Planning con Datasphere. Se usa para diseñar o depurar procesos de
   planificación. Frases típicas: «crear una data action», «multi action», «versión privada a
   pública», «data locking». Para scripting de stories que no es de planificación usa
   sap-sac-scripting.

@@ -4,7 +4,7 @@ name: sap-api-style
 description: >-
   Guía de estilo de APIs de SAP para documentar APIs REST, OData, Java, JavaScript, .NET y C/C++:
   convenciones de nombres, comentarios de documentación, especificaciones OpenAPI, checklist de
-  calidad, deprecación y plantillas. Úsala al escribir o revisar la documentación o el diseño de
+  calidad, deprecación y plantillas. Se usa al escribir o revisar la documentación o el diseño de
   nombres de una API. Frases típicas: «documentar esta API OData», «revisar el OpenAPI», «cómo
   nombro este endpoint».
 license: GPL-3.0

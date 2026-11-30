@@ -4,7 +4,7 @@ name: sap-btp-connectivity
 description: >-
   Conectividad en SAP BTP: Destination Service, Connectivity Service, Cloud Connector,
   Connectivity/Transparent Proxy en Kubernetes, destinos HTTP/RFC/MAIL/TCP, OAuth y principal
-  propagation. Úsala al configurar o diagnosticar la conexión entre BTP y sistemas on-premise o
+  propagation. Se usa al configurar o diagnosticar la conexión entre BTP y sistemas on-premise o
   cloud. Frases típicas: «configurar un destination», «Cloud Connector no conecta», «error 503/407
   en el destino», «principal propagation al S/4».
 license: GPL-3.0
