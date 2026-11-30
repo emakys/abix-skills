@@ -144,7 +144,7 @@ GetClass: class_name=/SCWM/CL_MON_*
 SearchObject: type=ENHO, name=*MON*
 
 -- Ver tablas de códigos de excepción
-GetObjectSource: /SCWM/T_EXC_CODE (TABL via ADT URI)
+GetTable: /SCWM/T_EXC_CODE
 
 -- Consultar enhancement spots del monitor
 SearchObject: type=ENHS, name=/SCWM/ES_MON*

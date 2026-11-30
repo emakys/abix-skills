@@ -1,7 +1,12 @@
 ---
 name: sap-btp-cloud-transport-management
-description: |
-  Comprehensive skill for SAP Cloud Transport Management service on SAP BTP. Use when setting up transport landscapes, configuring transport nodes and routes, managing import queues, deploying MTAs across Cloud Foundry environments, integrating with CI/CD pipelines, configuring ABAP environment transports, troubleshooting deployment errors, or implementing change management workflows. Covers entitlements, subscriptions, role collections, service instances, destinations, and API integrations.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP Cloud Transport Management en BTP: nodos y rutas de transporte, colas de importación,
+  transporte de MTAs entre subaccounts de Cloud Foundry, integración con CI/CD y transportes del
+  entorno ABAP. Úsala al montar o diagnosticar el paisaje de transporte en la nube. Frases
+  típicas: «configurar TMS en BTP», «ruta de transporte DEV→QAS», «la importación del MTA falló».
+  No es para órdenes de transporte clásicas de SAP GUI (SE09/STMS).
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

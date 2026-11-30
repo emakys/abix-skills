@@ -186,7 +186,7 @@ Configuración de interpretación de barcode: /SCWM/BARCODEDEF — define qué c
 
 ### Verificar customizing RF activo
 ```
-Tool: ExecuteReport
+Ejecución: se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)
 Parameters:
   program_name: /SCWM/R_RF_CUSTOMIZING_CHECK
   warehouse_number: [WH]

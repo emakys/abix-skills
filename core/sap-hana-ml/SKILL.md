@@ -1,15 +1,12 @@
 ---
 name: sap-hana-ml
-description: |
-  SAP HANA Machine Learning Python Client (hana-ml) development skill.
-  
-  Use when: Building ML solutions with SAP HANA's in-database machine learning
-  using Python hana-ml library for PAL/APL algorithms, DataFrame operations,
-  AutoML, model persistence, and visualization.
-  
-  Keywords: hana-ml, SAP HANA, machine learning, PAL, APL, predictive analytics,
-  HANA DataFrame, ConnectionContext, classification, regression, clustering,
-  time series, ARIMA, gradient boosting, AutoML, SHAP, model storage
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Librería Python hana-ml: machine learning dentro de SAP HANA con PAL/APL, HANA DataFrame,
+  AutoML, clasificación, regresión, clustering, series de tiempo, persistencia de modelos y
+  explicabilidad (SHAP). Úsala cuando el usuario trabaja con Python contra HANA para ML. Frases
+  típicas: «entrenar un modelo con hana-ml», «PAL desde Python», «ConnectionContext», «forecast
+  con ARIMA en HANA».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

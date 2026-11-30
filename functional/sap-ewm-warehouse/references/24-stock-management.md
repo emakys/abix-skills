@@ -161,7 +161,7 @@ La disponibilidad en EWM puede diferir temporalmente de MM-IM durante movimiento
 
 ```
 -- Ver estructura de la tabla de quants
-GetObjectSource: object_type=TABL, name=/SCWM/AQUA
+GetTable: table_name=/SCWM/AQUA
 
 -- Buscar clase de gestión de stock
 SearchObject: type=CLAS, name=/SCWM/CL_QUANT*
@@ -176,7 +176,7 @@ SearchObject: type=ENHO, name=*STOCK_REMOVAL*
 SearchObject: type=PROG, name=/SCWM/R_STOCK*
 
 -- Leer tabla de tipos de stock
-GetObjectSource: object_type=TABL, name=/SCWM/T_STOCK_TYPE
+GetTable: table_name=/SCWM/T_STOCK_TYPE
 ```
 
 ### Clases y BAdIs Clave

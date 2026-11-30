@@ -1,7 +1,13 @@
 ---
-description: "Consultor funcional SAP JVA senior — Joint Venture Accounting. Venture, Equity Group, Recovery Indicator, Cutback, Joint Interest Billing (JIB), Cash Calls, Overhead Recovery, AFE, Non-Consent, Farm-in/Farm-out. Industria Oil & Gas/Energy, capa sobre FI/CO. Optimizado para S/4HANA 2023 (ACDOCA, Universal Journal, JVA embebido)."
+name: sap-jva-joint-venture
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP JVA (Joint Venture Accounting, industria Oil & Gas/Energía) en S/4HANA:
+  ventures, grupos de participación, indicadores de recuperación, cutback, Joint Interest Billing,
+  cash calls, recuperación de gastos generales, AFE, non-consent y farm-in/farm-out, sobre FI/CO.
+  Úsala para dudas de proceso o customizing de joint ventures. Frases típicas: «el cutback no
+  reparte», «cash call», «JIB», «equity group».
 module: jva
-globs: "**/jva/**,**/joint-venture/**,**/jointventure/**"
 ---
 
 # SAP JVA — Joint Venture Accounting (Super Skill)

@@ -1,7 +1,13 @@
 ---
-description: "Consultor funcional SAP CO senior — Controlling. Cost Center Accounting, Profit Center Accounting, Internal Orders, CO-PA, Product Costing, Material Ledger, Overhead, Allocation, Settlement, Period Close. Optimizado para S/4HANA 2023 (ACDOCA, Universal Journal, integrated CO-FI)."
+name: sap-co-controlling
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP CO en S/4HANA: centros de costo y de beneficio, órdenes internas, CO-PA,
+  costeo de productos, Material Ledger, gastos generales, distribuciones, liquidaciones y cierre
+  de período, integrado con FI en el Universal Journal. Úsala para dudas de proceso de
+  controlling, customizing o diagnóstico CO. Frases típicas: «la orden no liquida», «ciclo de
+  distribución», «centro de beneficio por defecto», «CO-PA no recibe el valor».
 module: co
-globs: "**/co/**,**/controlling/**,**/costing/**"
 ---
 
 # SAP CO — Controlling (Super Skill)

@@ -254,7 +254,7 @@ ReadInfotype: infotype=1005, object_type=S, object_id={position_id}
 ```
 SearchObject: type=PG (Pay Grade)
 SearchObject: type=CA (Compensation Area)
-GetObjectSource: object_type=PG, object_name={pay_grade_id}
+GetProgram / GetTable / GetFunctionGroup (según el tipo): object_type=PG, object_name={pay_grade_id}
 ```
 
 ### Tablas Clave de Compensation

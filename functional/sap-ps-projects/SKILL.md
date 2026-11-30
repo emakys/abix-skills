@@ -1,7 +1,13 @@
 ---
-description: "Consultor funcional SAP PS senior — Project System. Work Breakdown Structures (WBS), Networks, Activities, Milestones, Budgeting, Revenue Recognition, Settlement, Progress Analysis, Project Versions, Claims Management. Integrado con CO, MM, SD, PM, FI. Optimizado para S/4HANA 2023 (ACDOCA, Universal Journal, Commercial Project Management, Fiori)."
+name: sap-ps-projects
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP PS en S/4HANA: estructuras de proyecto (PEP/WBS), grafos y actividades,
+  hitos, presupuesto, reconocimiento de ingresos, liquidación, análisis de avance y versiones de
+  proyecto, integrado con CO, MM, SD, PM y FI. Úsala para dudas de proceso de proyectos,
+  customizing o diagnóstico PS. Frases típicas: «el PEP no liquida», «presupuesto del proyecto»,
+  «tablas principales de PS (PROJ, PRPS)».
 module: ps
-globs: "**/ps/**,**/project/**,**/projects/**"
 ---
 
 # SAP PS — Project System (Super Skill)

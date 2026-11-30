@@ -1,11 +1,12 @@
 ---
 name: sap-btp-developer-guide
-description: |
-  Develops business applications on SAP Business Technology Platform (BTP) using CAP (Node.js/Java) or ABAP Cloud. 
-
-  Use when: building cloud applications on SAP BTP, deploying to Cloud Foundry or Kyma runtimes, integrating with SAP HANA Cloud, implementing SAP Fiori UIs, connecting to remote SAP systems, building multitenant SaaS applications, extending SAP S/4HANA or SuccessFactors, setting up CI/CD pipelines, implementing observability, or following SAP development best practices.
-
-  Keywords: SAP BTP, Business Technology Platform, CAP, Cloud Application Programming Model, ABAP Cloud, Cloud Foundry, Kyma, SAP HANA Cloud, SAP Fiori, SAPUI5, CI/CD, observability, multitenant, SaaS, SAP BTP ABAP environment, SAP Business Application Studio, SAP Cloud SDK, SAP Integration Suite, SAP Event Mesh, SAP Connectivity Service, SAP Destination Service, XSUAA, OAuth, OpenID Connect, OData, CDS, Core Data Services, ABAP CDS, ABAP RESTful Application Programming Model, RAP, ABAP development, SAP BTP development
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Guía de desarrollo de aplicaciones en SAP BTP con CAP (Node.js/Java) o ABAP Cloud: arquitectura,
+  Fiori, conexión a sistemas remotos, SaaS multitenant, extensiones de S/4HANA o SuccessFactors,
+  CI/CD y observabilidad. Úsala para decidir el enfoque de una aplicación nueva en BTP o seguir
+  las prácticas recomendadas de SAP. Frases típicas: «cómo construyo una extensión side-by-side»,
+  «CAP o ABAP Cloud para esto», «app multitenant en BTP».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

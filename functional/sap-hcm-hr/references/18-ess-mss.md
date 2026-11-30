@@ -160,7 +160,7 @@ HRMSS_OVP_*     " Overview Pages MSS
 ### Verificar Objetos de un Paquete (MCP)
 ```
 SearchObject: type=DEVC, name=HRESS
-GetObjectSource: object_type=DEVC, object_name=HRESS
+GetProgram / GetTable / GetFunctionGroup (según el tipo): object_type=DEVC, object_name=HRESS
 ```
 
 ---

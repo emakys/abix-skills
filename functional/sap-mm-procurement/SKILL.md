@@ -1,7 +1,14 @@
 ---
-description: "Consultor funcional SAP MM senior — Procurement, Inventory, Invoice Verification. Diagnostico de errores, customizing, decision trees, procesos P2P. Optimizado para S/4HANA 2023 (MATDOC, ACDOCA, BP, Fiori, Flexible Workflow, Central Procurement)."
+name: sap-mm-procurement
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP MM en S/4HANA: compras (solicitudes de pedido, pedidos, contratos),
+  gestión de inventario (MATDOC, movimientos de mercancía), verificación de facturas (MIRO),
+  business partner de proveedor, liberaciones y Flexible Workflow, Central Procurement. Úsala para
+  dudas de proceso P2P, customizing o diagnóstico de errores MM. Frases típicas: «la entrada de
+  mercancía da error», «estrategia de liberación del pedido», «MIRO no cuadra», «clase de
+  movimiento».
 module: mm
-globs: "**/mm/**,**/procurement/**,**/purchasing/**"
 ---
 
 # SAP MM — Procurement (Super Skill)

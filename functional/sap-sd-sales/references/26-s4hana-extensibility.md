@@ -141,7 +141,7 @@ Verificar si un objeto es released:
   ADT (Eclipse) → objeto → Properties → API State = "Released"
   SE80 → objeto → propiedades → API State = "Released"
   O via MCP:
-  ReadView("I_SalesOrderTP")
+  GetDdl("I_SalesOrderTP")
   -- Buscar: apiState = "released", releaseContract = "C1"
 
 Tipos de released objects SD:
@@ -501,8 +501,8 @@ SearchObject("SD_OUT_S4*")
 SearchObject("SD_PTR_S4*")
 
 -- Verificar si una CDS view SD es released
-ReadView("I_SalesOrderTP")
-ReadView("I_BillingDocumentTP")
+GetDdl("I_SalesOrderTP")
+GetDdl("I_BillingDocumentTP")
 -- Buscar: apiState = "released", releaseContract = "C1"
 
 -- Buscar campos custom existentes en pedido

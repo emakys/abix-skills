@@ -1,6 +1,13 @@
 ---
 name: sap-atc-cloudification
-description: Configure ATC clean core and Cloud Readiness checks using the SAP Cloudification Repository, and map ATC findings to clean core levels (A, B, C, D). Use when users ask about ATC check variants for cloud readiness, clean core compliance, clean core levels, released/classic/internal/noAPI object classification, cloudification repository setup, objectReleaseInfo or objectClassifications JSON files, ATC exemptions, changelog for SAP objects, SAP Cloud ERP or SAP Cloud ERP Private API validation, or migrating custom code to ABAP Cloud. Triggers include "configure ATC cloud readiness", "set up clean core check", "cloudification repository URL", "released APIs check", "which level is this ATC finding", "ATC priority 1 clean core", "ATC exemption", "changelog for SAP objects", or "which JSON file for my S/4HANA version".
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Configuración del ATC (ABAP Test Cockpit) para clean core y cloud readiness con el repositorio
+  de cloudificación de SAP: variantes de check, URLs de los JSON de objectReleaseInfo, exenciones,
+  changelog de objetos SAP y cómo mapear cada hallazgo ATC a un nivel A-D. Úsala al configurar el
+  ATC o interpretar sus resultados. Frases típicas: «configurar ATC cloud readiness», «qué nivel
+  es este hallazgo», «qué JSON corresponde a mi versión», «exención ATC». Para correr el ATC desde
+  ABIX existe el comando /atc.
 ---
 
 # ATC Clean Core & Cloudification Repository Checks

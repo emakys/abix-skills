@@ -1,9 +1,11 @@
 ---
 name: sap-btp-service-manager
-description: |
-  This skill provides comprehensive knowledge for SAP Service Manager on SAP Business Technology Platform (BTP). It should be used when managing service instances, bindings, brokers, and platforms across Cloud Foundry, Kyma, Kubernetes, and other environments. Use when provisioning services via SMCTL CLI, BTP CLI, or REST APIs, configuring OAuth2 authentication, working with the SAP BTP Service Operator in Kubernetes, troubleshooting service consumption issues, or implementing cross-environment service management.
-
-  Keywords: SAP Service Manager, BTP, service instances, service bindings, SMCTL, service broker, OSBAPI, Cloud Foundry, Kyma, Kubernetes, service-manager, service-operator-access, subaccount-admin, OAuth2, X.509, service marketplace, service plans, rate limiting, cf create-service, btp create services/instance, ServiceInstance CRD, ServiceBinding CRD
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP Service Manager en BTP: instancias, bindings, brokers y plataformas en Cloud Foundry, Kyma y
+  Kubernetes, con SMCTL, btp CLI, API REST y el SAP BTP Service Operator. Úsala al aprovisionar o
+  diagnosticar servicios BTP entre entornos. Frases típicas: «crear un service binding en Kyma»,
+  «smctl», «ServiceInstance CRD».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

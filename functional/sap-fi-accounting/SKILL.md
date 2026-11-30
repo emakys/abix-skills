@@ -1,11 +1,13 @@
 ---
 name: sap-fi-accounting
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP FI en S/4HANA: libro mayor, cuentas por pagar y por cobrar, activos
+  fijos (FI-AA), bancos, impuestos y retenciones, programa de pagos (F110), compensaciones,
+  cierre, Universal Journal (ACDOCA) y Central Finance. Úsala para dudas de proceso, customizing o
+  diagnóstico contable. Frases típicas: «por qué no compensa esta partida», «clase de documento»,
+  «retención en la fuente», «cuenta de mayor», «F110 no paga», «documento contable en ACDOCA».
 module: FI
-description: >
-  Consultor funcional SAP FI senior — Financial Accounting.
-  General Ledger, Accounts Payable, Accounts Receivable, Asset Accounting,
-  Bank Accounting, Tax, Automatic Payments, Closing Operations, Reporting.
-  Optimizado para S/4HANA 2023 (ACDOCA, Universal Journal, Central Finance).
 ---
 
 # SAP FI — Financial Accounting Expert

@@ -9,7 +9,7 @@
 2. CreateClass(class_name="ZCL_EXAMPLE", package="ZDEV", transport_request="S4DK900123",
                description="Clase ejemplo")
 
-3. UpdateClassSource(class_name="ZCL_EXAMPLE", transport_request="S4DK900123",
+3. UpdateClass(class_name="ZCL_EXAMPLE", transport_request="S4DK900123",
                      source="CLASS zcl_example DEFINITION PUBLIC...\nENDCLASS.\nCLASS zcl_example IMPLEMENTATION.\nENDCLASS.")
 
 4. CheckClass(class_name="ZCL_EXAMPLE")
@@ -53,7 +53,7 @@ Paso 3: BDEF Interface
 
 Paso 4: Behavior Pool (clase)
   CreateClass(class_name="ZCL_BP_I_MATERIAL")
-  UpdateClassSource(class_name="ZCL_BP_I_MATERIAL", source="CLASS zcl_bp_i_material DEFINITION...")
+  UpdateClass(class_name="ZCL_BP_I_MATERIAL", source="CLASS zcl_bp_i_material DEFINITION...")
   ActivateClass(class_name="ZCL_BP_I_MATERIAL")
 
 Paso 5: CDS Consumption (projection)
@@ -75,7 +75,7 @@ Paso 8: Service Definition
 Paso 9: Service Binding
   CreateServiceBinding(srvb_name="ZUI_MATERIAL_O4", ...)
   ActivateServiceBinding(srvb_name="ZUI_MATERIAL_O4")
-  PublishServiceBinding(srvb_name="ZUI_MATERIAL_O4")
+  ActivateServiceBinding(name="ZUI_MATERIAL_O4")   # no hay tool para publicar: ActivateServiceBinding y luego publicar en SAP (ADT "Publish" o /IWFND/V4_ADMIN)
 ```
 
 ## Deploy de Function Module
@@ -98,7 +98,7 @@ Paso 9: Service Binding
 ```
 1. SearchObject(query="ZCL_EXAMPLE") → confirmar que existe
 2. ReadClass(class_name="ZCL_EXAMPLE") → leer version actual (opcional, para diff)
-3. UpdateClassSource(class_name="ZCL_EXAMPLE", source="...", transport_request="...")
+3. UpdateClass(class_name="ZCL_EXAMPLE", source="...", transport_request="...")
 4. CheckClass(class_name="ZCL_EXAMPLE")
 5. ActivateClass(class_name="ZCL_EXAMPLE")
 ```
@@ -107,17 +107,17 @@ Paso 9: Service Binding
 
 ```
 1. ActivateServiceBinding(srvb_name="ZUI_MATERIAL_O4")
-2. PublishServiceBinding(srvb_name="ZUI_MATERIAL_O4")
+2. ActivateServiceBinding(name="ZUI_MATERIAL_O4") — no hay tool para publicar: ActivateServiceBinding y luego publicar en SAP (ADT "Publish" o /IWFND/V4_ADMIN)
    → Registra el servicio en el gateway
-3. GetServiceBindingStatus(srvb_name="ZUI_MATERIAL_O4")
+3. GetServiceBinding(srvb_name="ZUI_MATERIAL_O4")
    → Verifica que esta publicado
 ```
 
 ## Eliminar Objeto (con analisis de impacto)
 
 ```
-1. GetObjectDeletionAnalysis(object_name="ZCL_OLD", object_type="CLAS")
+1. GetWhereUsed(object_name="ZCL_OLD", object_type="CLAS")
    → Muestra dependencias que se romperian
-2. WhereUsed(object_name="ZCL_OLD") → confirmar que no se usa
+2. GetWhereUsed(object_name="ZCL_OLD") → confirmar que no se usa
 3. DeleteClass(class_name="ZCL_OLD", transport_request="...")
 ```

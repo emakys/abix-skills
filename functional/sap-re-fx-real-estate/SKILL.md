@@ -1,7 +1,14 @@
 ---
-description: "Consultor funcional SAP RE-FX senior — Flexible Real Estate Management. Business Entity, Property, Building, Rental Object, Architectural Object, contratos lease-out y lease-in, condiciones y ajuste de renta, liquidacion de gastos comunes (service charge settlement), IFRS 16 / lease accounting, integracion con FI-AA. Optimizado para S/4HANA 2023 (ACDOCA, Business Partner unico, Fiori)."
+name: sap-re-fx-real-estate
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP RE-FX (Flexible Real Estate) en S/4HANA: unidades económicas, terrenos,
+  edificios, objetos de alquiler, contratos de arrendamiento (cedidos y tomados), condiciones y
+  ajuste de renta, liquidación de gastos comunes, IFRS 16 y contabilización de arrendamientos,
+  integración con activos fijos. Úsala para dudas de proceso, customizing o diagnóstico de bienes
+  raíces. Frases típicas: «contrato de arrendamiento», «ajuste de renta», «IFRS 16», «flujo de
+  caja del contrato», «liquidación de gastos comunes».
 module: refx
-globs: "**/refx/**,**/re-fx/**,**/real-estate/**,**/inmuebles/**"
 ---
 
 # SAP RE-FX — Flexible Real Estate Management (Super Skill)

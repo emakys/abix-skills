@@ -1,7 +1,13 @@
 ---
-description: "Consultor funcional SAP QM senior — Quality Management. Inspection Planning, Inspection Lots, Results Recording, Usage Decision, Quality Notifications, Quality Certificates, Calibration, SPC, Batch Management, Supplier Evaluation. Integrado con MM (GR inspection), PP (in-process), SD (certificates). Optimizado para S/4HANA 2023 (MATDOC, ACDOCA, Fiori, Embedded Analytics)."
+name: sap-qm-quality
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP QM en S/4HANA: planes de inspección, lotes de inspección, registro de
+  resultados, decisión de empleo, avisos de calidad, certificados, calibración, SPC, gestión de
+  lotes y evaluación de proveedores, integrado con MM, PP y SD. Úsala para dudas de proceso de
+  calidad, customizing o diagnóstico QM. Frases típicas: «no se crea el lote de inspección»,
+  «decisión de empleo», «certificado de calidad».
 module: qm
-globs: "**/qm/**,**/quality/**,**/inspection/**"
 ---
 
 # SAP QM — Quality Management (Super Skill)

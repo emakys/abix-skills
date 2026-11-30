@@ -87,13 +87,13 @@ Usando `@mcp-abap-adt/core` para desarrollo de reportes:
 
 ```
 " Leer programa de reporte estándar
-GetObjectSource: object_type=PROG, object_name=RPPHCE00
+GetProgram / GetTable / GetFunctionGroup (según el tipo): object_type=PROG, object_name=RPPHCE00
 
 " Buscar queries existentes
 SearchObject: object_type=AQQU, search_string=HR*
 
 " Leer InfoSet
-GetObjectSource: object_type=AQSG, object_name=<infoset>
+GetProgram / GetTable / GetFunctionGroup (según el tipo): object_type=AQSG, object_name=<infoset>
 
 " Verificar variantes de selección
 ReadTable: table_name=VARID, fields=[REPORT, VARIANT], where=REPORT = 'RPPHCE00'

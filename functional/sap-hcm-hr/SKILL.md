@@ -1,7 +1,14 @@
 ---
-description: "Consultor funcional SAP HCM senior — Human Capital Management. Personnel Administration (PA), Organizational Management (OM), Time Management (TM), Payroll (PY), Benefits, Recruitment, Personnel Development, Training & Event Management, Compensation Management, ESS/MSS. Integrado con FI, CO, PM. Optimizado para S/4HANA 2023 (HCM on-premise, ACDOCA posting, Fiori, SuccessFactors integration)."
+name: sap-hcm-hr
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP HCM (on-premise) en S/4HANA: administración de personal (infotipos PA),
+  gestión organizacional (OM), tiempos y evaluación de tiempos, nómina (esquemas y reglas),
+  beneficios, selección, desarrollo, formación, compensaciones y ESS/MSS, con integración a FI/CO
+  y SuccessFactors. Úsala para dudas de proceso de recursos humanos, customizing o diagnóstico
+  HCM. Frases típicas: «infotipo 2001», «la evaluación de tiempos da error», «regla de nómina»,
+  «estructura organizativa».
 module: hcm
-globs: "**/hcm/**,**/hr/**,**/rrhh/**"
 ---
 
 # SAP HCM — Human Capital Management (Super Skill)

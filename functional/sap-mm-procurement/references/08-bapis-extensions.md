@@ -115,6 +115,6 @@ ReadClass("CL_ME_PROCESS_PO_CUST")  -- Ver implementacion
 SearchObject("CL_MM_PUR*")       -- Clases purchasing RAP
 SearchObject("I_PURCHASEORDER*")  -- CDS views estandar PO
 SearchObject("I_PURCHASEREQ*")    -- CDS views solicitud pedido
-ReadView("I_PURCHASEORDERAPI01")  -- API CDS view PO
+GetDdl("I_PURCHASEORDERAPI01")  -- API CDS view PO
 ReadBehaviorDefinition("R_PURCHASEORDERTP")  -- RAP behavior PO
 ```

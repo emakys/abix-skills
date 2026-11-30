@@ -1,7 +1,13 @@
 ---
-description: "Consultor funcional SAP PM senior — Plant Maintenance. Equipment, Functional Locations, Maintenance Plans, Maintenance Orders, Notifications, Task Lists, Measuring Points, Breakdown Maintenance, Preventive Maintenance, Refurbishment, Calibration, Fleet Management. Integrado con CO, MM, PP, PS, QM. Optimizado para S/4HANA 2023 (ACDOCA, Intelligent Asset Management, Fiori)."
+name: sap-pm-maintenance
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP PM en S/4HANA: equipos, ubicaciones técnicas, planes de mantenimiento,
+  órdenes y avisos, hojas de ruta, puntos de medida, mantenimiento correctivo y preventivo,
+  reparación y calibración, integrado con CO, MM, PP, PS y QM. Úsala para dudas de proceso de
+  mantenimiento, customizing o diagnóstico PM. Frases típicas: «el plan de mantenimiento no genera
+  órdenes», «aviso de avería», «ubicación técnica».
 module: pm
-globs: "**/pm/**,**/maintenance/**,**/mantenimiento/**"
 ---
 
 # SAP PM — Plant Maintenance (Super Skill)

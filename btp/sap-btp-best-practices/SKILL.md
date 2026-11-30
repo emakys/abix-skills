@@ -1,9 +1,12 @@
 ---
 name: sap-btp-best-practices
-description: |
-  SAP BTP best practices for enterprise architecture, account management, security, and operations, with verification evidence tracked in the repository ledger. Use when planning BTP implementations, setting up account hierarchies, configuring environments, implementing authentication, designing CI/CD pipelines, establishing governance, building Platform Engineering teams, implementing failover strategies, or managing application lifecycle on SAP BTP.
-
-  Keywords: SAP BTP, account hierarchy, global account, directory, subaccount, Cloud Foundry, Kyma, ABAP, SAP Identity Authentication, CI/CD, governance, Platform Engineering, failover, multi-region, SAP BTP best practices
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Buenas prácticas de arquitectura y operación en SAP BTP: jerarquía de cuentas (global account,
+  directorios, subaccounts), entornos Cloud Foundry/Kyma/ABAP, autenticación con Identity
+  Authentication, CI/CD, gobierno, Platform Engineering, alta disponibilidad y ciclo de vida.
+  Úsala al diseñar o revisar una implantación BTP. Frases típicas: «cómo organizo los
+  subaccounts», «estrategia de cuentas BTP», «gobierno de BTP», «failover multi-región».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

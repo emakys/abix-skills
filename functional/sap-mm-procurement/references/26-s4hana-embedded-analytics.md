@@ -89,11 +89,11 @@ SearchObject("C_Material*Query")
 SearchObject("C_Supplier*Query")
 
 -- Leer estructura de una CDS analitica
-ReadView("C_PurchasingDocumentItemQuery")
-ReadView("C_MaterialStockQuery")
+GetDdl("C_PurchasingDocumentItemQuery")
+GetDdl("C_MaterialStockQuery")
 
 -- Verificar annotations analiticas
-ReadView("C_PurchaseOrderItemQuery")
+GetDdl("C_PurchaseOrderItemQuery")
 -- Buscar: @Analytics.query: true, @Aggregation.default: #SUM
 ```
 

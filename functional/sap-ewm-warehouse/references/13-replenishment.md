@@ -167,7 +167,7 @@ GetFunctionGroup: /SCWM/REPLENISHMENT → funciones core
 
 -- Ver configuracion de bins
 SearchObject: tipo TABL, nombre "/SCWM/LGPLA" → estructura bin master
-GetObjectSource: via ADT URI para includes de reabastecimiento
+GetInclude: includes de reabastecimiento
 
 -- BAdIs de extension
 SearchObject: tipo DEVC, nombre "/SCWM/REPLENISHMENT"

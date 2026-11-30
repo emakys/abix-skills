@@ -1,19 +1,14 @@
 ---
 name: sap-clean-core
-description: >
-  Skill sobre la estrategia Clean Core de SAP y el modelo de extensibilidad A-B-C-D
-  (agosto 2025). Úsalo SIEMPRE que el usuario pregunte sobre: clean core SAP,
-  niveles A/B/C/D de extensibilidad, ABAP Cloud development model, APIs liberadas
-  (released APIs), APIs clásicas (classic APIs), objetos internos SAP, objetos
-  noAPI, cloudification repository, ATC (ABAP Test Cockpit), variantes de check
-  CLOUD_READINESS / S4HANA_READINESS, objectReleaseInfo JSON, Simplification Database
-  (SYCM), código custom en S/4HANA, upgrade readiness, código Z en S/4HANA,
-  BAPI como clean core, desarrollo ABAP en BTP, tier 1/2/3 (modelo antiguo),
-  extensibilidad on-stack vs side-by-side, SAP BTP ABAP environment, ABAP language
-  version, wrapper de APIs clásicas, SAP Note 3565942, transformación de código ECC
-  a S/4HANA, o cualquier pregunta sobre qué está permitido desarrollar en SAP
-  S/4HANA Cloud Private Edition u on-premise sin romper la upgrade-safety.
-  Aplica aunque el usuario no mencione "clean core" explícitamente.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Clean Core y modelo de extensibilidad A-B-C-D de SAP, y la verificación de si un objeto SAP se
+  puede usar desde código ABAP Cloud: estado de liberación (ARS_W_API_STATE, contrato C1),
+  sucesores de tablas y vistas no liberadas, repositorio de cloudificación (objectReleaseInfo),
+  versión de lenguaje, wrappers y SYCM. Úsala antes de usar una tabla o vista SAP en un objeto
+  ABAP Cloud y siempre que SAP diga «The use of … is not permitted». Frases típicas: «¿está
+  liberada esta vista?», «¿qué uso en lugar de BSEG/TCURX?», «nivel clean core de esta extensión»,
+  «es ABAP Cloud o estándar».
 ---
 
 # SAP Clean Core — Modelo de Extensibilidad A-B-C-D
@@ -22,6 +17,61 @@ Estrategia oficial SAP publicada en agosto 2025. Reemplaza el modelo de 3 tiers 
 con un modelo de 4 niveles más pragmático y gradual.
 Fuente oficial: https://sap.github.io/abap-atc-cr-cv-s4hc (Cloudification Repository Viewer)
 Repositorio GitHub: https://github.com/SAP/abap-atc-cr-cv-s4hc
+
+---
+
+## 0. Antes de usar un objeto SAP en código ABAP Cloud — verifícalo (ABIX)
+
+Es el error más repetido en proyectos reales con ABIX: el modelo escribe una vista CDS o una
+tabla SAP que **existe** pero **no está liberada**, y SAP rechaza el objeto al hacer el check:
+`The use of CDS Entity I_TAXITEM is not permitted` / `The use of Table TCURX is not permitted. Use CDS Entity I_CURRENCY instead`.
+Que un objeto exista (TADIR) NO significa que se pueda usar. Verifica ANTES de escribirlo.
+
+**1. ¿El objeto que estás escribiendo es ABAP Cloud?** Solo ahí aplica la restricción.
+
+| Dónde | Campo | Valores |
+|---|---|---|
+| Clase / programa | `PROGDIR-UCCHECK` (`NAME LIKE 'ZCL_X=%CP'`, `STATE = 'A'`) | vacío o `X` = Standard ABAP (sin restricción) · `5` = ABAP for Cloud Development · `2` = ABAP for Key Users |
+| CDS (DDLS) | `DDDDLSRC-ABAP_LANGUAGE_VERSION` (`AS4LOCAL = 'A'`) | mismos valores |
+| Repo abapGit | `<ABAP_LANGU_VERSION>` (CLAS) / `<ABAP_LANGUAGE_VERSION>` (DDLS, DCLS) | mismos valores |
+
+**2. ¿Está liberado lo que vas a usar?** Con SAP conectado, una consulta (tool `GetSqlQuery`):
+
+```sql
+SELECT OBJECT_TYPE, OBJECT_NAME, COMPATIBILITY_CONTRACT, RELEASE_STATE,
+       USE_IN_KEY_USER_APPS, SUCCESSOR_OBJECT_TYPE, SUCCESSOR_OBJECT_NAME
+  FROM ARS_W_API_STATE
+ WHERE OBJECT_NAME IN ( 'TCURX', 'I_TAXITEM', 'I_CURRENCY' )
+```
+
+- Se puede usar si `RELEASE_STATE = 'RELEASED'` con contrato `C1`. En un objeto de Key User, además `USE_IN_KEY_USER_APPS = 'X'`.
+- `NOT_TO_BE_RELEASED` con `SUCCESSOR_OBJECT_NAME` → usa el sucesor (es lo que SAP propone).
+- **Sin fila = no liberado para ABAP Cloud.** Ojo con la palabra "liberada": una vista con `@VDM.lifecycle.contract.type: #PUBLIC_LOCAL_API` (p. ej. `I_TAXITEM`) es una API pública **para código Standard ABAP**, y en ADT puede verse como liberada; pero si no tiene estado C1 con *Use in Cloud Development*, un objeto ABAP Cloud la rechaza (`… is not permitted`). Responde siempre distinguiendo los dos usos. Busca una alternativa: `... WHERE OBJECT_TYPE = 'DDLS' AND RELEASE_STATE = 'RELEASED' AND OBJECT_NAME LIKE 'I_LEDGERGROUP%'`.
+- El SQL libre de ADT no acepta líneas de más de 255 caracteres: deja espacios entre los elementos del `IN ( … )`.
+
+Sin SAP conectado: el mismo dato está en `references/objectReleaseInfo_PCELatest.json` (on-premise / Private
+Edition) de esta skill. Búscalo por nombre, sin abrir el archivo entero (pesa 12 MB):
+`grep -o '"objectKey":"I_TAXITEM"[^}]*' .claude/skills/sap-clean-core/references/objectReleaseInfo_PCELatest.json`.
+Si no aparece, no está liberado.
+
+**3. Casos que ya fallaron en proyectos reales** (verificado en S/4HANA 2023 FPS03, 29-nov-2026):
+
+| No liberado (falla en ABAP Cloud) | Usar en su lugar (liberado C1) |
+|---|---|
+| `TCURX`, `TCURC` | `I_CURRENCY` |
+| `BKPF` | `I_JOURNALENTRY` |
+| `BSEG` | `I_OPERATIONALACCTGDOCITEM` |
+| `LFA1` / `KNA1` | `I_SUPPLIER` / `I_CUSTOMER` |
+| `T001` | `I_COMPANYCODE` |
+| `SKA1` | `I_GLACCOUNTINCHARTOFACCOUNTS` |
+| `ACDOCA` | sin sucesor registrado en ARS; la vista liberada sobre el diario universal es `I_JOURNALENTRYITEM` |
+| `I_TAXITEM`, `BSET`, `P_BSET` | `I_OPERATIONALACCTGDOCTAXITEM` (revisa que tenga los campos que necesitas) |
+| `I_BPEMAILADDRESS` | `I_ADDRESSEMAILADDRESS_2`, `I_ADDRCURDEFAULTEMAILADDRESS` o `I_BUSPARTEMAILADDRESSTP_3` (este último no sirve en Key User) |
+| `I_BUSINESSPARTNERADDRESS` | `I_BUSINESSPARTNERADDRESSTP_3` |
+| `I_LEDGERGROUPVH` | `I_LEDGERGROUP` / `I_LEDGERGROUPTEXT` |
+| `I_WITHHOLDINGTAXTYPETEXT`, `I_REACCOUNTINGOBJECT` | sin equivalente liberado directo: evalúa `I_WITHHOLDINGTAXCODE` / `I_WITHHOLDINGTAXITEM`, o un wrapper (sección 6) |
+
+La lista de liberados cambia con cada release: ante la duda, consulta el sistema.
 
 ---
 
@@ -157,7 +207,7 @@ El repositorio GitHub contiene los archivos JSON con el estado de cada objeto SA
 | `objectClassifications_SAP.json` | Clasificación clean core: `classicAPI` (B), `internalAPI` (C con sucesora), `noAPI` (D) | 8.601 |
 | `objectClassifications.json` | Formato anterior; ya no existe en el repositorio oficial. No usar | — |
 
-Para buscar un objeto: campo `objectKey` (nombre) + `tadirObject` (tipo); la sucesora está en `successors[]`. Son una **foto**: SAP los actualiza con cada release/feature pack, y se renuevan con esta skill (Skills → Actualizar Skills). ABIX las usa en `/validar todo` para dar a cada hallazgo ATC su nivel A-D y su sucesora.
+Para buscar un objeto: campo `objectKey` (nombre) + `tadirObject` (tipo); la sucesora está en `successors[]`. Son una **foto**: SAP los actualiza con cada release/feature pack, y se renuevan con esta skill (Skills → Actualizar Skills). ABIX las usa en el comando `/atc` para dar a cada hallazgo ATC su nivel A-D y su sucesora.
 
 ### Estados de un objeto en el repositorio
 

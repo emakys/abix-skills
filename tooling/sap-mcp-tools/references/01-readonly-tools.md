@@ -13,7 +13,7 @@ Tools disponibles en modo REPO (`--exposition=readonly`). No modifican el sistem
 | `ReadDomain` | DOMA | Lee definicion, fixed values y metadata |
 | `ReadFunctionGroup` | FUGR | Lee function group metadata |
 | `ReadFunctionModule` | FUNC | Lee source y metadata de Function Module |
-| `ReadInclude` | PROG | Lee source de un include |
+| `GetInclude` | PROG | Lee source de un include |
 | `ReadInterface` | INTF | Lee source y metadata de Interface |
 | `ReadMetadataExtension` | DDLX | Lee source y metadata de Metadata Extension |
 | `ReadProgram` | PROG | Lee source y metadata de programa ABAP |
@@ -27,7 +27,7 @@ Tools disponibles en modo REPO (`--exposition=readonly`). No modifican el sistem
 
 | Tool | Descripcion |
 |------|-------------|
-| `GetClassSource` | Source code principal de la clase |
+| `GetClass` | Source code principal de la clase |
 | `GetLocalDefinitions` | locals_def — definiciones locales |
 | `GetLocalTypes` | locals_imp — implementaciones locales |
 | `GetLocalTestClass` | testclasses — clase de test local |
@@ -38,11 +38,10 @@ Tools disponibles en modo REPO (`--exposition=readonly`). No modifican el sistem
 | Tool | Descripcion |
 |------|-------------|
 | `SearchObject` | Buscar objetos por nombre, tipo, paquete. Soporta wildcards (*) |
-| `SearchTransport` | Buscar transportes por patron |
-| `WhereUsed` | Analisis de uso — donde se referencia un objeto |
-| `GetPackageStructure` | Estructura y sub-paquetes de un DEVC |
-| `GetPackageHierarchy` | Jerarquia de paquetes |
-| `GetObjectDeletionAnalysis` | Analisis de impacto antes de eliminar |
+| `ListTransports` | Buscar transportes por patron |
+| `GetWhereUsed` | Analisis de uso — donde se referencia un objeto |
+| `GetPackageTree` | Estructura y sub-paquetes de un DEVC |
+| `GetWhereUsed` | Analisis de impacto antes de eliminar |
 
 ## Analisis y Verificacion
 
@@ -59,21 +58,19 @@ Tools disponibles en modo REPO (`--exposition=readonly`). No modifican el sistem
 
 | Tool | Descripcion |
 |------|-------------|
-| `GetDumps` | Lista ultimos dumps ST22 del sistema |
-| `ReadDump` | Lee detalle completo de un dump (raw text, stack trace) |
+| `RuntimeListFeeds` | Feeds de runtime: con `feed_type: "dumps"` lista los dumps ST22 (también `system_messages`, `gateway_errors`) |
+| `RuntimeGetDumpById` | Detalle completo de un dump (raw text, stack trace). El id que trae el feed es una ruta: pasar solo el último segmento |
 | `RuntimeRunProgramWithProfiling` | Ejecuta programa con profiler (SAT) |
 | `RuntimeRunClassWithProfiling` | Ejecuta clase con profiler |
 | `RuntimeListProfilerTraceFiles` | Lista trazas del profiler |
 | `RuntimeAnalyzeProfilerTrace` | Analiza hotspots, tiempos, SQL de una traza |
-| `RuntimeGetProgramCallStack` | Obtiene call stack de ejecucion |
 
 ## Transportes
 
 | Tool | Descripcion |
 |------|-------------|
-| `GetTransportRequests` | Lista transportes del usuario (modifiable + released) |
-| `SearchTransport` | Buscar transportes por patron de nombre |
-| `GetTransportContent` | Objetos dentro de un transporte |
+| `ListTransports` | Lista transportes del usuario (modifiable + released) |
+| `GetTransport` | Objetos dentro de un transporte |
 
 ## Enhancement
 

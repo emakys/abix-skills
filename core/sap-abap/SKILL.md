@@ -1,12 +1,14 @@
 ---
 name: sap-abap
-description: |
-  Comprehensive ABAP development skill for SAP systems. Use when writing ABAP code,
-  working with internal tables, structures, ABAP SQL, object-oriented programming,
-  RAP (RESTful Application Programming Model), CDS views, EML statements, ABAP Cloud
-  development, string processing, dynamic programming, RTTI/RTTC, field symbols,
-  data references, exception handling, or ABAP unit testing. Covers both classic
-  ABAP and modern ABAP for Cloud Development patterns.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Desarrollo ABAP en general: sintaxis moderna (7.40+), tablas internas, ABAP SQL, expresiones
+  constructoras, orientación a objetos, excepciones, field-symbols y referencias, RTTI,
+  procesamiento de strings, RAP/EML, ABAP Unit, y las diferencias entre ABAP clásico y ABAP for
+  Cloud Development. Úsala al escribir, revisar, corregir u optimizar código ABAP (clases,
+  programas, módulos de función, includes). Frases típicas: «crea una clase que…», «corrige este
+  método», «optimiza este SELECT», «por qué da este error de sintaxis», «cómo hago un LOOP AT
+  GROUP», «convierte esto a ABAP moderno».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"
@@ -33,6 +35,19 @@ metadata:
 ## When to Use This Skill
 
 Use this skill when writing or reviewing ABAP code, modernizing classic ABAP to ABAP Cloud-compatible patterns, working with RAP or EML, implementing ABAP SQL, designing unit tests, or troubleshooting language/runtime behavior across supported ABAP releases.
+
+<!-- ABIX: sección propia de ABIX sobre una skill sincronizada desde secondsky. Re-aplicar tras cada sync. -->
+## ABIX — Verifica en SAP antes de afirmar o usar un objeto
+
+Con SAP conectado, lo que el código va a usar se verifica en el sistema, no se supone:
+
+- **Campos y claves de una tabla:** `SELECT FIELDNAME, KEYFLAG, ROLLNAME, CHECKTABLE FROM DD03L WHERE TABNAME = 'ZTABLA' AND AS4LOCAL = 'A' ORDER BY POSITION`.
+- **Valores admitidos de un campo:** valores fijos en `DD07L`/`DD07T` (`DOMNAME`); si el dominio no tiene, mira `DD01L-ENTITYTAB` (tabla de valores) y la `CHECKTABLE` del campo.
+- **Vista o tabla SAP en un objeto ABAP Cloud** (versión de lenguaje `5`, o `2` en Key User): debe estar liberada. Consulta `ARS_W_API_STATE` (`RELEASE_STATE = 'RELEASED'`, contrato `C1`); sin fila = no liberada; con `SUCCESSOR_OBJECT_NAME` = usa ese sucesor. Procedimiento completo y casos reales en la skill `sap-clean-core`, sección 0. Ejemplos: `TCURX` → `I_CURRENCY`, `BSEG` → `I_OPERATIONALACCTGDOCITEM`, `I_TAXITEM` → `I_OPERATIONALACCTGDOCTAXITEM`.
+- **Versión de lenguaje de una clase:** `SELECT UCCHECK FROM PROGDIR WHERE NAME LIKE 'ZCL_X=%CP' AND STATE = 'A'` (vacío/`X` = Standard ABAP, `5` = ABAP Cloud, `2` = Key User).
+
+El SQL libre de ADT no acepta líneas de más de 255 caracteres: deja espacios dentro de las listas `IN ( … )`.
+<!-- /ABIX -->
 
 ## Version Compatibility
 

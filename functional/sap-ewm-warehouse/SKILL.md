@@ -1,7 +1,13 @@
 ---
-description: "Consultor funcional SAP EWM senior — Extended Warehouse Management. Warehouse Structure, Storage Bins, Products, Inbound/Outbound Delivery Processing, Wave Management, Pick/Pack/Ship, Putaway Strategies, Stock Removal Strategies, Slotting, Physical Inventory, Labor Management, Yard Management, Cross-Docking, Value-Added Services, RF Framework. Integrado con MM, SD, PP, TM. Optimizado para S/4HANA 2023 (Embedded EWM, MATDOC, Fiori)."
+name: sap-ewm-warehouse
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP EWM en S/4HANA: estructura del almacén y ubicaciones, entradas y salidas
+  de mercancía, olas, picking/packing/expedición, estrategias de ubicación y retiro, slotting,
+  inventario físico, gestión de mano de obra, patio, cross-docking, servicios de valor agregado y
+  RF. Úsala para dudas de proceso de almacén, customizing o diagnóstico EWM. Frases típicas: «la
+  tarea de almacén no se crea», «estrategia de ubicación», «ola de picking», «monitor de almacén».
 module: ewm
-globs: "**/ewm/**,**/warehouse/**,**/almacen/**"
 ---
 
 # SAP EWM — Extended Warehouse Management (Super Skill)

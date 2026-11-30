@@ -142,7 +142,7 @@ SELECT pernr, begda, endda, ktart, kverb, krest
   INTO TABLE @DATA(lt_cuotas).
 ```
 
-Herramienta MCP recomendada: `GetObjectSource` para leer programas de tiempo custom, `ExecuteReport` para RPTIME00/RPTQTA00.
+Herramienta MCP recomendada: `GetProgram` para leer programas de tiempo custom, RPTIME00/RPTQTA00: se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos).
 
 ## Notas S/4HANA 2023
 

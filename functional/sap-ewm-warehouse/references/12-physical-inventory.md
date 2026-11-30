@@ -173,7 +173,7 @@ GetFunctionGroup: /SCWM/PI_CORE → funciones core de PI
 
 -- Ver configuracion
 SearchObject: tipo TABL, nombre "/SCWM/IVDOC" → estructura de tabla
-GetObjectSource: via ADT URI para /SCWM/PI_TOOLS
+GetFunctionGroup / GetProgram (según el tipo): /SCWM/PI_TOOLS
 ```
 
 ## Configuracion IMG

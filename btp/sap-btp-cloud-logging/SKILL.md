@@ -1,13 +1,11 @@
 ---
 name: sap-btp-cloud-logging
-description: |
-  This skill provides comprehensive guidance for SAP Cloud Logging service on SAP BTP.
-  Use when setting up Cloud Logging instances, configuring log ingestion from Cloud Foundry
-  or Kyma runtimes, implementing OpenTelemetry observability, analyzing logs/metrics/traces
-  in OpenSearch Dashboards, configuring SAML authentication, managing certificates, or
-  troubleshooting ingestion issues. Covers service plans (dev/standard/large), all 4
-  instance creation methods (BTP Cockpit, CF CLI, BTP CLI, Service Operator), all 4
-  ingestion methods (Cloud Foundry, Kyma, OpenTelemetry, JSON API), and security best practices.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP Cloud Logging en BTP: instancias y planes, ingesta de logs desde Cloud Foundry o Kyma,
+  OpenTelemetry (logs, métricas, trazas), OpenSearch Dashboards, SAML y certificados. Úsala al
+  configurar observabilidad o analizar logs de aplicaciones BTP. Frases típicas: «ver los logs de
+  mi app en BTP», «configurar Cloud Logging», «OpenTelemetry en Kyma».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

@@ -1,6 +1,13 @@
 ---
 name: sap-brfplus
-description: Experto en BRF+ / BRFplus (Business Rule Framework plus, FDT) en SAP S/4HANA — jerarquía (aplicación, objetos de datos, función, set de reglas, reglas, expresiones), modos de función (funcional, evento, funcional+evento, analítico), tipos de expresión y acciones, binding DDIC, almacenamiento (sistema/customizing/datos maestros), versionado, transporte (FDT0), salidas de aplicación, autorizaciones, simulación y traza, rendimiento, API ABAP (CL_FDT_FACTORY, CL_FDT_FUNCTION_PROCESS, CL_FDT_DATA_EXCHANGE), lectura de reglas por SQL (FDT_ADMN_0000, FDT_EXPR_*), export/import XML, y su uso en S/4HANA (output management OPD, MDG, crédito, TM, GRC, revenue accounting, reportes legales, EWM Labor Management).
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  BRF+ (BRFplus, FDT) en S/4HANA: aplicaciones, funciones, rulesets, reglas, expresiones (tablas
+  de decisión, fórmulas), objetos de datos y binding DDIC, versionado, transporte, simulación y
+  traza, API ABAP (CL_FDT_FACTORY, CL_FDT_FUNCTION_PROCESS), lectura por SQL (FDT_ADMN_*,
+  FDT_EXPR_*), XML y usos en S/4 (output management OPD, crédito, MDG). Úsala al leer, diseñar,
+  modificar o depurar reglas BRF+. Frases típicas: «qué regla determina esto en BRF+», «tabla de
+  decisión», «simular la función», «/brf leer».
 ---
 
 # SAP BRF+ (BRFplus) — Guía experta (ABIX)

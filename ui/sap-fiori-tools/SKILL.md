@@ -1,12 +1,13 @@
 ---
 name: sap-fiori-tools
-description: |
-  Develops SAP Fiori applications using SAP Fiori tools extensions for VS Code and SAP Business Application Studio.
-  Use when: generating Fiori Elements or Freestyle SAPUI5 applications, configuring Page Editor for List Report
-  or Object Page, working with annotations and Service Modeler, setting up deployment to ABAP or Cloud Foundry,
-  creating adaptation projects, using Guided Development, previewing with mock data or live data, configuring
-  SAP Fiori launchpad, or using AI-powered generation with Project Accelerator/Joule.
-  Technologies: SAP Fiori Elements, SAPUI5, OData V2/V4, CAP, SAP BTP, ABAP, Cloud Foundry, fiori-mcp-server (MCP tools for AI-assisted generation).
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP Fiori tools en VS Code y Business Application Studio: generar apps Fiori Elements o
+  freestyle, Page Editor (List Report, Object Page), anotaciones y Service Modeler, despliegue a
+  ABAP o Cloud Foundry, adaptation projects, Guided Development, preview con datos mock o reales y
+  configuración del launchpad. Úsala al crear o ajustar una app Fiori. Frases típicas: «genera una
+  app Fiori Elements», «agregar una columna al List Report», «adaptation project», «desplegar la
+  app Fiori al ABAP».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

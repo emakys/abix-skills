@@ -1,7 +1,12 @@
 ---
 name: sap-sac-custom-widget
-description: "SAP Analytics Cloud (SAC) Custom Widget development. Use when building custom visualizations, extending SAC with Web Components, or creating Widget Add-Ons. Covers JSON metadata, JavaScript Web Components, lifecycle functions, data binding with feeds, styling/builder panels, property/event/method definitions, third-party library integration, hosting, security, performance, and debugging. Includes Widget Add-On feature (QRC Q4 2023+) and templates for widgets, charts, and KPI cards."
-
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Custom Widgets de SAP Analytics Cloud: Web Components en JavaScript, metadata JSON, ciclo de
+  vida, data binding con feeds, paneles de estilo y builder, propiedades/eventos/métodos,
+  librerías de terceros, hosting y Widget Add-Ons. Úsala al construir una visualización propia
+  para SAC. Frases típicas: «crear un custom widget en SAC», «widget add-on», «gráfico propio en
+  SAC».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

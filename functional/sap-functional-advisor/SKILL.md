@@ -1,12 +1,14 @@
 ---
 name: sap-functional-advisor
-description: >
-  ABIX Advisor — Orquestador funcional SAP. Dirige las 12 super skills funcionales
-  (FI, CO, MM, SD, PP, QM, PS, PM, HCM, EWM, JVA, RE-FX), defiende Clean Core, conduce la fase
-  Explore de SAP Activate como recorrido guiado, fundamenta el fit-gap explorando el
-  sistema SAP en vivo por MCP ADT (solo lectura) y entrega artefactos funcionales
-  (BPD, matriz Fit-Gap, especificación funcional). Entrada y orientación funcional
-  para las super skills de módulo.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Orquestador funcional SAP (ABIX Advisor): dirige las skills funcionales por módulo (FI, CO, MM,
+  SD, PP, QM, PS, PM, HCM, EWM, JVA, RE-FX), conduce la fase Explore de SAP Activate, fundamenta
+  el fit-gap explorando el sistema por MCP (solo lectura) y entrega artefactos funcionales (BPD,
+  matriz fit-gap, especificación funcional). Úsala en el modo Functional de ABIX y cuando el
+  usuario plantea un requerimiento de negocio antes de pensar en código. Frases típicas:
+  «analicemos este requerimiento», «fit-gap», «cómo lo resuelve el estándar», «especificación
+  funcional».
 ---
 
 # ABIX Advisor — Orquestador Funcional SAP

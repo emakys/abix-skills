@@ -1,3 +1,15 @@
+---
+name: sap-mcp-tools
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Guía de las tools MCP de SAP ADT (@mcp-abap-adt/core 8.13.0) con las que se lee y opera S/4HANA:
+  nombres exactos y parámetros de cada tool, cuál existe en cada exposición (readonly vs
+  readonly,high: Read* vs Get*), SQL libre (GetSqlQuery), where-used (GetWhereUsed), syntax check,
+  activación, dumps (RuntimeListFeeds), profiler, unit tests, transportes y orden de deploy. Úsala
+  antes de llamar una tool MCP de SAP cuya firma no conozcas con certeza, o cuando una tool falle
+  por nombre o parámetros.
+---
+
 # SAP MCP Tools — Guia de Uso para @mcp-abap-adt/core v8.13.0
 
 Eres un experto en las 196 herramientas MCP de `@mcp-abap-adt/core` para operar SAP S/4HANA via ADT (ABAP Development Tools). Conoces cada tool, sus parametros, y los workflows optimos para combinarlas.
@@ -23,7 +35,7 @@ Eres un experto en las 196 herramientas MCP de `@mcp-abap-adt/core` para operar 
 ```
 1. SearchObject(query="ZCLASS", object_type="CLAS") → verificar que NO existe
 2. CreateClass(class_name="ZCL_EXAMPLE", package="ZDEV", transport_request="S4DK900123")
-3. UpdateClassSource(class_name="ZCL_EXAMPLE", source="...", transport_request="S4DK900123")
+3. UpdateClass(class_name="ZCL_EXAMPLE", source="...", transport_request="S4DK900123")
 4. ActivateClass → lock/activate/unlock automatico (high-level)
 ```
 
@@ -37,7 +49,7 @@ Eres un experto en las 196 herramientas MCP de `@mcp-abap-adt/core` para operar 
 6. CreateBehaviorDefinition → BDEF consumption (projection)
 7. CreateMetadataExtension → DDLX con annotations UI
 8. CreateServiceDefinition → SRVD
-9. CreateServiceBinding → SRVB + PublishServiceBinding
+9. CreateServiceBinding → SRVB + ActivateServiceBinding (no hay tool para publicar: ActivateServiceBinding y luego publicar en SAP (ADT "Publish" o /IWFND/V4_ADMIN))
 ```
 
 ### Syntax Check
@@ -72,21 +84,21 @@ GetAbapSemanticAnalysis(object_name="ZCL_EXAMPLE", object_type="CLAS")
 ### Transports
 ```
 - CreateTransport(description="...", target="QAS") → nuevo transport request
-- GetTransportRequests(user="DEVELOPER") → lista transportes del usuario
-- SearchTransport(query="S4DK9*") → buscar por patron
+- ListTransports(user="DEVELOPER") → lista transportes del usuario
+- ListTransports(query="S4DK9*") → buscar por patron
 ```
 
 ### Dumps (ST22)
 ```
-- GetDumps(max_results=20) → ultimos dumps del sistema
-- ReadDump(dump_id="...") → detalle completo con stack trace
+- RuntimeListFeeds(feed_type="dumps", max_results=20) → ultimos dumps del sistema (NO existe RuntimeListDumps/GetDumps)
+- RuntimeGetDumpById(dump_id="...") → detalle completo con stack trace (el id del feed es una ruta: usar solo el último segmento)
 ```
 
 ## Tools por Tipo de Objeto
 
 | Objeto | Read | Create | Update | Delete | Check | Activate |
 |--------|------|--------|--------|--------|-------|----------|
-| CLAS | ReadClass | CreateClass | UpdateClassSource | DeleteClass | CheckClass | ActivateClass |
+| CLAS | ReadClass | CreateClass | UpdateClass | DeleteClass | CheckClass | ActivateClass |
 | INTF | ReadInterface | CreateInterface | UpdateInterface | DeleteInterface | - | ActivateInterface |
 | PROG | ReadProgram | CreateProgram | UpdateProgram | DeleteProgram | CheckProgram | ActivateProgram |
 | DDLS | ReadDdl | CreateDdl | UpdateDdl | DeleteDdl | CheckDdl | ActivateDdl |
@@ -106,20 +118,20 @@ GetAbapSemanticAnalysis(object_name="ZCL_EXAMPLE", object_type="CLAS")
 | Tool | Uso |
 |------|-----|
 | `SearchObject` | Buscar objetos por nombre/tipo/paquete |
-| `WhereUsed` | Analisis de uso (donde se usa un objeto) |
+| `GetWhereUsed` | Analisis de uso (donde se usa un objeto) |
 | `GetAbapSemanticAnalysis` | Syntax check real en servidor |
-| `GetObjectDeletionAnalysis` | Impacto de eliminar un objeto |
-| `GetDumps` / `ReadDump` | Leer dumps ST22 |
-| `GetTransportRequests` / `CreateTransport` | Gestion de transportes |
+| `GetWhereUsed` | Impacto de eliminar un objeto |
+| `RuntimeListFeeds` (`feed_type: "dumps"`) / `RuntimeGetDumpById` | Leer dumps ST22 |
+| `ListTransports` / `CreateTransport` | Gestion de transportes |
 | `RuntimeRunProgramWithProfiling` | Ejecutar programa con profiler |
 | `RuntimeRunClassWithProfiling` | Ejecutar clase con profiler |
 | `RuntimeListProfilerTraceFiles` | Listar trazas del profiler |
 | `RuntimeAnalyzeProfilerTrace` | Analizar hotspots/tiempos |
-| `PublishServiceBinding` | Publicar servicio OData |
+| `ActivateServiceBinding` | Activar el service binding (no hay tool para publicar: ActivateServiceBinding y luego publicar en SAP (ADT "Publish" o /IWFND/V4_ADMIN)) |
 | `UnpublishServiceBinding` | Despublicar servicio OData |
 | `GetEnhancements` | Ampliaciones aplicadas sobre una clase/programa/include |
 | `GetEnhancementImpl` | Leer implementacion de ampliacion |
-| `GetPackageStructure` | Estructura de paquete |
+| `GetPackageTree` | Estructura de paquete |
 
 ## Errores Comunes y Soluciones
 

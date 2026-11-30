@@ -1,7 +1,12 @@
 ---
 name: sap-ai-core
-description: |
-  Guides development with SAP AI Core and SAP AI Launchpad for enterprise AI/ML workloads on SAP BTP. Use when: deploying generative AI models, building orchestration workflows with templating/filtering/grounding, implementing RAG with vector databases, managing ML training pipelines with Argo Workflows, configuring content filtering and data masking for PII protection, using the Generative AI Hub for prompt experimentation, managing prompt templates via the Prompt Registry, or integrating AI capabilities into SAP applications. Covers service plans (Free/Standard/Extended), model providers (Azure OpenAI, AWS Bedrock, GCP Vertex AI, Mistral, IBM, Perplexity), orchestration modules, embeddings, tool calling, and structured outputs.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP AI Core y AI Launchpad en BTP: Generative AI Hub, orchestration (templating, filtrado,
+  grounding, data masking), RAG con bases vectoriales, despliegue de modelos, pipelines de ML con
+  Argo, Prompt Registry, planes de servicio y proveedores de modelos. Úsala cuando el usuario
+  construye o configura IA sobre SAP BTP. Frases típicas: «desplegar un modelo en AI Core»,
+  «orchestration service», «grounding con documentos», «Generative AI Hub», «prompt registry».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

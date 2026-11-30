@@ -199,30 +199,30 @@
 
 ```
 -- Leer ausencias de un empleado en un periodo
-ReadHrInfotype → IT2001, PERNR, BEGDA, ENDDA
+GetSqlQuery → PA2001 (IT2001), PERNR, BEGDA, ENDDA
 
 -- Consultar saldo de contingentes actual
-ReadHrInfotype → IT2006, PERNR con validez actual
+GetSqlQuery → PA2006 (IT2006), PERNR con validez actual
 
 -- Ver tipos de ausencia configurados
-ReadTableEntries → T554S con MOABW y LGART
+GetSqlQuery → T554S con MOABW y LGART
 
 -- Verificar reglas de generacion de contingentes
-ReadTableEntries → T556C (reglas de generacion)
+GetSqlQuery → T556C (reglas de generacion)
 
 -- Consultar reglas de deduccion
-ReadTableEntries → T556R (tipos ausencia → contingente)
+GetSqlQuery → T556R (tipos ausencia → contingente)
 
 -- Ejecutar informe de saldos de contingentes
-ExecuteReport → PT_BAL00 con seleccion de empleados
+PT_BAL00 → se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)
 
 -- Generar contingentes masivamente (simulacion)
-ExecuteReport → RPTQTA00 en modo test
+RPTQTA00 → se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)
 ```
 
 ### Tools MCP Relevantes
-- `ReadHrInfotype` — IT2001, IT2006 (ausencias y contingentes)
-- `ReadTableEntries` — T554S, T556A, T556B, T556C, T556R, T556E
-- `ExecuteReport` — RPTQTA00, PT_BAL00, RPTABS20
+- `GetSqlQuery` — IT2001, IT2006 (ausencias y contingentes)
+- `GetSqlQuery` — T554S, T556A, T556B, T556C, T556R, T556E
+- (se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)) — RPTQTA00, PT_BAL00, RPTABS20
 - `SearchObject` — busqueda de programas de ausencias
 - `GetFunctionGroup` — funciones de calculo de contingentes

@@ -174,8 +174,8 @@ SELECT * FROM t750x.   " Unsolicited Application Groups (vacancy categories)
 
 **MCP Tools recomendadas para Recruitment:**
 - `GetTableContents`: revisar T750*, T750A, T750B (customizing de estados y acciones)
-- `ExecuteReport`: ejecutar PBA7, PBAM para overview de aspirantes
-- `RunAbapQuery`: análisis de pipeline por vacante, time-to-hire
+- (se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)): ejecutar PBA7, PBAM para overview de aspirantes
+- `GetSqlQuery`: análisis de pipeline por vacante, time-to-hire
 - `SearchObject`: localizar programas RPAP* (reports de recruitment)
-- `GetObjectSource`: revisar lógica de user exits de Recruitment (HRRCF*)
+- `GetProgram` / `GetTable` / `GetFunctionGroup` (según el tipo): revisar lógica de user exits de Recruitment (HRRCF*)
 - `GetAbapSemanticAnalysis`: analizar BAdIs de Recruitment (HRRCF00_APPL_*)

@@ -1,6 +1,12 @@
 ---
 name: sap-datasphere
-description: "SAP Datasphere development skill with 3 specialized agents, 5 slash commands, and validation hooks. Use when building data warehouses on SAP BTP, creating analytic models, configuring data flows and replication flows, setting up connections, managing spaces and users, implementing data access controls, using the datasphere CLI, or inspecting authenticated Datasphere browser UI state with Microsoft Edge CDP. Covers Data Builder, Business Builder, analytic models, 40+ connection types, real-time replication, task chains, content transport, and data marketplace."
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP Datasphere: Data Builder (tablas, vistas, data flows, replication flows, task chains),
+  Business Builder, modelos analíticos, conexiones, espacios y usuarios, control de acceso a
+  datos, transporte de contenido y datasphere CLI. Úsala al modelar o integrar datos en
+  Datasphere. Frases típicas: «crear una replication flow», «modelo analítico en Datasphere»,
+  «conectar S/4HANA a Datasphere».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

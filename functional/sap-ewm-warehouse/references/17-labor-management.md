@@ -232,7 +232,7 @@ Parameters:
 
 ### Calcular performance por operador en un período
 ```
-Tool: ExecuteReport
+Ejecución: se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)
 Parameters:
   program_name: /SCWM/R_LM_PERFORMANCE
   parameters:

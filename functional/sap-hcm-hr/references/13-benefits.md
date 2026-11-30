@@ -103,7 +103,7 @@ Todos los infotipos de benefits son delimitados temporalmente (validity periods)
 
 ```abap
 " Leer infotipo IT0167 (Health Plans) de un empleado
-" Tool: GetObjectSource | Objeto: infotipo PA0167
+" Tool: GetProgram / GetTable / GetFunctionGroup (según el tipo) | Objeto: infotipo PA0167
 " Consultar tabla PA0167 directamente:
 SELECT * FROM pa0167 WHERE pernr = @lv_pernr AND endda >= @sy-datum.
 
@@ -121,8 +121,8 @@ SELECT * FROM pc2b0 WHERE pernr = @lv_pernr.   " Cluster B2, benefits data
 ```
 
 **MCP Tools recomendadas para Benefits:**
-- `ExecuteReport`: ejecutar HRBEN0001, HRBEN0074, HRBEN0076
-- `RunAbapQuery`: consultas ad-hoc sobre PA0167-PA0171, T5UB*
+- (se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)): ejecutar HRBEN0001, HRBEN0074, HRBEN0076
+- `GetSqlQuery`: consultas ad-hoc sobre PA0167-PA0171, T5UB*
 - `GetTableContents`: revisar customizing de planes (T5UBA, T5UBB, T5UBC)
 - `SearchObject`: localizar programas de benefits (HRBEN*)
 - `GetAbapSemanticAnalysis`: analizar lógica de elegibilidad en user exits de benefits

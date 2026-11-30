@@ -295,9 +295,9 @@ SELECT MBLNR, ZEILE, BUDAT, BWART, MATNR, MENGE FROM MATDOC
 WHERE MATNR = '{material}'
 
 -- En vez de reports MC* (LIS), usar CDS views analiticas:
-ReadView("C_PurchasingDocumentItemQuery")
-ReadView("C_MaterialStockQuery")
-ReadView("C_SupplierInvoiceItemQuery")
+GetDdl("C_PurchasingDocumentItemQuery")
+GetDdl("C_MaterialStockQuery")
+GetDdl("C_SupplierInvoiceItemQuery")
 ```
 
 ### Decision tree actualizado para S/4 2023

@@ -1,0 +1,66 @@
+# Banco de pruebas de las skills SAP de ABIX
+
+Mide si las skills realmente mejoran las respuestas del modelo, con casos sacados de chats reales y
+respuestas verificadas contra un sistema SAP. Se corre **antes de publicar** skills o una versión de
+ABIX que toque la selección o inyección de skills (`src/services/skillSelection.ts`).
+
+## Requisitos
+
+- ABIX conectado a un sistema SAP (los scripts usan la conexión activa: `~/.codex/sap-adt.env`, solo lectura).
+- App en `C:\sap-cockpit` (o `ABIX_APP`) y repo de trabajo con las skills instaladas en
+  `C:\dev\sap-cockpit\.claude\skills` (o `ABIX_WORK_REPO`).
+- CLI de Claude (`claude.cmd` de npm). Cada corrida completa cuesta unos US$4-5 con Sonnet.
+
+## Scripts
+
+| Script | Qué hace |
+|---|---|
+| `run-evals.mjs` | Corre los casos de `cases.json` con el CLI de Claude y el MCP de SAP en `readonly`, inyectando las skills igual que ABIX, y califica cada respuesta. Resultado en `results/<fecha>/` (`summary.md` + `results.json`). |
+| `audit-mcp-tool-names.mjs` | Revisa que toda tool MCP que nombran las skills exista en el `tools/list` real. Sale con código 1 si encuentra nombres inexistentes (revisar a mano: algunos son ejemplos legítimos, p. ej. en `sap-api-style`). |
+| `apply-descriptions.mjs` | Fuente de las descripciones en español de las 53 skills (marca `# ABIX:`). Re-aplicarlo después de sincronizar con secondsky. |
+| `add-cases-batch2.mjs` | Cómo se agregó el lote 2 de casos (idempotente). |
+
+```bash
+node evals/run-evals.mjs                         # variantes antes,ahora; todos los casos
+node evals/run-evals.mjs --variants ahora        # solo la configuración actual
+node evals/run-evals.mjs --cases id1,id2 --runs 2
+node evals/run-evals.mjs --dry                   # muestra qué skills/references irían, sin llamar al modelo
+node evals/audit-mcp-tool-names.mjs
+```
+
+## Variantes
+
+| Variante | Qué recibe el modelo |
+|---|---|
+| `antes` | Selección y corte de 8000 caracteres como estaban hasta nov-2026; `sap-abap`/`sap-clean-core` de `HEAD`. |
+| `refs` | Selección nueva + references relevantes pegadas (sin índice). |
+| `ahora` | Lo que hace ABIX hoy: selección nueva + references relevantes pegadas + índice del resto. |
+| `nativo` | Sin inyección de ABIX: solo la vía nativa del CLI (descripciones + tool `Skill`). |
+| `sin` | Sin skills (línea base del modelo). |
+
+## Casos (`cases.json`)
+
+Cada caso: `prompt`, `origen` (chat o error real), `verify` (cómo se verificó la respuesta correcta) y
+`checks`. Tipos de check: `must` / `mustNot` (regex sobre TODO el texto que ve el usuario),
+`maxCodeLine` (largo máximo de línea en bloques de código), `skillsMust` / `skillsNot` (qué skills
+seleccionó ABIX). `noSap: true` corre el caso sin MCP.
+
+**Los datos de sistema se verificaron en S4T** (S/4HANA 2023 FPS03, mandante 400). Contra otro
+sistema, re-verificar los casos con `verify` de tipo customizing (sociedad, clases de documento, tablas Z).
+
+## Resultados de referencia (nov-2026, Sonnet, S4T)
+
+| Medición | Resultado |
+|---|---|
+| Selección vieja vs nueva (10 casos) | 55% → 100% |
+| Vía nativa sola vs inyección ABIX | 55% vs 100% (el modelo abrió skills en 2 de 10 casos) |
+| References: solo índice vs híbrido | 92% vs 100% (0 `Read` en 13 casos con solo índice) |
+| Banco completo, 30 casos, variante `ahora` (30-nov-2026) | 100% |
+
+Ojo al leer un 100%: varios casos del lote 2 (ACDOCA, MATDOC, VBAK…) el modelo ya los sabe sin
+skills; sirven para detectar retrocesos, no para medir aporte. Los que discriminan son los de API
+liberada, references, selección de skills y datos reales del sistema. Para medir aporte de una
+skill nueva, agregar casos donde `sin` falle y compararlo contra `ahora`.
+
+Conclusión de diseño: **modelo híbrido** — ABIX elige e inyecta lo esencial; la vía nativa
+(descripciones, índice de references, `.agents/skills` para Codex) es una capa complementaria.

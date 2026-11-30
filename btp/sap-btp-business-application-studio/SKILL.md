@@ -1,9 +1,11 @@
 ---
 name: sap-btp-business-application-studio
-description: |
-  This skill provides comprehensive guidance for SAP Business Application Studio (BAS), the cloud-based IDE on SAP BTP built on Code-OSS. Use when setting up BAS subscriptions, creating dev spaces, connecting to external systems, deploying MTA applications, troubleshooting connectivity issues, managing Git repositories, configuring runtime versions, or using the layout editor.
-
-  Keywords: SAP Business Application Studio, BAS, SAP BTP, dev space, Cloud Foundry, MTA, multitarget application, SAP Fiori, CAP, HANA, destination, WebIDEEnabled, Cloud Connector, Service Center, Storyboard, Layout Editor, ABAP, OData, subscription, entitlements, role collection, Business_Application_Studio_Developer, Git, clone, push, pull, Gerrit, PAT, OAuth, asdf, runtime, Node.js, Java, Python, Task Explorer, CI/CD, Yeoman, generator, template wizard, mbt, mtar, debugging, breakpoint
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP Business Application Studio (BAS): suscripción, dev spaces, conexión a sistemas, despliegue
+  de MTA, Git, runtimes, generadores y depuración. Úsala cuando el usuario trabaja dentro de BAS o
+  tiene problemas con su dev space. Frases típicas: «crear un dev space», «BAS no se conecta al
+  sistema», «desplegar desde BAS», «clonar el repo en BAS».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

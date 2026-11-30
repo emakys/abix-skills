@@ -1,6 +1,13 @@
 ---
 name: sap-abap-cloud
-description: Help with ABAP Cloud development and the clean core level concept (Levels A, B, C, D) including ABAP Cloud vs. classic ABAP development models, ABAP Cloud language version restrictions, wrapper patterns for non-released APIs, released/classic/internal/not-recommended object classification, and clean core principles. Use when users ask about ABAP Cloud, ABAP for Cloud Development, clean core, clean core levels, Level A B C D, classic API, internal object, not recommended object, noAPI, wrapper pattern, released APIs, stability contract, language version, restricted ABAP, embedded Steampunk, developer extensibility, key user extensibility, changelog for SAP objects, or ABAP Cloud readiness. Triggers include "ABAP Cloud restrictions", "clean core", "clean core level", "which level is my extension", "Level A extension", "classic API", "wrapper class", "released API alternative", "ABAP language version", "Steampunk", or "extensibility model".
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Modelo de desarrollo ABAP Cloud (ABAP for Cloud Development, Steampunk embebido): restricciones
+  de la versión de lenguaje, qué se puede y qué no en ABAP Cloud, wrappers para APIs no liberadas,
+  contratos de estabilidad, extensibilidad de desarrollador y de key user. Úsala al diseñar o
+  escribir código en ABAP Cloud o explicar sus reglas. Frases típicas: «qué no puedo usar en ABAP
+  Cloud», «crear un wrapper», «developer extensibility». Para verificar si un objeto concreto está
+  liberado usa sap-clean-core; para migrar código existente, sap-abap-cloud-migration.
 ---
 
 # ABAP Cloud & the Clean Core Level Concept

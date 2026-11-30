@@ -94,7 +94,7 @@ SELECT SINGLE short_text
   INTO @DATA(lv_org_name).
 ```
 
-Herramienta MCP recomendada: `ExecuteReport` con RHORGXX para estructuras, o `RunQuery` sobre HRP1000/HRP1001.
+Herramienta MCP recomendada: `GetSqlQuery` sobre HRP1000/HRP1001.
 
 Para leer relaciones (p.ej. titular de una posición):
 

@@ -1,6 +1,13 @@
 ---
 name: sap-abap-cloud-migration
-description: Help with migrating classic ABAP custom code toward higher clean core levels (Level A/B/C/D) including custom code adaptation, identifying released and classic API replacements, generating wrapper classes for non-released objects, ATC clean core and Cloud Readiness checks, changelog for SAP objects, handling incompatible language constructs, and step-by-step remediation workflows. Use when users ask about migrating to ABAP Cloud, custom code migration, cloud readiness, clean core level remediation, eliminating Level D, reducing Level C, non-released API replacement, wrapper pattern, ATC clean core checks, code adaptation, classic to cloud migration, or clean core compliance. Triggers include "migrate to ABAP Cloud", "cloud readiness check", "clean core level", "eliminate Level D", "reduce Level C", "non-released API", "replace with released API", "custom code adaptation", "wrapper for non-released", "ATC clean core", "clean core migration", "changelog for SAP objects", or "ABAP Cloud compatibility".
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Migración de código ABAP clásico hacia niveles clean core más altos: adaptación de código
+  custom, reemplazo de objetos no liberados por APIs liberadas o clásicas, generación de wrappers,
+  construcciones de lenguaje incompatibles, checks ATC de cloud readiness y planes de remediación
+  paso a paso. Úsala cuando hay que llevar código existente a ABAP Cloud o bajar su nivel C/D.
+  Frases típicas: «migrar este programa a ABAP Cloud», «eliminar el nivel D», «reemplazar esta
+  tabla por una API liberada», «plan de remediación».
 ---
 
 # ABAP Cloud Migration & Clean Core Level Remediation

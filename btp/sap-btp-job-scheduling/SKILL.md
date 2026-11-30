@@ -1,15 +1,11 @@
 ---
 name: sap-btp-job-scheduling
-description: |
-  This skill provides comprehensive guidance for SAP BTP Job Scheduling Service development, configuration, and operations.
-  It should be used when creating, managing, or troubleshooting scheduled jobs on SAP Business Technology Platform.
-
-  The skill covers service setup, REST API usage, schedule types and formats, OAuth 2.0 authentication, multitenancy,
-  Cloud Foundry tasks, Kyma runtime integration, and monitoring with SAP Cloud ALM and Alert Notification Service.
-
-  Keywords: SAP BTP, Job Scheduling, jobscheduler, cron, schedule, recurring jobs, one-time jobs, Cloud Foundry tasks,
-  CF tasks, Kyma, OAuth 2.0, XSUAA, @sap/jobs-client, REST API, asynchronous jobs, action endpoint, run logs,
-  SAP Cloud ALM, Alert Notification Service, multitenancy, tenant-aware, BC-CP-CF-JBS
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP BTP Job Scheduling Service: creación y gestión de jobs, tipos de schedule (cron,
+  recurrentes, una vez), API REST, OAuth con XSUAA, tareas de Cloud Foundry, Kyma, multitenancy y
+  monitoreo con Cloud ALM. Úsala al programar ejecuciones periódicas de aplicaciones en BTP.
+  Frases típicas: «programar un job en BTP», «jobscheduler cron», «cf task programada».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

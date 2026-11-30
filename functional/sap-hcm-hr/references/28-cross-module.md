@@ -170,7 +170,7 @@ ReadTable: T52EK, filtros por molga (country grouping) y lgart (wage type)
 ### Verificar posting runs de nomina
 ```
 SearchObject: tipo PROG, nombre RPCIPE00
-GetObjectSource: para revisar logica de posting
+GetProgram / GetTable / GetFunctionGroup (según el tipo): para revisar logica de posting
 ```
 
 ### Consultar infotipos de asignacion

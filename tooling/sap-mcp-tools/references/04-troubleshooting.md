@@ -29,7 +29,7 @@
 **Solucion:**
 - Pasar `transport_request` en todo Create/Update para paquetes != $TMP
 - Usar `CreateTransport` si no hay transport disponible
-- Verificar con `GetTransportRequests` que hay uno abierto
+- Verificar con `ListTransports` que hay uno abierto
 
 ### "Object already exists"
 **Causa:** Se intento `Create*` sobre un objeto que ya existe.
@@ -91,7 +91,7 @@
 - Omitir en deploy automatico
 - Crear manualmente en SAP GUI (SE80) o Eclipse
 
-### SRVB PublishServiceBinding falla
+### SRVB: el servicio no queda publicado
 - El SRVB debe estar activado ANTES de publicar
 - Verificar que el SRVD referenciado existe y esta activo
 - Verificar que el binding type es correcto (OData V2 o V4)

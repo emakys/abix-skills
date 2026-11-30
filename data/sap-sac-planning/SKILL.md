@@ -1,7 +1,13 @@
 ---
 name: sap-sac-planning
-description: |
-  SAP Analytics Cloud (SAC) planning guidance for planning models, planning-enabled stories, data actions, multi actions, version management, data locking, calendar/input workflows, allocations, value driver trees, BPC live planning, and Seamless Planning with SAP Datasphere. Use this for planning design, planning APIs, data action debugging, planning performance reviews, and authenticated SAC planning story triage in Microsoft Edge via CDP; use sap-sac-scripting for non-planning SAC scripts and sap-datasphere for Datasphere modeling.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Planificación en SAP Analytics Cloud: modelos de planificación, stories con planificación, data
+  actions, multi actions, versiones, bloqueo de datos, calendario, asignaciones, value driver
+  trees, BPC live y Seamless Planning con Datasphere. Úsala para diseñar o depurar procesos de
+  planificación. Frases típicas: «crear una data action», «multi action», «versión privada a
+  pública», «data locking». Para scripting de stories que no es de planificación usa
+  sap-sac-scripting.
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

@@ -150,8 +150,8 @@ FROM RBKP WHERE BUKRS = '{sociedad}' AND BUDAT BETWEEN '{desde}' AND '{hasta}'
 
 ### Queries MCP para CDS
 ```
-ReadView("I_PurchaseOrderItemAPI01")     -- Estructura de la CDS
-ReadView("C_PurchasingDocumentItemQuery") -- Query analitica
+GetDdl("I_PurchaseOrderItemAPI01")     -- Estructura de la CDS
+GetDdl("C_PurchasingDocumentItemQuery") -- Query analitica
 SearchObject("I_Purchase*")               -- Todas las CDS de compras
 SearchObject("C_Material*Query")          -- Queries analiticas de materiales
 ```

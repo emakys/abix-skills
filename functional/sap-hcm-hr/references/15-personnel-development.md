@@ -195,9 +195,9 @@ SELECT * FROM t77qs.   " Qualification Group Texts
 
 **MCP Tools recomendadas para Personnel Development:**
 - `GetTableContents`: revisar T777S, T777P (escalas de qualifications y textos de proficiencia)
-- `ExecuteReport`: ejecutar PPPM (profile matchup), reports de gap analysis
-- `RunAbapQuery`: análisis de brechas por org unit, top-N qualifications faltantes
+- (se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)): ejecutar PPPM (profile matchup), reports de gap analysis
+- `GetSqlQuery`: análisis de brechas por org unit, top-N qualifications faltantes
 - `SearchObject`: localizar programas RHHAP* (appraisals), RHPD* (PD reports), RHDEVELOPMENT*
-- `GetObjectSource`: revisar lógica de user exits y BAdIs de Appraisals (HRHAP*)
+- `GetProgram` / `GetTable` / `GetFunctionGroup` (según el tipo): revisar lógica de user exits y BAdIs de Appraisals (HRHAP*)
 - `GetAbapSemanticAnalysis`: analizar implementaciones de BAdI HRHAP00_PROCESS_* (workflow de appraisals)
 - `GetIncludesList`: explorar includes de programas PHAP* para entender el flujo de appraisals

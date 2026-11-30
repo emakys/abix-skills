@@ -1,8 +1,11 @@
 ---
 name: sap-btp-cias
-description: |
-  SAP BTP Cloud Integration Automation Service (CIAS) skill for guided integration workflows.
-  Use when: setting up CIAS subscriptions, configuring destinations, assigning roles (CIASIntegrationAdministrator, CIASIntegrationExpert, CIASIntegrationMonitor), planning integration scenarios, working with My Inbox tasks, monitoring scenario execution, troubleshooting CIAS errors, creating OAuth2 instances, configuring identity providers for CIAS, understanding CIAS security architecture, or integrating SAP products (S/4HANA, SuccessFactors, BTP services, SAP Build, IBP).
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP Cloud Integration Automation Service (CIAS): suscripción, destinos, roles, planificación de
+  escenarios de integración guiados, tareas en My Inbox y monitoreo. Úsala cuando se usa CIAS para
+  integrar productos SAP (S/4HANA, SuccessFactors, IBP, servicios BTP). Frases típicas:
+  «configurar CIAS», «escenario guiado de integración», «rol CIASIntegrationAdministrator».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

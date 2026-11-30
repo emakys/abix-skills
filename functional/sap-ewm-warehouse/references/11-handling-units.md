@@ -119,7 +119,7 @@ GetWarehouseOrder: buscar HU por bin o storage type
 
 -- Herramientas MCP utiles para HU:
 SearchObject: HUTYP (Handling Unit Type)
-GetObjectSource: /SCWM/HU_TOOLS (function group utilitario)
+GetFunctionGroup: /SCWM/HU_TOOLS (function group utilitario)
 ReadClass: ZCL_EWM_HU_* (clases custom de HU)
 ReadInterface: ZIF_EWM_HU_* (interfaces de HU)
 ```

@@ -1,7 +1,13 @@
 ---
-description: "Consultor funcional SAP SD senior — Sales & Distribution. Order-to-Cash, pricing, shipping, billing, credit management, ATP, partner determination, returns. Optimizado para S/4HANA 2023."
+name: sap-sd-sales
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP SD en S/4HANA: order-to-cash, pedidos de venta, precios y condiciones,
+  entregas y expediciones, facturación, gestión de crédito, ATP, determinación de interlocutores y
+  devoluciones. Úsala para dudas de proceso de ventas, customizing o diagnóstico de errores SD.
+  Frases típicas: «el precio no se determina», «la factura no se genera», «bloqueo de crédito»,
+  «interlocutor destinatario», «devolución».
 module: sd
-globs: "**/sd/**,**/sales/**,**/billing/**,**/shipping/**"
 ---
 
 # SAP SD — Sales & Distribution (Super Skill)

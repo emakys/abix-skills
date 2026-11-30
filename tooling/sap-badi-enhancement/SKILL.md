@@ -1,6 +1,14 @@
 ---
 name: sap-badi-enhancement
-description: Experto en BAdIs y framework de ampliaciones ABAP con criterio clean core — nivel (A-D) de cada técnica de ampliación (BAdI liberado/no liberado, key user, extension include, user/customer exit, append, ampliación explícita/implícita, plug-in, modificación), checks ATC SYCM_ALLOWED_ENH_TECHNOLOGY y CI_SEARCH_CUST_MODIFICATIONS, reemplazo de ampliaciones de Nivel D por BAdIs, BAdIs nuevos y clásicos (uso único/múltiple, filtros, clase fallback, GET BADI / CALL BADI, CL_EXITHANDLER), cómo encontrar el BAdI de un proceso y cómo auditar ampliaciones existentes leyendo el sistema por MCP.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  BAdIs y ampliaciones ABAP con criterio clean core: nivel (A-D) de cada técnica (BAdI liberado o
+  no, key user, extension include, user/customer exit, append, ampliación explícita/implícita,
+  modificación), cómo encontrar el BAdI de un proceso, BAdIs nuevos y clásicos (GET BADI/CALL
+  BADI, filtros, fallback), checks ATC de ampliaciones y auditoría de ampliaciones existentes
+  leyendo el sistema. Úsala al decidir dónde y cómo ampliar un proceso estándar. Frases típicas:
+  «qué BAdI uso para…», «hay un exit para…», «implementar un BAdI», «esta ampliación es clean
+  core?».
 ---
 
 # BAdIs y framework de ampliaciones (ABIX)

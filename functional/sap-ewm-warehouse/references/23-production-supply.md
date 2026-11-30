@@ -177,7 +177,7 @@ SearchObject: type=FUGR, name=/SCWM/PROD*
 SearchObject: type=ENHO, name=*PROD_SUPPLY*
 
 -- Leer tabla de PSA
-GetObjectSource: object_type=TABL, name=/SCWM/T_PSA
+GetTable: table_name=/SCWM/T_PSA
 
 -- Buscar report de suministro a producción
 SearchObject: type=PROG, name=/SCWM/R_PROD*

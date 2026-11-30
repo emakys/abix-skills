@@ -1,6 +1,12 @@
 ---
 name: sap-btp-connectivity
-description: "SAP BTP Connectivity skill covering Destination Service, Connectivity Service, Cloud Connector, Connectivity Proxy, and Transparent Proxy for Kubernetes. Use when configuring destinations (HTTP, RFC, LDAP, MAIL, TCP), setting up cloud-to-on-premise connectivity, implementing OAuth and principal propagation, deploying connectivity proxies in Kubernetes/Kyma, troubleshooting connectivity errors (405, 407, 503), or configuring multitenancy."
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Conectividad en SAP BTP: Destination Service, Connectivity Service, Cloud Connector,
+  Connectivity/Transparent Proxy en Kubernetes, destinos HTTP/RFC/MAIL/TCP, OAuth y principal
+  propagation. Úsala al configurar o diagnosticar la conexión entre BTP y sistemas on-premise o
+  cloud. Frases típicas: «configurar un destination», «Cloud Connector no conecta», «error 503/407
+  en el destino», «principal propagation al S/4».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

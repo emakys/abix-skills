@@ -1,7 +1,12 @@
 ---
 name: sap-btp-master-data-integration
-description: |
-  Configures and integrates SAP Master Data Integration (MDI) service on SAP Business Technology Platform. Use when setting up MDI tenants, connecting applications (S/4HANA, SuccessFactors, Ariba, Fieldglass, etc.), configuring distribution models, SOAP APIs for business partners, extensibility, or troubleshooting master data replication. Covers One Domain Model integration, Business Data Orchestration, client authentication (OAuth2, mTLS), and security configurations.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP Master Data Integration (MDI) en BTP: tenants, conexión de aplicaciones (S/4HANA,
+  SuccessFactors, Ariba, Fieldglass), modelos de distribución, One Domain Model, APIs SOAP de
+  business partner y troubleshooting de replicación de datos maestros. Úsala al configurar o
+  diagnosticar la distribución de datos maestros vía MDI. Frases típicas: «replicar business
+  partners con MDI», «distribution model».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

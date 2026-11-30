@@ -228,7 +228,7 @@ En S/4HANA 2023 con Employee Central, es posible:
 SearchObject: type=E (Business Event Type), status=Active
 
 " Ver participantes de un evento
-GetObjectSource: object_type=I, object_name={event_id}
+GetProgram / GetTable / GetFunctionGroup (según el tipo): object_type=I, object_name={event_id}
 
 " Consultar calificaciones de empleado post-formación
 ReadInfotype: infotype=0024, pernr={employee_id}

@@ -1,16 +1,11 @@
 ---
 name: sap-btp-intelligent-situation-automation
-description: |
-  This archived skill provides legacy guidance for SAP BTP Intelligent Situation Automation data export, unsubscription, and configuration review.
-  It should be used only when maintaining existing ISA tenants, exporting data before access is removed, or understanding historical situation automation setups.
-
-  The skill covers Event Mesh integration, destination configuration, system onboarding,
-  user management with role collections, automatic situation resolution, unsubscription, and troubleshooting for existing deployments.
-
-  Keywords: SAP BTP, Intelligent Situation Automation, ISA, situation handling, SAP S/4HANA, SAP S/4HANA Cloud,
-  Event Mesh, Business Event Handling, situation automation, situation dashboard, analyze situations,
-  SAP_COM_0345, SAP_COM_0376, SAP_COM_0092, SituationAutomationKeyUser, SituationAutomationAdminUser,
-  Cloud Connector, cf-eu10, CA-SIT-ATM, business situations, situation types, situation actions
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP BTP Intelligent Situation Automation (ISA) — servicio archivado: exportación de datos,
+  desuscripción y revisión de configuraciones existentes (Event Mesh, destinos, situaciones).
+  Úsala solo para mantener tenants ISA existentes o entender instalaciones históricas. Frases
+  típicas: «exportar datos de ISA antes de darlo de baja», «situation automation».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

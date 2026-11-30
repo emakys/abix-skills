@@ -1,7 +1,7 @@
 {
   "name": "sap-mm-procurement",
   "description": "SAP MM Procurement — Super Skill funcional + tecnico con Fase 1: root cause analysis, IMG navigation intelligence y playbooks automatizados para MIRO, MIGO y ME21N. + Phase 2 Differentiation + Phase 3 Enterprise",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "category": "functional",
   "keywords": [
     "procurement",

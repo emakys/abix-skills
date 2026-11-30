@@ -1,7 +1,12 @@
 ---
 name: sap-sac-scripting
-description: |
-  Comprehensive SAC scripting skill for SAP Analytics Cloud Analytics Designer and Optimized Story Experience. This skill should be used when the user asks to "create SAC script", "debug Analytics Designer", "optimize SAC performance", "planning operations in SAC", "filter data in SAC", "use DataSource API", "chart scripting", "table manipulation", "SAC event handlers", "version management", "data locking", "Optimized Story Experience API", "OSE scripting", "OSE widget API", "OSE DataSource", "story scripting API", "OSE planning API", "OSE method", "optimized story", "SAC story scripting", "story script", "SAC scripting", "debug SAC runtime in Microsoft Edge via CDP", or works with SAC widgets, planning models, or analytics applications.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Scripting de SAP Analytics Cloud en Analytics Designer y Optimized Story Experience: API
+  DataSource, eventos de widgets, filtros, tablas y gráficos por script, rendimiento y depuración.
+  Úsala al escribir o depurar scripts de una story o aplicación analítica. Frases típicas: «script
+  para filtrar la tabla en SAC», «onSelect del gráfico», «API de Optimized Story Experience». Para
+  data actions y procesos de planificación usa sap-sac-planning.
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

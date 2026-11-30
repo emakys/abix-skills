@@ -19,25 +19,23 @@ Tools de escritura disponibles en modo SAP (`--exposition=readonly,high`). Lock/
 | `CreateBehaviorImplementation` | Crea behavior pool |
 | `UpdateBehaviorImplementation` | Actualiza source del pool |
 | `DeleteBehaviorImplementation` | Elimina pool |
-| `ActivateBehaviorImplementation` | Activa pool |
+| `ActivateClass` | Activa pool |
 
 ## Class (CLAS) — 21 tools
 
 | Tool | Descripcion |
 |------|-------------|
 | `CreateClass` | Crea clase ABAP. Params: `class_name`, `package`, `transport_request`, `description` |
-| `UpdateClassSource` | Actualiza source principal. Params: `class_name`, `source`, `transport_request` |
-| `UpdateClassDefinition` | Actualiza solo la definicion (PUBLIC SECTION, etc.) |
-| `UpdateClassImplementation` | Actualiza solo la implementacion |
+| `UpdateClass` | Actualiza source principal. Params: `class_name`, `source`, `transport_request` |
 | `UpdateLocalDefinitions` | Actualiza locals_def |
 | `UpdateLocalTypes` | Actualiza locals_imp |
-| `UpdateLocalTestClasses` | Actualiza testclasses |
+| `UpdateLocalTestClass` | Actualiza testclasses |
 | `UpdateLocalMacros` | Actualiza macros |
 | `DeleteClass` | Elimina clase y todos sus includes |
 | `ActivateClass` | Activa clase (lock/activate/unlock) |
 | `CheckClass` | Syntax check de clase |
-| `CreateClassTestClasses` | Crea include de test |
-| `ActivateClassTestClasses` | Activa include de test |
+| `UpdateLocalTestClass` | Crea include de test |
+| `ActivateClass` | Activa include de test |
 
 ## Data Element (DTEL)
 
@@ -136,9 +134,9 @@ Tools de escritura disponibles en modo SAP (`--exposition=readonly,high`). Lock/
 | `UpdateServiceBinding` | Actualiza definicion |
 | `DeleteServiceBinding` | Elimina |
 | `ActivateServiceBinding` | Activa |
-| `PublishServiceBinding` | Publica servicio OData (lo hace accesible) |
+| `ValidateServiceBinding` | Valida el binding (no hay tool para publicar: ActivateServiceBinding y luego publicar en SAP (ADT "Publish" o /IWFND/V4_ADMIN)) |
 | `UnpublishServiceBinding` | Despublica servicio |
-| `GetServiceBindingStatus` | Estado de publicacion |
+| `GetServiceBinding` | Estado de publicacion |
 
 ## Function Group (FUGR)
 
@@ -161,8 +159,6 @@ Tools de escritura disponibles en modo SAP (`--exposition=readonly,high`). Lock/
 | Tool | Descripcion |
 |------|-------------|
 | `CreatePackage` | Crea paquete de desarrollo |
-| `UpdatePackage` | Actualiza propiedades |
-| `DeletePackage` | Elimina paquete |
 
 ## Transport
 

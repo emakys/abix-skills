@@ -1,9 +1,13 @@
 ---
 name: sap-sqlscript
-description: |
-  This skill should be used when the user asks to "write a SQLScript procedure", "create HANA stored procedure", "implement AMDP method", "optimize SQLScript performance", "handle SQLScript exceptions", "debug HANA procedure", "create table function", "inspect a browser-based Datasphere SQL editor with Microsoft Edge CDP", or mentions SQLScript, SAP HANA procedures, AMDP, EXIT HANDLER, or code-to-data paradigm.
-
-  Comprehensive SQLScript development guidance for SAP HANA database programming including syntax patterns, built-in functions, exception handling, performance optimization, cursor management, and ABAP Managed Database Procedure (AMDP) integration.
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SQLScript de SAP HANA: procedimientos y funciones de tabla, AMDP (métodos ABAP que ejecutan
+  SQLScript), manejo de excepciones (EXIT HANDLER, SIGNAL), cursores, funciones de ventana y
+  rendimiento code-to-data. Úsala solo cuando el usuario escribe o depura SQLScript o un AMDP.
+  Frases típicas: «crea un AMDP», «table function para la CDS», «procedimiento HANA», «optimiza
+  este SQLScript», «window function». No la uses para ABAP SQL normal (SELECT en ABAP): eso es
+  sap-abap.
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

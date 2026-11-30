@@ -1,6 +1,12 @@
 ---
 name: sapui5
-description: "This skill should be used when developing SAP UI5 applications, including creating freestyle apps, Fiori Elements apps, custom controls, testing, data binding, OData integration, routing, and troubleshooting. Use when building enterprise web applications with SAP UI5 framework, implementing MVC patterns, configuring manifest.json, creating XML views, writing controllers, setting up data models (JSON, OData v2/v4), implementing responsive UI with sap.m controls, building Fiori Elements apps, writing unit tests with QUnit, integration tests with OPA5, setting up mock servers, handling security (XSS, CSP), optimizing performance, implementing accessibility features, or debugging UI5 applications. Also covers sap.ui.mdc controls and TypeScript control libraries."
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Desarrollo SAPUI5/OpenUI5: apps freestyle y Fiori Elements, MVC (XML views y controllers),
+  manifest.json, data binding y modelos (JSON, OData V2/V4), routing, controles sap.m y
+  sap.ui.mdc, controles propios, pruebas QUnit/OPA5, mock server, seguridad, rendimiento y
+  accesibilidad. Úsala al escribir o depurar código UI5. Frases típicas: «crea una vista XML», «el
+  binding no muestra datos», «routing entre vistas», «custom control», «test OPA5».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

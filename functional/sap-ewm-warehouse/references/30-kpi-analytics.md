@@ -129,9 +129,8 @@ Errores contabilizados:
 **Consulta MCP para errores de picking:**
 ```javascript
 // Buscar tareas con diferencias de cantidad
-const warehouseTasks = await mcp.call("GetObjectSource", {
-  object_type: "PROG",
-  object_name: "/SCWM/R_WT_DIFF_REPORT"
+const warehouseTasks = await mcp.call("GetProgram", {
+  program_name: "/SCWM/R_WT_DIFF_REPORT"
 });
 
 // Via Warehouse Monitor (F3456):

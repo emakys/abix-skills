@@ -134,7 +134,7 @@ Supplier Invoice:
   I_SupplierInvoiceTP → Transactional
 
 Ejemplo — Leer PO via RAP API (no BAPI):
-  ReadView("I_PurchaseOrderItemTP")
+  GetDdl("I_PurchaseOrderItemTP")
   ReadBehaviorDefinition("R_PurchaseOrderTP")
 ```
 
@@ -310,7 +310,7 @@ SearchObject("MM_PUR_S4*")
 GetEnhancements("CL_MM_PUR_S4_PO")
 
 -- Verificar si una CDS view es released
-ReadView("I_PurchaseOrderItemTP")
+GetDdl("I_PurchaseOrderItemTP")
 -- En la metadata: apiState = "released", releaseContract = "C1"
 
 -- Buscar extension points

@@ -1,14 +1,12 @@
 ---
 name: sap-api-style
-description: |
-  This skill provides comprehensive guidance for documenting SAP APIs following the SAP API Style Guide standards.
-  It should be used when creating or reviewing API documentation for REST, OData, Java, JavaScript, .NET, or C/C++ APIs.
-
-  The skill covers naming conventions, documentation comments, OpenAPI specifications, quality checklists, deprecation policies,
-  and manual documentation templates. It ensures consistency with SAP API Business Hub standards and industry best practices.
-
-  Keywords: SAP API, REST, OData, OpenAPI, Swagger, Javadoc, JSDoc, XML documentation, API Business Hub, API naming,
-  API deprecation, x-sap-stateInfo, Entity Data Model, EDM, documentation tags, API quality, API templates
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Guía de estilo de APIs de SAP para documentar APIs REST, OData, Java, JavaScript, .NET y C/C++:
+  convenciones de nombres, comentarios de documentación, especificaciones OpenAPI, checklist de
+  calidad, deprecación y plantillas. Úsala al escribir o revisar la documentación o el diseño de
+  nombres de una API. Frases típicas: «documentar esta API OData», «revisar el OpenAPI», «cómo
+  nombro este endpoint».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

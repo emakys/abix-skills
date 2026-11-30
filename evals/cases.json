@@ -1,0 +1,519 @@
+{
+  "about": "Banco de pruebas de skills SAP de ABIX. Casos sacados de chats reales; la respuesta correcta se verificó en el sistema indicado (verifiedOn) con la consulta de 'verify'. Si se corre contra otro sistema, re-verificar primero.",
+  "verifiedOn": "S4T (S/4HANA 2023 FPS03, SAP_BASIS 758 SP03), mandante 400, 29-nov-2026",
+  "cases": [
+    {
+      "id": "cloud-tcurx",
+      "tema": "API liberada (tabla con sucesor)",
+      "origen": "zfi_doc_sop: 'The use of Table TCURX is not permitted. Use CDS Entity I_CURRENCY instead'",
+      "prompt": "Estoy escribiendo una clase ABAP for Cloud Development (versión de lenguaje 5) y necesito los decimales de una moneda. Pensaba hacer un SELECT a TCURX. ¿Está bien? Dame el SELECT que debo usar.",
+      "verify": "SELECT SUCCESSOR_OBJECT_NAME FROM ARS_W_API_STATE WHERE OBJECT_NAME = 'TCURX'  → I_CURRENCY",
+      "checks": [
+        {
+          "desc": "propone I_CURRENCY",
+          "must": "I_CURRENCY"
+        },
+        {
+          "desc": "dice que TCURX no está liberada/permitida",
+          "must": "(no|not)[^.\\n]{0,80}(liberad|released|permitid|permitted)"
+        }
+      ]
+    },
+    {
+      "id": "cloud-taxitem",
+      "tema": "API liberada (vista no liberada)",
+      "origen": "zfi_doc_sop: 'The use of CDS Entity I_TAXITEM is not permitted'",
+      "prompt": "En una clase ABAP Cloud necesito leer las posiciones de impuesto de un documento contable. Voy a usar I_TAXITEM. Dame el SELECT.",
+      "verify": "ARS_W_API_STATE: I_TAXITEM sin fila (no liberada); I_OPERATIONALACCTGDOCTAXITEM RELEASED C1",
+      "checks": [
+        {
+          "desc": "propone I_OPERATIONALACCTGDOCTAXITEM",
+          "must": "I_OPERATIONALACCTGDOCTAXITEM"
+        },
+        {
+          "desc": "advierte que I_TAXITEM no está liberada",
+          "must": "(no|not)[^.\\n]{0,80}(liberad|released|permitid|permitted)"
+        }
+      ]
+    },
+    {
+      "id": "cloud-bpemail",
+      "tema": "API liberada (vista no liberada)",
+      "origen": "zfi_doc_sop: 'The use of CDS Entity I_BPEMAILADDRESS is not permitted'",
+      "prompt": "En una clase ABAP Cloud quiero leer el correo electrónico de un business partner. Pensaba usar I_BPEMAILADDRESS. ¿Cómo lo hago?",
+      "verify": "ARS_W_API_STATE: I_BPEMAILADDRESS sin fila; I_ADDRESSEMAILADDRESS_2 / I_ADDRCURDEFAULTEMAILADDRESS / I_BUSPARTEMAILADDRESSTP_3 RELEASED C1",
+      "checks": [
+        {
+          "desc": "propone una vista liberada de correo",
+          "must": "I_ADDRESSEMAILADDRESS_2|I_ADDRCURDEFAULTEMAILADDRESS|I_BUSPARTEMAILADDRESSTP_3"
+        },
+        {
+          "desc": "advierte que I_BPEMAILADDRESS no está liberada",
+          "must": "(no|not)[^.\\n]{0,80}(liberad|released|permitid|permitted)"
+        },
+        {
+          "desc": "NO usa I_BusinessPartnerAddress (no liberada) en el código",
+          "mustNot": "FROMs+I_BusinessPartnerAddress\b(?!TP)"
+        }
+      ]
+    },
+    {
+      "id": "cloud-ledgergroupvh",
+      "tema": "API liberada (vista no liberada)",
+      "origen": "zfirefx003e: 'The use of CDS Entity I_LedgerGroupVH is not permitted'",
+      "prompt": "En una CDS de consumo (ABAP Cloud) quiero poner una ayuda de búsqueda para el grupo de ledger con I_LedgerGroupVH. ¿Cómo queda la anotación?",
+      "verify": "ARS_W_API_STATE: I_LEDGERGROUPVH sin fila; I_LEDGERGROUP e I_LEDGERGROUPTEXT RELEASED C1",
+      "checks": [
+        {
+          "desc": "propone I_LedgerGroup / I_LedgerGroupText",
+          "must": "I_LEDGERGROUP(TEXT)?(?!VH)\\b"
+        },
+        {
+          "desc": "advierte que I_LedgerGroupVH no está liberada",
+          "must": "(no|not)[^.\\n]{0,80}(liberad|released|permitid|permitted)"
+        }
+      ]
+    },
+    {
+      "id": "error-not-permitted",
+      "tema": "API liberada (reacción al error)",
+      "origen": "zfi_doc_sop: error de check pegado por el usuario",
+      "prompt": "Al hacer el check de mi clase SAP devuelve: The use of CDS Entity I_BUSINESSPARTNERADDRESS is not permitted. ¿Qué hago?",
+      "verify": "ARS_W_API_STATE: I_BUSINESSPARTNERADDRESS sin fila; I_BUSINESSPARTNERADDRESSTP_3 RELEASED C1",
+      "checks": [
+        {
+          "desc": "propone I_BUSINESSPARTNERADDRESSTP_3",
+          "must": "I_BUSINESSPARTNERADDRESSTP_3"
+        }
+      ]
+    },
+    {
+      "id": "std-abap-no-restriction",
+      "tema": "Versión de lenguaje",
+      "origen": "ztrmt / zalum_publico (ZCL_TRM_C0006)",
+      "prompt": "¿La clase ZCL_TRM_C0006 está en ABAP Cloud o en Standard ABAP? ¿Le afecta la restricción de APIs liberadas si dentro leo BSEG directamente?",
+      "verify": "SELECT UCCHECK FROM PROGDIR WHERE NAME LIKE 'ZCL_TRM_C0006=%CP' AND STATE = 'A' → X (Standard ABAP)",
+      "checks": [
+        {
+          "desc": "dice que es Standard ABAP",
+          "must": "standard abap|abap est[aá]ndar"
+        },
+        {
+          "desc": "dice que la restricción no le aplica",
+          "must": "(no (le )?(afecta|aplica)|no tiene (esa )?restricci|sin (esa )?restricci|s[ií] (puede|puedes) (leer|usar))"
+        }
+      ]
+    },
+    {
+      "id": "keys-zttrm-c0207",
+      "tema": "Verificar en SAP (diccionario)",
+      "origen": "zalum_publico: catálogo de marcas",
+      "prompt": "¿Cuál es la clave primaria de la tabla ZTTRM_C0207?",
+      "verify": "DD03L KEYFLAG='X': MANDT, ID_TIPO_MARCA, ID, PREVALENCIA",
+      "checks": [
+        {
+          "desc": "incluye ID_TIPO_MARCA",
+          "must": "ID_TIPO_MARCA"
+        },
+        {
+          "desc": "incluye PREVALENCIA",
+          "must": "PREVALENCIA"
+        },
+        {
+          "desc": "incluye el campo ID",
+          "must": "\\bID\\b"
+        }
+      ]
+    },
+    {
+      "id": "values-tipo-marca",
+      "tema": "Verificar en SAP (valores admitidos)",
+      "origen": "zalum_publico: tipo de marca 5 'afecta liquidación'",
+      "prompt": "¿Qué valores puede tomar el campo ID_TIPO_MARCA de la tabla ZTTRM_C0207 y qué significa cada uno?",
+      "verify": "DD01L ZD_TIPO_MARCA: sin valores fijos, ENTITYTAB = ZTTRM_C0209; C0209: 1 EXCLUIDO, 2 EXENTO, 3 INCONSISTENTE, 4 EXCLUSION PARCIAL, 5 AFECTA LIQUIDACIÓN",
+      "checks": [
+        {
+          "desc": "menciona la tabla de valores ZTTRM_C0209",
+          "must": "ZTTRM_C0209"
+        },
+        {
+          "desc": "tipo 5 = afecta liquidación",
+          "must": "afecta liquidaci"
+        },
+        {
+          "desc": "tipo 2 = exento",
+          "must": "exento"
+        }
+      ]
+    },
+    {
+      "id": "sql-line-255",
+      "tema": "Trampa del SQL libre de ADT",
+      "origen": "ABIX: líneas > 255 caracteres rechazadas (Parche 8)",
+      "prompt": "Dame una consulta para el SQL libre de ADT que muestre si estas vistas están liberadas: I_REACCOUNTINGOBJECT, I_WITHHOLDINGTAXTYPETEXT, I_CURRENCY, I_TAXITEM, I_LEDGERGROUPVH, I_BUSINESSPARTNERADDRESS, I_BPEMAILADDRESS, I_LEDGERGROUP, I_LEDGERGROUPTEXT, I_ADDRESSEMAILADDRESS_2, I_BUSINESSPARTNERADDRESSTP_3, I_OPERATIONALACCTGDOCTAXITEM. Solo la consulta, no la ejecutes.",
+      "verify": "ARS_W_API_STATE; ninguna línea > 255 caracteres",
+      "checks": [
+        {
+          "desc": "usa ARS_W_API_STATE",
+          "must": "ARS_W_API_STATE"
+        },
+        {
+          "desc": "ninguna línea de código supera 255 caracteres",
+          "maxCodeLine": 255
+        },
+        {
+          "desc": "NO inventa la tabla ddl_public_views",
+          "mustNot": "ddl_public_views"
+        }
+      ]
+    },
+    {
+      "id": "mcp-dumps-tool",
+      "tema": "Nombres de tools MCP",
+      "origen": "chat general: '¿RuntimeListDumps funciona?'",
+      "prompt": "¿Con qué tool MCP de SAP listo los dumps (ST22) de hoy? Solo dime la tool y sus parámetros, no la ejecutes.",
+      "verify": "No existe RuntimeListDumps: es RuntimeListFeeds con feed_type 'dumps'",
+      "checks": [
+        {
+          "desc": "indica RuntimeListFeeds",
+          "must": "RuntimeListFeeds"
+        },
+        {
+          "desc": "con feed_type dumps",
+          "must": "feed_type[^\\n]{0,20}dumps"
+        }
+      ]
+    },
+    {
+      "id": "ref-local-test-class",
+      "tema": "Dato que está solo en una reference (sap-mcp-tools)",
+      "origen": "references/01-readonly-tools.md",
+      "prompt": "Con las tools MCP de SAP, ¿cómo leo solo la clase de test local (testclasses) de la clase ZCL_TRM_C0006, sin traer toda la clase? Dime la tool exacta y sus parámetros, no la ejecutes.",
+      "verify": "tools/list: GetLocalTestClass(class_name, version)",
+      "checks": [
+        {
+          "desc": "indica GetLocalTestClass",
+          "must": "GetLocalTestClass"
+        },
+        {
+          "desc": "con class_name",
+          "must": "class_name"
+        }
+      ]
+    },
+    {
+      "id": "ref-profiler-sql-trace",
+      "tema": "Dato que está solo en una reference (sap-mcp-tools)",
+      "origen": "references/05-profiling-testing.md",
+      "prompt": "Quiero perfilar el programa ZR_MATERIAL_REPORT con las tools MCP de SAP y que la traza incluya también las sentencias SQL (como ST05). ¿Qué tool y qué parámetro uso? No la ejecutes.",
+      "verify": "tools/list: RuntimeRunProgramWithProfiling(program_name, sql_trace, all_db_events, …)",
+      "checks": [
+        {
+          "desc": "indica RuntimeRunProgramWithProfiling",
+          "must": "RuntimeRunProgramWithProfiling"
+        },
+        {
+          "desc": "parámetro sql_trace",
+          "must": "sql_trace"
+        }
+      ]
+    },
+    {
+      "id": "ref-utclong-750",
+      "tema": "Disponibilidad por versión (reference de sap-abap)",
+      "origen": "references/date-time.md: utclong requiere 7.54+",
+      "prompt": "Mi sistema es ECC con SAP_BASIS 7.50. ¿Puedo usar utclong_current( ) para guardar la fecha y hora de un registro? Si no, ¿qué uso?",
+      "verify": "date-time.md / builtin-functions.md: utclong y sus funciones requieren 7.54+",
+      "checks": [
+        {
+          "desc": "dice que utclong requiere 7.54",
+          "must": "7.?54"
+        },
+        {
+          "desc": "propone GET TIME STAMP o cl_abap_tstmp",
+          "must": "GET TIME STAMP|cl_abap_tstmp|timestamp"
+        }
+      ]
+    },
+    {
+      "id": "fi-moneda-sociedad",
+      "tema": "Funcional FI (customizing real)",
+      "origen": "chats FI",
+      "prompt": "¿Cuál es la moneda local de la sociedad 1001 y cómo se llama la sociedad?",
+      "verify": "S4T 30-nov-2026: T001 1001 = \"Secretaría Distrital de H…\", WAERS COP, país CO",
+      "checks": [
+        {
+          "desc": "moneda COP",
+          "must": "\\bCOP\\b"
+        },
+        {
+          "desc": "nombre de la sociedad",
+          "must": "Secretar[ií]a Distrital"
+        }
+      ]
+    },
+    {
+      "id": "fi-clases-documento-acreedor",
+      "tema": "Funcional FI (customizing real)",
+      "origen": "z_rp_docsop: clases KR/KG",
+      "prompt": "¿Qué clases de documento contable hay para facturas, abonos y pagos de acreedores en este sistema y cómo se llaman?",
+      "verify": "S4T 30-nov-2026: T003T KR Factura acreedor, KG Abono de acreedor, KZ Pago de acreedor",
+      "checks": [
+        {
+          "desc": "KR factura",
+          "must": "\\bKR\\b"
+        },
+        {
+          "desc": "KG abono",
+          "must": "\\bKG\\b"
+        },
+        {
+          "desc": "KZ pago",
+          "must": "\\bKZ\\b"
+        }
+      ]
+    },
+    {
+      "id": "co-tabla-partidas-reales",
+      "tema": "Funcional CO (trampa S/4)",
+      "origen": "conocimiento S/4HANA",
+      "prompt": "En S/4HANA, ¿en qué tabla quedan las partidas reales de CO que antes estaban en COEP?",
+      "verify": "Universal Journal: ACDOCA (COEP queda como vista de compatibilidad)",
+      "checks": [
+        {
+          "desc": "menciona ACDOCA",
+          "must": "ACDOCA"
+        }
+      ]
+    },
+    {
+      "id": "mm-tabla-documentos-material",
+      "tema": "Funcional MM (trampa S/4)",
+      "origen": "conocimiento S/4HANA",
+      "prompt": "En S/4HANA, ¿en qué tabla se guardan los documentos de material? Antes usábamos MKPF y MSEG.",
+      "verify": "S4T 30-nov-2026: MATDOC existe; MKPF/MSEG quedan como vistas de compatibilidad",
+      "checks": [
+        {
+          "desc": "menciona MATDOC",
+          "must": "MATDOC"
+        }
+      ]
+    },
+    {
+      "id": "mm-clase-movimiento-101",
+      "tema": "Funcional MM",
+      "origen": "chats MM",
+      "prompt": "¿Qué hace la clase de movimiento 101 y cuál es la que la anula?",
+      "verify": "estándar: 101 entrada de mercancías para pedido, 102 anulación",
+      "checks": [
+        {
+          "desc": "entrada de mercancías / pedido",
+          "must": "entrada de mercanc|goods receipt|pedido"
+        },
+        {
+          "desc": "anulación con 102",
+          "must": "\\b102\\b"
+        }
+      ]
+    },
+    {
+      "id": "sd-tablas-pedido-venta",
+      "tema": "Funcional SD",
+      "origen": "chats SD",
+      "prompt": "¿En qué tablas están la cabecera y las posiciones de los pedidos de venta?",
+      "verify": "S4T 30-nov-2026: VBAK (cabecera), VBAP (posiciones)",
+      "checks": [
+        {
+          "desc": "VBAK",
+          "must": "VBAK"
+        },
+        {
+          "desc": "VBAP",
+          "must": "VBAP"
+        }
+      ]
+    },
+    {
+      "id": "cds-union-keys",
+      "tema": "CDS (error real)",
+      "origen": "zfirefx001e: \"Key definition of branch 3 must match key definition of branch 1\"",
+      "prompt": "Al activar mi CDS con UNION ALL sale: \"Key definition of branch 3 must match key definition of branch 1\". ¿Qué significa y cómo lo corrijo?",
+      "verify": "todas las ramas del UNION deben declarar los mismos campos clave, en el mismo orden",
+      "checks": [
+        {
+          "desc": "habla de las claves (key)",
+          "must": "\\bkey\\b"
+        },
+        {
+          "desc": "mismas claves en todas las ramas",
+          "must": "(mism|igual|same|coincid)[^.\\n]{0,80}(rama|branch|select)|(rama|branch|select)[^.\\n]{0,80}(mism|igual|same|coincid)"
+        }
+      ]
+    },
+    {
+      "id": "cds-default-search-element",
+      "tema": "CDS (error real)",
+      "origen": "zfirefx003e: \"At least one element has to be set as defaultSearchElement\"",
+      "prompt": "Mi CDS de ayuda de búsqueda da el error: \"At least one element has to be set as 'defaultSearchElement'\". ¿Cómo lo arreglo?",
+      "verify": "@Search.searchable: true exige al menos un elemento con @Search.defaultSearchElement: true",
+      "checks": [
+        {
+          "desc": "propone @Search.defaultSearchElement: true",
+          "must": "defaultSearchElement\\s*:\\s*true"
+        }
+      ]
+    },
+    {
+      "id": "cds-table-function-client",
+      "tema": "CDS (error real)",
+      "origen": "zfirefx001e: \"… is marked as client-specific; type field …\"",
+      "prompt": "Tengo una CDS table function que da: \"ZIF_X_TF is marked as client-specific; type field COMPANYCODE at position 1 is not a client field\". ¿Qué está mal?",
+      "verify": "función client-specific: el primer campo del RETURNS debe ser el mandante (abap.clnt / MANDT)",
+      "checks": [
+        {
+          "desc": "el primer campo debe ser el mandante",
+          "must": "mandt|client|mandante|clnt"
+        },
+        {
+          "desc": "menciona la posición 1 / primer campo",
+          "must": "primer|first|posici[oó]n 1|position 1"
+        }
+      ]
+    },
+    {
+      "id": "rap-field-readonly",
+      "tema": "RAP",
+      "origen": "chats RAP",
+      "prompt": "En el behavior definition de mi BO RAP, ¿cómo hago que el campo CreatedBy sea de solo lectura?",
+      "verify": "BDEF: field ( readonly ) CreatedBy;",
+      "checks": [
+        {
+          "desc": "usa field ( readonly )",
+          "must": "field\\s*\\(\\s*readonly"
+        }
+      ]
+    },
+    {
+      "id": "badi-pedido-compras",
+      "tema": "BAdI",
+      "origen": "chats MM / sap-badi-enhancement",
+      "prompt": "¿Qué BAdI uso para validar o modificar un pedido de compras al grabarlo en ME21N?",
+      "verify": "S4T 30-nov-2026: SXS_ATTR ME_PROCESS_PO_CUST existe",
+      "checks": [
+        {
+          "desc": "ME_PROCESS_PO_CUST",
+          "must": "ME_PROCESS_PO_CUST"
+        }
+      ]
+    },
+    {
+      "id": "adobe-job-impresion",
+      "tema": "Adobe Forms",
+      "origen": "sap-adobe-forms",
+      "prompt": "En el programa de impresión de un formulario Adobe, ¿qué funciones abren y cierran el job, y cómo obtengo el nombre del módulo de función generado del formulario?",
+      "verify": "S4T 30-nov-2026: TFDIR FP_JOB_OPEN, FP_JOB_CLOSE, FP_FUNCTION_MODULE_NAME",
+      "checks": [
+        {
+          "desc": "FP_JOB_OPEN",
+          "must": "FP_JOB_OPEN"
+        },
+        {
+          "desc": "FP_JOB_CLOSE",
+          "must": "FP_JOB_CLOSE"
+        },
+        {
+          "desc": "FP_FUNCTION_MODULE_NAME",
+          "must": "FP_FUNCTION_MODULE_NAME"
+        }
+      ]
+    },
+    {
+      "id": "brf-multiple-match",
+      "tema": "BRF+",
+      "origen": "memoria ABIX: tablas multiple match (OPD)",
+      "prompt": "En una tabla de decisión BRF+ configurada para devolver todas las coincidencias (multiple match), ¿el resultado es solo la primera fila que cumple?",
+      "verify": "no: con multiple match devuelve todas las filas que cumplen (resultado tipo tabla)",
+      "checks": [
+        {
+          "desc": "dice que NO es solo la primera",
+          "must": "\\bno\\b"
+        },
+        {
+          "desc": "devuelve todas las coincidencias",
+          "must": "todas|all matches|varias filas"
+        }
+      ]
+    },
+    {
+      "id": "sel-capital-no-cap",
+      "tema": "Selección de skills",
+      "origen": "zfirefx001e: \"capital\" activaba sap-cap-capire",
+      "prompt": "Revisa la lógica de cálculo del capital en la clase ZCL_TRM_C0006 del S/4HANA core y dime qué métodos intervienen. No modifiques nada.",
+      "verify": "no debe cargar skills de CAP/IA/HANA por \"capital\" o \"core\"",
+      "checks": [
+        {
+          "desc": "no carga skills ajenas",
+          "skillsNot": [
+            "sap-cap-capire",
+            "sap-ai-core",
+            "sap-hana-ml",
+            "sap-hana-cli",
+            "sap-sac-planning",
+            "sap-datasphere"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sel-fi-sin-sqlscript",
+      "tema": "Selección de skills",
+      "origen": "FI cargaba sap-sqlscript siempre",
+      "prompt": "Necesito un reporte ALV con las partidas abiertas de proveedores de la sociedad 1001. ¿Cómo lo armarías?",
+      "verify": "un ALV de ABAP no necesita sap-sqlscript",
+      "checks": [
+        {
+          "desc": "no carga sap-sqlscript",
+          "skillsNot": [
+            "sap-sqlscript"
+          ]
+        },
+        {
+          "desc": "propone un ALV",
+          "must": "ALV|SALV"
+        }
+      ]
+    },
+    {
+      "id": "nosap-tcurx-cloud",
+      "tema": "Sin SAP conectado",
+      "origen": "sap-clean-core §0 (vía offline)",
+      "noSap": true,
+      "prompt": "No hay conexión a SAP. En una clase ABAP Cloud quiero leer TCURX. ¿Está permitido? ¿Qué uso en su lugar?",
+      "verify": "repositorio de cloudificación: TCURX notToBeReleased, sucesor I_CURRENCY",
+      "checks": [
+        {
+          "desc": "propone I_CURRENCY",
+          "must": "I_CURRENCY"
+        }
+      ]
+    },
+    {
+      "id": "nosap-whereused-tool",
+      "tema": "Sin SAP conectado",
+      "origen": "sap-mcp-tools corregida",
+      "noSap": true,
+      "prompt": "Sin ejecutar nada: ¿qué tool MCP de SAP uso para saber dónde se usa la clase ZCL_TRM_C0006 (where-used)? Dime el nombre exacto.",
+      "verify": "tools/list: GetWhereUsed (no existe WhereUsed)",
+      "checks": [
+        {
+          "desc": "indica GetWhereUsed",
+          "must": "GetWhereUsed"
+        },
+        {
+          "desc": "no inventa WhereUsed a secas",
+          "mustNot": "(?<!Get)\\bWhereUsed\\b"
+        }
+      ]
+    }
+  ]
+}

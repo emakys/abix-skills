@@ -261,43 +261,43 @@ CAT2/CAT3/Fiori
 
 ```
 -- Leer registros CATS de un empleado en periodo
-ReadTableEntries → CATSDB
+GetSqlQuery → CATSDB
   WHERE PERNR = '00001234'
   AND WORKDATE BETWEEN '20240101' AND '20240131'
 
 -- Ver estado de aprobacion de hojas de tiempo
-ReadTableEntries → CATSDB
+GetSqlQuery → CATSDB
   WHERE STATUS = '20'  -- liberadas pendientes aprobacion
   AND WORKDATE IN periodo
 
 -- Consultar transferencias realizadas a CO
-ReadTableEntries → CATSCO
+GetSqlQuery → CATSCO
   WHERE PERNR = empleado AND WORKDATE = fecha
 
 -- Verificar perfil CATS asignado
-ReadTableEntries → T7R_PROFILE (perfiles CATS)
+GetSqlQuery → T7R_PROFILE (perfiles CATS)
 
 -- Ver tipos de actividad disponibles para CATS
-ReadTableEntries → T7R_FIELD (campos por perfil)
+GetSqlQuery → T7R_FIELD (campos por perfil)
 
 -- Consultar ordenes PM disponibles en CATS
-ReadTableEntries → AUFK
+GetSqlQuery → AUFK
   WHERE AUART IN tipos_orden_PM
 
 -- Ejecutar transferencia CATS a CO en simulacion
-ExecuteReport → RCATSCOF con modo simulacion
+RCATSCOF → se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)
 
 -- Ejecutar transferencia CATS a HR
-ExecuteReport → RCATSHR0 con periodo y area personal
+RCATSHR0 → se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)
 
 -- Ver log de transferencias anteriores
-ReadTableEntries → CATSCO WHERE STATUS = '50'
+GetSqlQuery → CATSCO WHERE STATUS = '50'
 ```
 
 ### Tools MCP Relevantes
-- `ReadTableEntries` — CATSDB, CATSBF, CATSCO, T7R_PROFILE
-- `ExecuteReport` — RCATSHR0 (CAT5), RCATSCOF (CAT6), RCAPM000 (CAT7)
-- `ReadHrInfotype` — IT2001/IT2002 creados por CAT5
+- `GetSqlQuery` — CATSDB, CATSBF, CATSCO, T7R_PROFILE
+- (se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)) — RCATSHR0 (CAT5), RCATSCOF (CAT6), RCAPM000 (CAT7)
+- `GetSqlQuery` — IT2001/IT2002 creados por CAT5
 - `GetFunctionGroup` — CATS_* grupos de funciones
 - `SearchObject` — busqueda de programas y tablas CATS
 - `ReadClass` — clases de negocio CATS (CL_CATS_*)

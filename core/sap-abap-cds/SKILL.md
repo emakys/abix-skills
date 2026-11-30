@@ -1,6 +1,14 @@
 ---
 name: sap-abap-cds
-description: "Comprehensive SAP ABAP CDS (Core Data Services) reference for data modeling, view development, and semantic enrichment. Use when creating CDS views or view entities, defining data models with annotations, working with associations and cardinality, implementing input parameters, using built-in functions, writing CASE expressions, implementing access control with DCL, handling CURR/QUAN data types, troubleshooting CDS errors, querying CDS views from ABAP, or displaying data with SALV IDA. Covers ABAP 7.4+ through ABAP Cloud."
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  ABAP CDS (Core Data Services): view entities y vistas DDIC, asociaciones y cardinalidad,
+  parámetros, funciones y expresiones (CASE, CAST, fechas), anotaciones (UI, Consumption, Search,
+  ObjectModel, AccessControl), DCL/control de acceso, campos CURR/QUAN, metadata extensions (DDLX)
+  y consumo desde ABAP. Úsala al crear, modificar o depurar una CDS o sus anotaciones. Frases
+  típicas: «crea una vista CDS», «agrega una asociación», «por qué la CDS no devuelve datos», «Key
+  definition must match», «ayuda de búsqueda (value help) en la CDS», «anotación @UI». No es para
+  CDS de CAP (archivos .cds): usa sap-cap-capire.
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

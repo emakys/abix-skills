@@ -142,7 +142,7 @@ La re-priorización masiva se puede ejecutar con `/SCWM/RPR` (Report de Repriori
 
 ```
 -- Ver definición de tabla de colas
-GetObjectSource: object_type=TABL, uri=/sap/bc/adt/ddic/tables/%2FSCWM%2FQUEUE
+GetTable: table_name=/SCWM/QUEUE
 
 -- Buscar clase de determinación de cola
 SearchObject: type=CLAS, name=/SCWM/CL_QUEUE*

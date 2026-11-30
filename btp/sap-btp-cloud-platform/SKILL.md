@@ -1,6 +1,12 @@
 ---
 name: sap-btp-cloud-platform
-description: "Comprehensive SAP Business Technology Platform (BTP) reference for cloud development, deployment, and operations. Use when setting up BTP accounts, working with Cloud Foundry environment, deploying to Kyma (Kubernetes, serverless), developing in ABAP environment (RAP, CDS), managing entitlements and quotas, configuring identity providers (XSUAA), using btp CLI or CF CLI, deploying multi-target applications (MTA), setting up connectivity (destinations, Cloud Connector), implementing CI/CD pipelines, extending SAP solutions, or troubleshooting BTP services. Covers all three runtime environments."
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Referencia general de SAP BTP: cuentas, entitlements y cuotas, Cloud Foundry, Kyma, entorno ABAP
+  (Steampunk), XSUAA e identity providers, btp CLI y cf CLI, aplicaciones MTA (mta.yaml),
+  destinos, CI/CD y troubleshooting de servicios. Úsala para tareas de plataforma BTP que no
+  tienen una skill más específica. Frases típicas: «cf push falla», «crear un service instance»,
+  «mta.yaml», «xs-security.json», «entitlements del subaccount».
 license: GPL-3.0
 metadata:
   maintainer: "Eduard Jiglau"

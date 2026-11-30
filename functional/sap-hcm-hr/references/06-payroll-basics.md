@@ -213,7 +213,7 @@ SELECT pernr, begda, endda, lga01, bet01, lga02, bet02
   INTO TABLE @DATA(lt_salary).
 ```
 
-Herramienta MCP recomendada: `GetObjectSource` para leer esquemas/PCRs custom, `SearchObject` para localizar wage types (tipo PYTP), `ExecuteReport` para ejecutar reports de nómina estándar.
+Herramienta MCP recomendada: `GetSqlQuery` para leer esquemas/PCRs (no son objetos ADT: viven en T52C0/T52C1 y T52C5), `SearchObject` para localizar wage types (tipo PYTP), reports de nómina: se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos).
 
 ## Notas S/4HANA 2023
 

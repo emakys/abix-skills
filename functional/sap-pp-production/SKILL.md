@@ -1,7 +1,13 @@
 ---
-description: "Consultor funcional SAP PP senior — Production Planning. MRP, Production Orders, BOM, Routing, Capacity Planning, Shop Floor Control, Confirmation, Backflush, MTS/MTO, Repetitive Manufacturing. Optimizado para S/4HANA 2023 (MATDOC, ACDOCA, Demand-Driven MRP, Fiori)."
+name: sap-pp-production
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  Consultor funcional SAP PP en S/4HANA: MRP, órdenes de fabricación, listas de materiales (BOM),
+  hojas de ruta, capacidad, control de planta, notificaciones, backflush, MTS/MTO y fabricación
+  repetitiva. Úsala para dudas de proceso de producción, customizing o diagnóstico PP. Frases
+  típicas: «el MRP no genera necesidades», «la orden no se libera», «notificación de la
+  operación», «lista de materiales».
 module: pp
-globs: "**/pp/**,**/production/**,**/manufacturing/**"
 ---
 
 # SAP PP — Production Planning (Super Skill)

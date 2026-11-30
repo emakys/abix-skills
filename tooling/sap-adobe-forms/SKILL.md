@@ -1,6 +1,13 @@
 ---
 name: sap-adobe-forms
-description: Experto en SAP Interactive Forms by Adobe (Adobe Forms, SFP) — interfaz SFPI, contexto, layout XFA/XDP en LiveCycle Designer, scripting FormCalc/JavaScript, programa de impresión (FP_JOB_OPEN/SFPOUTPUTPARAMS), salida a impresora/PDF/correo/archivo, gestión de salidas S/4HANA (BRF+/OPD, formularios maestros y fragmentos), textos SO10/módulos, direcciones, gráficos SE78, traducción SE63, códigos de barras/QR, impresión ZPL/PCL/PostScript, formularios interactivos (ZCI, Web Dynpro, offline), ADS (diagnóstico y rendimiento) y el flujo /adobeform de ABIX (generar, pre-validar, desplegar sin SFP y probar el runtime real).
+# ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
+description: >-
+  SAP Interactive Forms by Adobe (SFP): interfaz SFPI, contexto, layout XFA/XDP, scripting
+  FormCalc/JavaScript, programa de impresión (FP_JOB_OPEN, SFPOUTPUTPARAMS), salida a
+  impresora/PDF/correo, gestión de salidas S/4HANA (BRF+/OPD, formularios maestros, fragmentos),
+  textos SO10, códigos de barras/QR, ADS y el flujo /adobeform de ABIX. Úsala al crear, modificar
+  o diagnosticar un formulario Adobe. Frases típicas: «crea un formulario Adobe», «el PDF sale en
+  blanco», «agregar un campo al formulario», «error de ADS», «programa de impresión».
 ---
 
 # SAP Adobe Forms — Guía experta (ABIX)

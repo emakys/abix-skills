@@ -163,27 +163,27 @@
 
 ```
 -- Leer infotipo de horas extras de un empleado
-GetObjectSource → IT2005 para PERNR especifico
+GetSqlQuery → PA2005 (IT2005) para PERNR especifico
 
 -- Verificar resultados cluster B1
-ReadTableEntries → PCL1 con RELID='B1', SRTFD=PERNR+PERIOD
+GetSqlQuery → PCL1 con RELID='B1', SRTFD=PERNR+PERIOD (tabla cluster: por SQL solo se ve el registro crudo; el contenido decodificado se mira en SAP GUI, p. ej. PT66 o PC_PAYRESULT)
 
 -- Consultar errores de evaluacion
-ReadTableEntries → TEVEN con PERNR y EVDATE
+GetSqlQuery → TEVEN con PERNR y EVDATE
 
 -- Ver tipos de tiempo configurados
-ReadTableEntries → T555A con MOABW (moschema)
+GetSqlQuery → T555A con MOABW (moschema)
 
 -- Contingentes de asistencia actuales
-ReadTableEntries → T556A para tipo contingente
+GetSqlQuery → T556A para tipo contingente
 
 -- Log de evaluacion tiempo real
-ExecuteReport → RPTIME00 con parametros periodo
+RPTIME00 → se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)
 ```
 
 ### Tools MCP Relevantes
-- `ReadHrInfotype` — lectura de infotipos HR (IT2005, IT2007, IT2011)
-- `ReadTableEntries` — consulta tablas customizing (T555A, T510J, TEVEN)
-- `ExecuteReport` — ejecucion de RPTIME00, PT_BAL00
-- `GetObjectSource` — codigo fuente de reglas PE02
+- `GetSqlQuery` — infotipos HR por su tabla (PA2005, PA2007, PA2011)
+- `GetSqlQuery` — consulta tablas customizing (T555A, T510J, TEVEN)
+- RPTIME00, PT_BAL00 — se ejecuta en SAP GUI: el modelo NO ejecuta reports estándar (pueden grabar datos)
+- `GetSqlQuery` — reglas PE02 (tabla T52C5; no son objetos ADT)
 - `SearchObject` — busqueda de esquemas TM00/TM04

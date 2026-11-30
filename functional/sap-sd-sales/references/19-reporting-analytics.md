@@ -256,10 +256,10 @@ ORDER BY VBFA.ERDAT
 
 ### Queries MCP para CDS
 ```
-ReadView("I_SalesOrder")              -- Estructura cabecera pedido
-ReadView("I_SalesOrderItem")          -- Estructura posicion pedido
-ReadView("I_BillingDocumentItem")     -- Estructura posicion factura
-ReadView("C_SalesOrderItemQuery")     -- Query analitica pedidos
+GetDdl("I_SalesOrder")              -- Estructura cabecera pedido
+GetDdl("I_SalesOrderItem")          -- Estructura posicion pedido
+GetDdl("I_BillingDocumentItem")     -- Estructura posicion factura
+GetDdl("C_SalesOrderItemQuery")     -- Query analitica pedidos
 SearchObject("I_Sales*")              -- Todas las CDS de ventas
 SearchObject("C_Billing*Query")       -- Queries analiticas facturacion
 ```
