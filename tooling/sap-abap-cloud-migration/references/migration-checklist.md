@@ -1,5 +1,23 @@
 # ABAP Cloud Migration Checklist
 
+<!-- abix:toc -->
+## Contents
+
+- Pre-Migration Assessment
+- ATC Clean Core Analysis
+- Migration Planning
+- Implementation
+- Validation
+- Deployment
+- Post-Migration
+- Common Finding Types and Solutions
+- Estimation Guidelines
+- Rollback Plan
+- Success Criteria
+- Clean Core KPIs
+- References
+<!-- /abix:toc -->
+
 Step-by-step checklist for raising the **clean core level** of classic ABAP custom code — eliminating Level D, minimizing Level C, and moving toward Level A (ABAP Cloud).
 
 > The former 3-tier model is superseded by the clean core level concept. Success is no longer "everything in Tier 1" but "no Level D, minimal Level C, stable Level B, Level A for new work".

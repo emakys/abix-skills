@@ -66,6 +66,14 @@ Use this skill when:
 - **Performing quality checks** on API documentation
 - **Publishing APIs** to SAP API Business Hub
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Cuándo aplica esta skill
+
+Esta skill es para **documentar** APIs (nombres, plantillas de documentación, deprecación). Para
+**construir** un servicio OData en ABAP (RAP, CDS, service definition y binding) aplican las skills
+sap-abap y sap-abap-cds.
+<!-- /ABIX:pasos -->
+
 ## Quick Decision Tree
 
 ### What Type of API?

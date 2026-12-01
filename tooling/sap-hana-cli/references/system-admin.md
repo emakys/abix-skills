@@ -1,5 +1,19 @@
 # SAP HANA CLI - System Administration Reference
 
+<!-- abix:toc -->
+## Contents
+
+- System Information Commands
+- Database Features
+- Storage & Resources
+- Configuration Files
+- Tracing & Debugging
+- Data Types
+- System Tables Reference
+- Common Workflows
+- Output Examples
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example](https://github.com/SAP-samples/hana-developer-cli-tool-example)
 
 Commands for system monitoring, configuration, and administration.

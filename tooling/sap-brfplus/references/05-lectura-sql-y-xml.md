@@ -1,5 +1,17 @@
 # 05 · Leer reglas por SQL y por XML
 
+<!-- abix:toc -->
+## Contents
+
+- Por qué SQL
+- Catálogo de objetos ✅
+- Reconstruir una tabla de decisión ✅
+- Versión vigente ✅
+- Función, sets de reglas, reglas y objetos de datos ✅
+- Otras expresiones por SQL ✅
+- Export / import XML ✅
+<!-- /abix:toc -->
+
 ## Por qué SQL
 
 Leer por SQL (`GetSqlQuery`, solo lectura) funciona en **cualquier sistema, incluido productivo y cerrado**, sin crear nada. Es la vía para entender y diagnosticar reglas existentes ✅.

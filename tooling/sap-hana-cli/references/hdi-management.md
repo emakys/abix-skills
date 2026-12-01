@@ -1,5 +1,19 @@
 # SAP HANA CLI - HDI Container Management
 
+<!-- abix:toc -->
+## Contents
+
+- HDI Command Overview
+- Activate HDI Service
+- HDI Administration
+- Container Operations
+- Container Groups
+- HANA Cloud HDI Instances
+- HDI Container Workflow
+- HDI Connection in default-env.json
+- Common Issues
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example](https://github.com/SAP-samples/hana-developer-cli-tool-example)
 
 HDI (HANA Deployment Infrastructure) containers provide isolated runtime environments for database artifacts.

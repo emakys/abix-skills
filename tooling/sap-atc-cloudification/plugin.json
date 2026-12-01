@@ -1,7 +1,7 @@
 {
   "name": "sap-atc-cloudification",
   "description": "Configuración de los checks de ATC de clean core y cloud readiness contra el SAP Cloudification Repository, y mapeo de hallazgos ATC a niveles clean core (A, B, C, D). Cubre variantes de verificación, URLs de los JSON por producto y versión, exenciones ATC, clasificación released/classic/internal/noAPI, y qué SAP Notes hacen falta.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "likweitan/abap-skills",
     "email": "https://github.com/likweitan/abap-skills"

@@ -1,5 +1,19 @@
 # 03 · API: crear y modificar (código verificado)
 
+<!-- abix:toc -->
+## Contents
+
+- Patrón general
+- 1. Aplicación ✅
+- 2. Elementos ✅
+- 3. Estructura con binding DDIC ✅
+- 4. Tabla de decisión ✅
+- 5. Función en modo funcional ✅
+- 6. Modo evento: set de reglas + reglas ✅
+- 7. Modificar existentes por XML ✅
+- Cuándo usar API y cuándo XML
+<!-- /abix:toc -->
+
 Todo este archivo se ejecutó en un S/4HANA 2023 ✅ (clases classrun en `$TMP`). Las plantillas completas están en `templates/`.
 
 ## Patrón general

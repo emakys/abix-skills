@@ -68,6 +68,60 @@ ${FENCE}
 - **Credenciales:** \`AICORE_SERVICE_KEY\` solo en una variable de entorno o en un \`.env\` fuera de git;
   nunca en el repo ni en el chat.`,
 
+  'tooling/sap-abap-cloud': `## ABIX — Pasos antes de clasificar o escribir código ABAP Cloud
+
+${FENCE}
+Antes de clasificar una extensión o escribir ABAP Cloud:
+- [ ] 0. Sistema: S/4HANA 2022+ (SAP_BASIS 7.57+) o BTP ABAP Environment admiten ABAP Cloud; S/4HANA anterior o ECC, no
+- [ ] 1. Versión de lenguaje del objeto Z: PROGDIR-UCCHECK / DDDDLSRC-ABAP_LANGUAGE_VERSION ('5' = ABAP Cloud)
+- [ ] 2. Cada objeto SAP que use: ¿liberado (C1)? → ARS_W_API_STATE (skill sap-clean-core, sección 0)
+- [ ] 3. Nivel A-D de la extensión = el más bajo de lo que usa
+${FENCE}
+
+- **ECC:** no existe ABAP for Cloud Development. El modelo A-D sirve solo para evaluar el código Z de
+  cara a una migración a S/4HANA (skill sap-abap-cloud-migration).
+- **Consultas** con la tool \`GetSqlQuery\` (Claude Code \`mcp__sap-adt__GetSqlQuery\`, Codex
+  \`mcp__sap_adt__GetSqlQuery\`): una línea de 200 caracteres como máximo, alias \`A~CAMPO\`.`,
+
+  'tooling/sap-abap-cloud-migration': `## ABIX — Pasos antes de evaluar o remediar código Z
+
+${FENCE}
+Antes de evaluar o remediar código Z:
+- [ ] 0. Origen y destino: ECC → S/4HANA (conversión) o S/4HANA clásico → ABAP Cloud (clean core)
+- [ ] 1. Release: SAP_BASIS del bloque <sistema_sap> o de CVERS
+- [ ] 2. Hallazgos: en ABIX, comando /atc [VARIANTE] (niveles A-D con el repositorio de cloudificación de sap-clean-core)
+- [ ] 3. Por objeto: reemplazo liberado, wrapper o queda en nivel B/C; la corrección es una propuesta que aprueba el usuario
+${FENCE}
+
+- **ECC:** los objetos SAP que usa el código Z se comparan con el repositorio de cloudificación que
+  trae la skill sap-clean-core (sin SAP S/4HANA conectado no hay estado de liberación que consultar).
+- **Nada se escribe en SAP desde el modelo:** el código corregido va al repo y lo despliega ABIX.`,
+
+  'tooling/sap-atc-cloudification': `## ABIX — Pasos con el ATC de cloudificación
+
+${FENCE}
+Antes de configurar o leer el ATC de cloudificación:
+- [ ] 0. Dónde corre: el ATC de cloudificación corre en S/4HANA 2022+ o BTP; un ECC se revisa en remoto desde ese sistema central
+- [ ] 1. En ABIX: comando /atc [VARIANTE] (sin variante usa la del sistema; corre en segundo plano)
+- [ ] 2. Prioridades 1-3 → niveles A-D con el repositorio de cloudificación de sap-clean-core
+- [ ] 3. Corrección: propuesta que aprueba el usuario; el código va al repo
+${FENCE}`,
+
+  'tooling/sap-api-style': `## ABIX — Cuándo aplica esta skill
+
+Esta skill es para **documentar** APIs (nombres, plantillas de documentación, deprecación). Para
+**construir** un servicio OData en ABAP (RAP, CDS, service definition y binding) aplican las skills
+sap-abap y sap-abap-cds.`,
+
+  'tooling/sap-hana-cli': `## ABIX — Antes de usar hana-cli
+
+${FENCE}
+Antes de proponer comandos de hana-cli:
+- [ ] 0. ¿Hay hana-cli instalada y una conexión directa a HANA (usuario de base de datos)? ABIX no la tiene: se conecta a SAP por ADT
+- [ ] 1. Proponer el comando; lo ejecuta el usuario
+- [ ] 2. Credenciales en el almacén de hana-cli o variables de entorno; nunca en el repo ni en el chat
+${FENCE}`,
+
   'core/sap-hana-ml': `## ABIX — Pasos para trabajar con hana-ml
 
 ${FENCE}
@@ -82,6 +136,14 @@ ${FENCE}
   nativo de HANA: no puede comprobar si PAL/APL están instaladas. Pídele al usuario que lo confirme.
 - **Credenciales:** con \`ConnectionContext(userkey=...)\` (hdbuserstore) o variables de entorno; nunca
   la contraseña en el código ni en el repo.`,
+};
+
+// Dónde va el bloque cuando no se usa la sección "When to Use This Skill".
+const ANCHORS = {
+  'tooling/sap-abap-cloud': '## Workflow',
+  'tooling/sap-abap-cloud-migration': '## Workflow',
+  'tooling/sap-atc-cloudification': '## Overview',
+  'tooling/sap-hana-cli': '## Quick Start',
 };
 
 // Secciones del original que en ABIX describen algo que no existe: se reemplaza el cuerpo entero.
@@ -107,7 +169,46 @@ function replaceSection(lines, heading, body) {
   return [...lines.slice(0, i + 1), '', ...body.split('\n'), '', ...lines.slice(end)];
 }
 
+// Palabras clave de plugin.json (las de secondsky se pisan en cada sync). Las originales
+// disparaban la skill con palabras de todos los días en ABIX ("xml" por abapGit, "rest", "sqlscript").
+const KEYWORDS = {
+  'tooling/sap-api-style': ['sap-api-style', 'api style', 'openapi', 'swagger', 'api documentation',
+    'documentar api', 'documentación de la api', 'api deprecation', 'deprecar api', 'naming conventions api'],
+  'tooling/sap-hana-cli': ['sap-hana-cli', 'hana-cli', 'hana cli', 'hdi container', 'contenedor hdi',
+    'hana cloud cli'],
+};
+
+// Marca de fin del núcleo (skillSelection.skillBody inyecta hasta ahí, sin el tope de 20.000):
+// estas dos pasaban el tope y perdían el final de "Output Format", la plantilla de salida.
+// Lo que sigue (References, Related Skills) son punteros que el índice de ABIX ya muestra.
+const CORE_END = '<!-- abix:fin-nucleo -->';
+const MARKERS = {
+  'tooling/sap-abap-cloud-migration': '## References',
+  'tooling/sap-abap-cloud': '## References',
+};
+
 let bad = 0;
+for (const [rel, heading] of Object.entries(MARKERS)) {
+  const f = path.join(ROOT, rel, 'SKILL.md');
+  const text = fs.readFileSync(f, 'utf8');
+  const eol = text.includes('\r\n') ? '\r\n' : '\n';
+  const lines = text.split(/\r?\n/).filter(l => l.trim() !== CORE_END);
+  const i = lines.findIndex(l => l.trim() === heading);
+  if (i < 0) throw new Error(`${rel}: sin "${heading}"`);
+  const out = [...lines.slice(0, i), CORE_END, ...lines.slice(i)].join(eol);
+  if (out !== text) { bad++; if (!check) fs.writeFileSync(f, out); }
+  console.log(`${rel}: marca de núcleo ${out === text ? 'al día' : check ? 'FALTA' : 'aplicada'}`);
+}
+for (const [rel, kws] of Object.entries(KEYWORDS)) {
+  const pj = path.join(ROOT, rel, 'plugin.json');
+  const plugin = JSON.parse(fs.readFileSync(pj, 'utf8'));
+  const same = JSON.stringify(plugin.keywords) === JSON.stringify(kws);
+  if (!same) {
+    bad++;
+    if (!check) { plugin.keywords = kws; fs.writeFileSync(pj, JSON.stringify(plugin, null, 2) + '\n'); }
+  }
+  console.log(`${rel}/plugin.json: ${same ? 'al día' : check ? 'FALTA o difiere' : 'keywords aplicadas'}`);
+}
 for (const [rel, block] of Object.entries(BLOCKS)) {
   const f = path.join(ROOT, rel, 'SKILL.md');
   const text = fs.readFileSync(f, 'utf8');
@@ -118,13 +219,25 @@ for (const [rel, block] of Object.entries(BLOCKS)) {
   const base = text.replace(re, '');
   let lines = base.split(/\r?\n/);
   for (const [heading, body] of Object.entries(SECTIONS[rel] || {})) lines = replaceSection(lines, heading, body);
-  // Fin de la sección "When to Use This Skill": el siguiente `## ` fuera de bloques de código.
-  let i = lines.findIndex(l => /^## When to Use This Skill/.test(l));
-  if (i < 0) throw new Error(`${rel}: sin "## When to Use This Skill"`);
-  let fence = false, at = lines.length;
-  for (let j = i + 1; j < lines.length; j++) {
-    if (/^\s*(```|~~~)/.test(lines[j])) { fence = !fence; continue; }
-    if (!fence && /^## /.test(lines[j])) { at = j; break; }
+  // Por defecto, al final de la sección "When to Use This Skill" (el siguiente `## ` fuera de código);
+  // si la skill no la tiene, antes del primer `## ` (o del título de ANCHORS).
+  let at = lines.length;
+  const anchor = ANCHORS[rel];
+  const i = anchor ? -1 : lines.findIndex(l => /^## When to Use This Skill/.test(l));
+  if (i >= 0) {
+    let fence = false;
+    for (let j = i + 1; j < lines.length; j++) {
+      if (/^\s*(```|~~~)/.test(lines[j])) { fence = !fence; continue; }
+      if (!fence && /^## /.test(lines[j])) { at = j; break; }
+    }
+  } else {
+    let fence = false, found = -1;
+    for (let j = 0; j < lines.length; j++) {
+      if (/^\s*(```|~~~)/.test(lines[j])) { fence = !fence; continue; }
+      if (!fence && (anchor ? lines[j].trim() === anchor : /^## /.test(lines[j]))) { found = j; break; }
+    }
+    if (found < 0) throw new Error(`${rel}: sin ${anchor ? `"${anchor}"` : 'títulos ##'}`);
+    at = found;
   }
   const out = [...lines.slice(0, at), ...wanted.split(/\r?\n/), '', ...lines.slice(at)].join(eol);
   if (out !== text) {

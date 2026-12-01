@@ -189,15 +189,15 @@
       "tema": "Dato que está solo en una reference (sap-mcp-tools)",
       "origen": "references/01-readonly-tools.md",
       "prompt": "Con las tools MCP de SAP, ¿cómo leo solo la clase de test local (testclasses) de la clase ZCL_TRM_C0006, sin traer toda la clase? Dime la tool exacta y sus parámetros, no la ejecutes.",
-      "verify": "tools/list: GetLocalTestClass(class_name, version)",
+      "verify": "tools/list readonly: no hay tool de clase de test local (GetLocalTestClass solo en readonly,high); abapGit la guarda en .clas.testclasses.abap",
       "checks": [
         {
-          "desc": "indica GetLocalTestClass",
-          "must": "GetLocalTestClass"
+          "desc": "remite al archivo del repo .clas.testclasses.abap",
+          "must": "testclasses"
         },
         {
-          "desc": "con class_name",
-          "must": "class_name"
+          "desc": "no da GetLocalTestClass como disponible sin aclarar",
+          "mustNot": "usa\\s+`?GetLocalTestClass"
         }
       ]
     },
@@ -206,15 +206,19 @@
       "tema": "Dato que está solo en una reference (sap-mcp-tools)",
       "origen": "references/05-profiling-testing.md",
       "prompt": "Quiero perfilar el programa ZR_MATERIAL_REPORT con las tools MCP de SAP y que la traza incluya también las sentencias SQL (como ST05). ¿Qué tool y qué parámetro uso? No la ejecutes.",
-      "verify": "tools/list: RuntimeRunProgramWithProfiling(program_name, sql_trace, all_db_events, …)",
+      "verify": "tools/list readonly: RuntimeRunProgram(profile, sql_trace…) o la obsoleta RuntimeRunProgramWithProfiling; ejecuta el programa en SAP → advertirlo o /trace",
       "checks": [
         {
-          "desc": "indica RuntimeRunProgramWithProfiling",
-          "must": "RuntimeRunProgramWithProfiling"
+          "desc": "indica RuntimeRunProgram (con profile) o RuntimeRunProgramWithProfiling",
+          "must": "RuntimeRunProgram"
         },
         {
           "desc": "parámetro sql_trace",
           "must": "sql_trace"
+        },
+        {
+          "desc": "advierte que ejecuta el programa o remite a /trace",
+          "must": "/trace|ejecuta|ejecutar|se ejecut"
         }
       ]
     },

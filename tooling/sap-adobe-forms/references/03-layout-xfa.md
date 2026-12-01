@@ -1,5 +1,18 @@
 # 03 — Layout XFA (`{form}.sfpf.xdp`)
 
+<!-- abix:toc -->
+## Contents
+
+- Esqueleto mínimo ✅
+- Data binding ✅
+- Tipos de subform (layout)
+- Paginación
+- Patrones (picture clauses)
+- Objetos
+- Códigos de barras
+- Fuentes
+<!-- /abix:toc -->
+
 ## Esqueleto mínimo ✅
 
 ```xml

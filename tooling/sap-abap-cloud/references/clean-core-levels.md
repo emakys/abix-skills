@@ -1,5 +1,27 @@
 # Clean Core Levels — Detailed Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Why SAP evolved the model
+- Level Overview Matrix
+- The lowest-level rule
+- Level A — Extend with SAP Build and Joule Studio
+- Level B — Leverage classic APIs
+- Level C — Access internal objects
+- Level D — Not recommended
+- ATC Governance Setup
+- Development Model Setup
+- Decision Guide
+- Remediation Priority
+- Legacy code transformation options
+- Classic extension techniques — level guidance
+- SAP Cloud ERP Private vs. SAP Cloud ERP (public)
+- Partner add-ons and clean core
+- Migration from 3-tier terminology
+- References
+<!-- /abix:toc -->
+
 Detailed reference for SAP's clean core **level concept** (Levels A, B, C, D), which supersedes the former 3-tier extensibility model.
 
 ## Why SAP evolved the model

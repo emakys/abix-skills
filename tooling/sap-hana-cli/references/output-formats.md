@@ -1,5 +1,16 @@
 # SAP HANA CLI - Output Formats Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Format Overview
+- Using Output Formats
+- Format Details
+- Mass Conversion
+- Output Options
+- Format Compatibility Matrix
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example](https://github.com/SAP-samples/hana-developer-cli-tool-example)
 
 The hana-cli supports 17+ output formats for database metadata conversion and export.

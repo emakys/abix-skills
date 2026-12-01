@@ -1,5 +1,19 @@
 # SAP HANA CLI - Mass Operations Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Mass Convert Command
+- Conversion Types
+- Configuration Options
+- Output Functions
+- Mass Rename Command
+- Mass Users Command
+- Workflow Example
+- Output Structure
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example/blob/main/utils/massConvert.js](https://github.com/SAP-samples/hana-developer-cli-tool-example/blob/main/utils/massConvert.js)
 
 Commands and functions for batch operations on database objects.

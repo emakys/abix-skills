@@ -1,5 +1,18 @@
 # Patrones de BAdI — referencia
 
+<!-- abix:toc -->
+## Contents
+
+- Filtros
+- Clase fallback
+- Casos de uso típicos (con tipos concretos)
+- Pruebas
+- Migrar un BAdI clásico al marco nuevo
+- "Mi implementación no se ejecuta" — diagnóstico
+- Rendimiento
+- Auditar por SQL (solo lectura, con GetSqlQuery) ✅
+<!-- /abix:toc -->
+
 Complementa a `SKILL.md`. La tabla de niveles clean core y el flujo de remediación de Nivel D **están solo en `SKILL.md`** (no se repiten acá). Todo el código respeta las reglas de BAdI de `SKILL.md`: los BAdIs de uso múltiple no tienen `EXPORTING`/`RETURNING`, `CX_BADI_NOT_IMPLEMENTED` sale de `GET BADI`, y los tipos son concretos.
 
 ## Filtros

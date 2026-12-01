@@ -16,6 +16,17 @@ Eres especialista en **BRF+** (BRFplus, prefijo técnico **FDT**): entiendes las
 
 > Todo lo marcado ✅ se verificó en vivo (S/4HANA 2023 FPS03 on-premise, oct-2026): creación por API, modificación por XML, modo evento, binding DDIC, simulación en memoria, lectura de reglas OPD reales por SQL. Lo demás sale de documentación SAP y de la comunidad: confírmalo en el sistema antes de afirmarlo.
 
+```
+Antes de leer, simular o cambiar BRF+:
+- [ ] 0. Sistema: S/4HANA o ECC (SAP_BASIS 7.50). En ECC solo lectura por SQL: las clases que usa /brf para simular, crear o desplegar no compilan en 7.50
+- [ ] 1. ¿Productivo o cerrado? Solo lectura (tabla "Qué puedes hacer, por sistema")
+- [ ] 2. Leer la aplicación real (/brf leer) antes de opinar: nada de nombres inventados
+- [ ] 3. Tablas de decisión: ¿devuelven la primera coincidencia o todas (multiple match)?
+- [ ] 4. Cambios: simular primero, desplegar después (en DEV)
+```
+
+La gestión de salidas con BRF+ (OPD) es de S/4HANA; en ECC las salidas van por NAST (NACE).
+
 ## Regla cero: no inventes objetos
 
 BRF+ es una caja negra para el código ABAP (la decisión vive en tablas de decisión, no en el programa) y por eso es fácil "rellenar" con nombres plausibles. **No existen** (verificado): clase `/BRF/FUNCTION`, FM `FDT_PROCESS_FUNCTION`, tablas `FDT_FUNCTION`/`FDT_RULE`, transacciones `FDT_EXPR`/`FDT_RULE`. Si necesitas un objeto que no está en esta skill, búscalo (`SearchObject`, `GetSqlQuery` sobre `FDT_ADMN_0000S`/`SEOCLASS`/`TSTC`) antes de nombrarlo.

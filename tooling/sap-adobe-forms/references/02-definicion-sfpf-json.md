@@ -1,5 +1,13 @@
 # 02 — Definición del formulario (`{form}.sfpf.json`) y nodos de contexto
 
+<!-- abix:toc -->
+## Contents
+
+- Esquema
+- Nodos de contexto que genera ABIX
+- Los 17 tipos de nodo de SFP (S/4HANA 2023) ✅
+<!-- /abix:toc -->
+
 ABIX genera la interfaz SFPI y el contexto SFPF **por código** a partir de esta definición. Tú escribes el JSON; no escribas el asXML.
 
 ## Esquema

@@ -1,5 +1,19 @@
 # SAP HANA CLI - Cloud & BTP Operations
 
+<!-- abix:toc -->
+## Contents
+
+- BTP CLI Integration
+- HANA Cloud Instance Management
+- Cloud Instance Types
+- Cloud Connection
+- Cloud Shell Compatibility
+- Cloud Workflows
+- CDS Bind for Cloud
+- Troubleshooting Cloud Connections
+- Cloud Resources
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example](https://github.com/SAP-samples/hana-developer-cli-tool-example)
 
 Commands for managing SAP HANA Cloud instances and SAP BTP integration.

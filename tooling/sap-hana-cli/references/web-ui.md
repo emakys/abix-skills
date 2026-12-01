@@ -1,5 +1,20 @@
 # SAP HANA CLI - Web UI Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Launching the Web UI
+- Architecture
+- API Endpoints
+- Web Server Configuration
+- Route Structure
+- Application Structure
+- Features
+- Integration with External Tools
+- Customization
+- Security
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example](https://github.com/SAP-samples/hana-developer-cli-tool-example)
 
 The hana-cli includes a browser-based Fiori LaunchPad interface for visual operations.

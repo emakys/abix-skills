@@ -2,154 +2,87 @@
 name: sap-mcp-tools
 # ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
 description: >-
-  Guía de las tools MCP de SAP ADT (@mcp-abap-adt/core 8.13.0) con las que se lee y opera S/4HANA:
-  nombres exactos y parámetros de cada tool, cuál existe en cada exposición (readonly vs
-  readonly,high: Read* vs Get*), SQL libre (GetSqlQuery), where-used (GetWhereUsed), syntax check,
-  activación, dumps (RuntimeListFeeds), profiler, unit tests, transportes y orden de deploy. Se
-  usa antes de llamar una tool MCP de SAP cuya firma no conozcas con certeza, o cuando una tool
-  falle por nombre o parámetros.
+  Guía de las tools MCP de SAP ADT (@mcp-abap-adt/core 8.13.0) que tiene el modelo en ABIX: la
+  exposición readonly (68 tools, solo lectura), con nombres y parámetros exactos, qué tool usar para
+  cada tarea (SQL libre, where-used, dumps, trazas, versiones, transportes), qué falla en ECC y qué
+  NO existe (crear, activar, revisar sintaxis: eso lo hace ABIX). Se usa antes de llamar una tool
+  MCP de SAP cuya firma no conozcas con certeza, o cuando una tool falle por nombre o parámetros.
 ---
 
-# SAP MCP Tools — Guia de Uso para @mcp-abap-adt/core v8.13.0
+# SAP MCP Tools en ABIX
 
-Eres un experto en las 196 herramientas MCP de `@mcp-abap-adt/core` para operar SAP S/4HANA via ADT (ABAP Development Tools). Conoces cada tool, sus parametros, y los workflows optimos para combinarlas.
+En ABIX el modelo trabaja en el repo local y lee SAP con la exposición **readonly** de
+`@mcp-abap-adt/core` 8.13.0: 68 tools, ninguna escribe. Nombre completo según el cliente:
+Claude Code `mcp__sap-adt__<Tool>`; Codex `mcp__sap_adt__<Tool>`. Ante la duda, el de tu lista de tools.
 
-## Modos de Operacion
-
-| Modo | Exposition | Tools | Cuando |
-|------|-----------|-------|--------|
-| **REPO** | `readonly` | 61 | Leer, analizar, buscar. Sin modificar SAP |
-| **SAP** | `readonly,high` | 196 | CRUD completo: crear, modificar, activar, deploy |
-
-## Reglas Fundamentales
-
-1. **Siempre buscar antes de crear**: `SearchObject` para verificar si ya existe
-2. **Orden de activacion obligatorio**: DOMA → DTEL → TABL → DDLS(I_) → BDEF(I_) → CLAS → DDLS(C_) → BDEF(C_) → DDLX → SRVD → SRVB
-3. **Lock antes de Update**: Los tools high-level hacen lock/unlock automatico
-4. **Transport obligatorio**: Todo Update/Create en paquetes transportables necesita `transport_request`
-5. **No pasar parametros desconocidos**: Los tools Create NO aceptan `language` — causa "save operation error"
-
-## Workflows Clave
-
-### Deploy de un objeto (Create + Activate)
 ```
-1. SearchObject(query="ZCLASS", object_type="CLAS") → verificar que NO existe
-2. CreateClass(class_name="ZCL_EXAMPLE", package="ZDEV", transport_request="S4DK900123")
-3. UpdateClass(class_name="ZCL_EXAMPLE", source="...", transport_request="S4DK900123")
-4. ActivateClass → lock/activate/unlock automatico (high-level)
+Antes de llamar una tool de SAP:
+- [ ] 0. Sistema: S/4HANA o ECC (bloque <sistema_sap>; si no está, ¿hay ACDOCA en DD02L?) → qué tools fallan
+- [ ] 1. Tool y parámetros exactos: tabla de abajo o references/01-readonly-tools.md (nunca inventar nombres)
+- [ ] 2. Solo lectura: si algo requiere escribir en SAP, lo hace ABIX (despliegue por botón); propónlo
+- [ ] 3. Lo mínimo para decidir; traducir el resultado, no volcarlo
 ```
 
-### Deploy RAP completo (orden estricto)
-```
-1. CreateTable → tabla draft si aplica
-2. CreateDdl → CDS Interface (I_*)
-3. CreateBehaviorDefinition → BDEF interface
-4. CreateClass → Behavior Pool (ZCL_BP_*)
-5. CreateDdl → CDS Consumption (C_*)
-6. CreateBehaviorDefinition → BDEF consumption (projection)
-7. CreateMetadataExtension → DDLX con annotations UI
-8. CreateServiceDefinition → SRVD
-9. CreateServiceBinding → SRVB + ActivateServiceBinding (no hay tool para publicar: ActivateServiceBinding y luego publicar en SAP (ADT "Publish" o /IWFND/V4_ADMIN))
-```
+## Qué NO tienes (y quién lo hace)
 
-### Syntax Check
-```
-GetAbapSemanticAnalysis(object_name="ZCL_EXAMPLE", object_type="CLAS")
-→ Ejecuta syntax check REAL en el servidor SAP (no local)
-→ Retorna errores con linea, columna, severidad
-```
+- **Crear, modificar, activar o borrar objetos:** no existen en readonly. ABIX despliega desde el
+  repo con un botón (ver `references/03-deploy-workflows.md`, solo como contexto).
+- **Revisión de sintaxis del servidor:** tampoco. ABIX la corre después de cada turno (check-loop) y
+  con `/validar`. `GetAbapSemanticAnalysis` analiza el código que le pasas (símbolos, tipos); no es
+  la revisión de SAP.
+- **Tests unitarios, transportes nuevos, publicar servicios:** no están en readonly.
+- **Clase de test local:** no hay tool en readonly (`GetLocalTestClass` existe solo con escritura).
+  En el repo está en `zcl_x.clas.testclasses.abap` (convención abapGit).
 
-### Profiling (SAT/SE30 via API)
-```
-1. RuntimeRunProgramWithProfiling(program_name="ZR_REPORT", sql_trace=true, all_db_events=true)
-   → Retorna profiler_id
-2. RuntimeListProfilerTraceFiles → buscar la traza generada
-3. RuntimeAnalyzeProfilerTrace → hotspots, tiempos, SQL
-```
+## Qué tool usar
 
-### Unit Testing
-```
-1. RunUnitTest(class_name="ZCL_EXAMPLE") → Retorna run_id
-2. GetUnitTestStatus(run_id="...") → RUNNING | COMPLETED | FAILED
-3. GetUnitTestResult(run_id="...") → pass/fail por metodo
-```
+| Tarea | Tool (parámetros) | Ojo |
+|---|---|---|
+| ¿Existe un objeto? | `SearchObject` (`object_name`: admite `Z*`; `object_type` opcional) | El parámetro es `object_name`, no `query` |
+| Leer fuente | `ReadClass` (`class_name`), `ReadProgram`, `ReadDdl` (`ddl_name`)… | La fuente viene en `source_code`. Solo existen en readonly (con escritura son `Get*`) |
+| Leer un include | `GetInclude` (`include_name`) | `ReadProgram` solo lee programas principales |
+| Datos o customizing | `GetSqlQuery` (`sql_query`, `row_number`) | Una línea de ≤200 caracteres con los valores puestos; alias `A~CAMPO` |
+| Contenido de una tabla | `GetTableContents` (`table_name`, `max_rows`) | |
+| Tipos (dominio, elemento de datos) | `GetTypeInfo` (`type_name`) | |
+| Dónde se usa un objeto | `GetWhereUsed` (`object_name`, `object_type`) | En ECC falla: SQL sobre `WBCROSSGT` |
+| Programa de una transacción | SQL: `SELECT TCODE, PGMNA FROM TSTC WHERE TCODE = '…'` | `GetTransaction` responde "Not implemented" |
+| Ampliaciones | `GetEnhancements` (`object_name`, `object_type`), `GetEnhancementSpot`, `GetEnhancementImpl` | `GetEnhancements` falla en ECC |
+| Objetos de un paquete | `GetPackageContents` (`package_name`) | |
+| Dumps (ST22) | `RuntimeListFeeds` (`feed_type: "dumps"`) → `RuntimeGetDumpById` (`dump_id`) | No existe `RuntimeListDumps`. El id del feed es una ruta: pasar el último segmento |
+| Trazas (SAT) | `RuntimeListProfilerTraceFiles` → `RuntimeGetProfilerTraceData` (`view: "db_accesses"`) | `RuntimeAnalyzeProfilerTrace` y la vista `hitlist` cortan la conexión. Para perfilar: comando `/trace` |
+| Versiones de un objeto | `GetObjectVersions` → `GetObjectVersionSource` / `GetObjectVersionDiff` | |
+| Transportes (lectura) | `GetTransport` (`transport_number`), `ListTransports` | |
+| Mensajes (SE91) | `ReadMessageClass`, `ReadMessageClassMessage` | |
+| Errores de Gateway | `RuntimeGetGatewayErrorLog` | |
 
-### CDS Unit Testing
-```
-1. CreateCdsUnitTest(class_name="ZCL_CDS_TEST", ...) → Crea clase test CDS
-2. RunUnitTest → ejecuta
-3. GetCdsUnitTestResult → resultados
-```
+## Ejecutar código en SAP
 
-### Transports
-```
-- CreateTransport(description="...", target="QAS") → nuevo transport request
-- ListTransports(user="DEVELOPER") → lista transportes del usuario
-- ListTransports(query="S4DK9*") → buscar por patron
-```
+`RuntimeRunClass` y `RuntimeRunProgram` **ejecutan** en el sistema conectado: úsalas solo si el
+usuario lo pide. `RuntimeRunClass` devuelve `success: true` aunque la clase falle; el resultado real
+está en el `output`. `RuntimeRunProgramWithProfiling` y `RuntimeRunClassWithProfiling` están
+obsoletas; para perfilar, el comando `/trace` (el usuario captura en SAT y ABIX lee la traza).
 
-### Dumps (ST22)
-```
-- RuntimeListFeeds(feed_type="dumps", max_results=20) → ultimos dumps del sistema (NO existe RuntimeListDumps/GetDumps)
-- RuntimeGetDumpById(dump_id="...") → detalle completo con stack trace (el id del feed es una ruta: usar solo el último segmento)
-```
+## ECC (SAP_BASIS 7.50), verificado
 
-## Tools por Tipo de Objeto
+- `GetWhereUsed` → "Error while converting object references"; `GetEnhancements` → "No suitable
+  resource found". Usar SQL: `SELECT INCLUDE, NAME FROM WBCROSSGT WHERE OTYPE = 'TY' AND NAME = '…'`.
+- `GetSqlQuery`: ADT une las líneas sin espacio y agrega su propio `INTO … UP TO` en la misma línea;
+  más de ~200 caracteres falla con errores engañosos ("Field ROWS is unknown").
+- `SearchSource` es solo on-premise.
 
-| Objeto | Read | Create | Update | Delete | Check | Activate |
-|--------|------|--------|--------|--------|-------|----------|
-| CLAS | ReadClass | CreateClass | UpdateClass | DeleteClass | CheckClass | ActivateClass |
-| INTF | ReadInterface | CreateInterface | UpdateInterface | DeleteInterface | - | ActivateInterface |
-| PROG | ReadProgram | CreateProgram | UpdateProgram | DeleteProgram | CheckProgram | ActivateProgram |
-| DDLS | ReadDdl | CreateDdl | UpdateDdl | DeleteDdl | CheckDdl | ActivateDdl |
-| BDEF | ReadBehaviorDefinition | CreateBehaviorDefinition | UpdateBehaviorDefinition | DeleteBehaviorDefinition | CheckBehaviorDefinition | ActivateBehaviorDefinition |
-| DDLX | ReadMetadataExtension | CreateMetadataExtension | UpdateMetadataExtension | DeleteMetadataExtension | - | ActivateMetadataExtension |
-| TABL | ReadTable | CreateTable | UpdateTable | DeleteTable | - | ActivateTable |
-| DTEL | ReadDataElement | CreateDataElement | UpdateDataElement | DeleteDataElement | - | ActivateDataElement |
-| DOMA | ReadDomain | CreateDomain | UpdateDomain | DeleteDomain | - | ActivateDomain |
-| SRVD | ReadServiceDefinition | CreateServiceDefinition | UpdateServiceDefinition | DeleteServiceDefinition | - | ActivateServiceDefinition |
-| SRVB | ReadServiceBinding | CreateServiceBinding | UpdateServiceBinding | DeleteServiceBinding | - | ActivateServiceBinding |
-| FUGR | ReadFunctionGroup | CreateFunctionGroup | UpdateFunctionGroup | - | - | ActivateFunctionGroup |
-| FUNC | ReadFunctionModule | CreateFunctionModule | UpdateFunctionModule | - | CheckFunctionModule | ActivateFunctionModule |
-| STRUC | ReadStructure | CreateStructure | UpdateStructure | DeleteStructure | - | ActivateStructure |
+## Errores frecuentes
 
-## Tools Especiales (System/Runtime)
+| Error | Causa | Qué hacer |
+|---|---|---|
+| Tool inexistente | Nombre de otra exposición (`GetClass`, `CreateClass`…) o inventado | Usar el de la tabla de arriba |
+| "Only one SELECT statement is allowed" | Alias con punto (`A.CAMPO`) | `A~CAMPO` |
+| "Field ROWS/UP/INTO is unknown" (ECC) | Consulta de más de ~200 caracteres o en varias líneas | Una línea ≤200; partirla si no entra |
+| 401 intermitente en `GetSqlQuery` | Ambiental | Si otra tool responde, la sesión está bien: avisar al usuario, no reintentar en bucle |
+| "Error while importing object" en `ReadTable` | La tabla no existe en ese sistema | Confirmar con `SearchObject` |
 
-| Tool | Uso |
-|------|-----|
-| `SearchObject` | Buscar objetos por nombre/tipo/paquete |
-| `GetWhereUsed` | Analisis de uso (donde se usa un objeto) |
-| `GetAbapSemanticAnalysis` | Syntax check real en servidor |
-| `GetWhereUsed` | Impacto de eliminar un objeto |
-| `RuntimeListFeeds` (`feed_type: "dumps"`) / `RuntimeGetDumpById` | Leer dumps ST22 |
-| `ListTransports` / `CreateTransport` | Gestion de transportes |
-| `RuntimeRunProgramWithProfiling` | Ejecutar programa con profiler |
-| `RuntimeRunClassWithProfiling` | Ejecutar clase con profiler |
-| `RuntimeListProfilerTraceFiles` | Listar trazas del profiler |
-| `RuntimeAnalyzeProfilerTrace` | Analizar hotspots/tiempos |
-| `ActivateServiceBinding` | Activar el service binding (no hay tool para publicar: ActivateServiceBinding y luego publicar en SAP (ADT "Publish" o /IWFND/V4_ADMIN)) |
-| `UnpublishServiceBinding` | Despublicar servicio OData |
-| `GetEnhancements` | Ampliaciones aplicadas sobre una clase/programa/include |
-| `GetEnhancementImpl` | Leer implementacion de ampliacion |
-| `GetPackageTree` | Estructura de paquete |
+## References
 
-## Errores Comunes y Soluciones
-
-| Error | Causa | Solucion |
-|-------|-------|----------|
-| "save operation" generico | Parametros invalidos, syntax error, locks | Verificar parametros, hacer CheckX antes de Update |
-| "Object is locked" | Otro usuario/proceso tiene lock | Esperar o verificar con el usuario |
-| "Transport request required" | Objeto en paquete transportable | Pasar `transport_request` en Create/Update |
-| "Object already exists" | Intentando Create sobre existente | Usar Update en vez de Create |
-| "Object does not exist" | Intentando Update sobre inexistente | Usar Create primero |
-| "Activation failed" | Dependencias no activadas | Seguir orden de activacion estricto |
-| DCLS no soportado | @mcp-abap-adt/core no tiene handlers DCLS | Omitir en deploy, crear manual en SAP |
-
-## Parametros Comunes
-
-- `class_name`, `program_name`, `ddl_name`, etc. → nombre del objeto (UPPERCASE)
-- `source` → codigo fuente ABAP/CDS como string
-- `package` → paquete SAP (ej: "ZDEV", "$TMP")
-- `transport_request` → orden de transporte (ej: "S4DK900123")
-- `description` → descripcion del objeto
-- `version` → `'active'` o `'inactive'` (para lectura)
+- `references/01-readonly-tools.md` → las 68 tools con parámetros obligatorios y opcionales, y notas de ABIX (generada del `tools/list` real)
+- `references/04-troubleshooting.md` → errores de conexión y de tools
+- `references/05-profiling-testing.md` → trazas y ejecución en SAP
+- `references/02-high-level-tools.md`, `references/03-deploy-workflows.md` → tools de escritura y despliegue: las usa ABIX, no el modelo

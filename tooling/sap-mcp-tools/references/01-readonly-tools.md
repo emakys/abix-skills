@@ -1,81 +1,115 @@
-# READ-ONLY Tools (61) — @mcp-abap-adt/core v6.8.0
+# Tools MCP de la exposición readonly (68) — @mcp-abap-adt/core 8.13.0
 
-Tools disponibles en modo REPO (`--exposition=readonly`). No modifican el sistema SAP.
+<!-- abix:toc -->
+## Contents
 
-## Lectura de Objetos
+- Lectura de objetos (Read: la fuente viene en source_code)
+- Búsqueda y navegación del repositorio
+- Datos y diccionario
+- Uso, ampliaciones, transacciones, transportes y versiones
+- Runtime: dumps, logs, profiler y ejecución
+- Análisis de código y sesión
+<!-- /abix:toc -->
 
-| Tool | Tipo | Descripcion |
-|------|------|-------------|
-| `ReadBehaviorDefinition` | BDEF | Lee source y metadata de Behavior Definition |
-| `ReadBehaviorImplementation` | BDEF | Lee source de Behavior Implementation |
-| `ReadClass` | CLAS | Lee source (definition, implementation, locals, macros, test) y metadata |
-| `ReadDataElement` | DTEL | Lee definicion y metadata de Data Element |
-| `ReadDomain` | DOMA | Lee definicion, fixed values y metadata |
-| `ReadFunctionGroup` | FUGR | Lee function group metadata |
-| `ReadFunctionModule` | FUNC | Lee source y metadata de Function Module |
-| `GetInclude` | PROG | Lee source de un include |
-| `ReadInterface` | INTF | Lee source y metadata de Interface |
-| `ReadMetadataExtension` | DDLX | Lee source y metadata de Metadata Extension |
-| `ReadProgram` | PROG | Lee source y metadata de programa ABAP |
-| `ReadServiceBinding` | SRVB | Lee metadata de Service Binding |
-| `ReadServiceDefinition` | SRVD | Lee source y metadata de Service Definition |
-| `ReadStructure` | STRU | Lee definicion de estructura |
-| `ReadTable` | TABL | Lee definicion y campos de tabla |
-| `ReadDdl` | DDLS | Lee DDL source y metadata de CDS View (renombrado desde ReadView en core v8.0.0) |
+<!-- Generado por evals/gen-mcp-readonly-reference.mjs desde el tools/list real. No editar a mano: re-ejecutar. -->
 
-## Lectura Especifica de Clases
+Son las únicas tools que tiene el modelo en ABIX (Deploy Mode fijo en REPO → `--exposition=readonly`).
+Nombre completo: Claude Code `mcp__sap-adt__<Tool>`; Codex `mcp__sap_adt__<Tool>`.
 
-| Tool | Descripcion |
-|------|-------------|
-| `GetClass` | Source code principal de la clase |
-| `GetLocalDefinitions` | locals_def — definiciones locales |
-| `GetLocalTypes` | locals_imp — implementaciones locales |
-| `GetLocalTestClass` | testclasses — clase de test local |
-| `GetLocalMacros` | macros locales de la clase |
+## Lectura de objetos (`Read*`: la fuente viene en `source_code`)
 
-## Busqueda y Navegacion
+| Tool | Obligatorios | Opcionales | Nota ABIX |
+|---|---|---|---|
+| `ReadBehaviorDefinition` | `behavior_definition_name` | version |  |
+| `ReadBehaviorImplementation` | `behavior_implementation_name` | version |  |
+| `ReadClass` | `class_name` | version |  |
+| `ReadDataElement` | `data_element_name` | version |  |
+| `ReadDdl` | `ddl_name` | version |  |
+| `ReadDomain` | `domain_name` | version |  |
+| `ReadFunctionGroup` | `function_group_name` | version |  |
+| `ReadFunctionInclude` | `function_group_name`, `include_name` | version |  |
+| `ReadFunctionModule` | `function_module_name`, `function_group_name` | version |  |
+| `ReadInterface` | `interface_name` | version |  |
+| `ReadMessageClass` | `message_class_name` | — |  |
+| `ReadMessageClassMessage` | `message_class_name`, `msgno` | — |  |
+| `ReadMetadataExtension` | `metadata_extension_name` | version |  |
+| `ReadPackage` | `package_name` | version |  |
+| `ReadProgram` | `program_name` | version | Solo programas principales; un include se lee con `GetInclude`. |
+| `ReadServiceBinding` | `service_binding_name` | — |  |
+| `ReadServiceDefinition` | `service_definition_name` | version |  |
+| `ReadStructure` | `structure_name` | version |  |
+| `ReadTable` | `table_name` | version |  |
 
-| Tool | Descripcion |
-|------|-------------|
-| `SearchObject` | Buscar objetos por nombre, tipo, paquete. Soporta wildcards (*) |
-| `ListTransports` | Buscar transportes por patron |
-| `GetWhereUsed` | Analisis de uso — donde se referencia un objeto |
-| `GetPackageTree` | Estructura y sub-paquetes de un DEVC |
-| `GetWhereUsed` | Analisis de impacto antes de eliminar |
+## Búsqueda y navegación del repositorio
 
-## Analisis y Verificacion
+| Tool | Obligatorios | Opcionales | Nota ABIX |
+|---|---|---|---|
+| `DescribeByList` | `objects` | — |  |
+| `GetAdtTypes` | — | validate_type |  |
+| `GetIncludesList` | `object_name`, `object_type` | detailed, timeout |  |
+| `GetNodeStructureLow` | `parent_type`, `parent_name` | node_id, with_short_descriptions, session_id, session_state |  |
+| `GetObjectInfo` | `parent_type`, `parent_name` | maxDepth, enrich |  |
+| `GetObjectNodeFromCache` | `object_type`, `object_name`, `tech_name` | — |  |
+| `GetObjectsByType` | `parent_name`, `parent_tech_name`, `parent_type`, `node_id` | format, with_short_descriptions |  |
+| `GetObjectsList` | `parent_name`, `parent_tech_name`, `parent_type` | with_short_descriptions |  |
+| `GetObjectStructure` | `objecttype`, `objectname` | — |  |
+| `GetObjectStructureLow` | `object_type`, `object_name` | session_id, session_state |  |
+| `GetObjectVersionDiff` | `object_type`, `content_uri_from`, `content_uri_to` | — |  |
+| `GetObjectVersions` | `object_type`, `object_name` | function_group_name |  |
+| `GetObjectVersionSource` | `object_type`, `content_uri` | — |  |
+| `GetPackageContents` | `package_name` | include_subpackages, max_depth, include_descriptions |  |
+| `GetPackageTree` | `package_name` | include_subpackages, max_depth, include_descriptions, debug |  |
+| `GetStructuresList` | `structure_name` | version, include_extensions, timeout |  |
+| `GetVirtualFoldersLow` | — | object_search_pattern, preselection, facet_order, with_versions, … |  |
+| `ListFunctionGroupIncludes` | `function_group_name` | — |  |
+| `ListFunctionModules` | `function_group_name` | — |  |
+| `SearchObject` | `object_name` | object_type, maxResults |  |
+| `SearchSource` | `query`, `packages` | query2, exclude, include_subpackages, object_filter, … | Solo on-premise. |
 
-| Tool | Descripcion |
-|------|-------------|
-| `GetAbapSemanticAnalysis` | Syntax check real en servidor SAP. Retorna errores con linea/columna |
-| `CheckClass` | Verificacion de sintaxis de clase |
-| `CheckProgram` | Verificacion de sintaxis de programa |
-| `CheckDdl` | Verificacion de sintaxis de CDS View |
-| `CheckBehaviorDefinition` | Verificacion de BDEF |
-| `CheckFunctionModule` | Verificacion de Function Module |
+## Datos y diccionario
 
-## Runtime y Diagnostico
+| Tool | Obligatorios | Opcionales | Nota ABIX |
+|---|---|---|---|
+| `GetInclude` | `include_name` | — |  |
+| `GetSqlQuery` | `sql_query` | row_number | Una sola línea de ≤200 caracteres con los valores ya puestos; alias `A~CAMPO`. |
+| `GetTableContents` | `table_name` | max_rows |  |
+| `GetTypeInfo` | `type_name` | include_structure_fallback |  |
 
-| Tool | Descripcion |
-|------|-------------|
-| `RuntimeListFeeds` | Feeds de runtime: con `feed_type: "dumps"` lista los dumps ST22 (también `system_messages`, `gateway_errors`) |
-| `RuntimeGetDumpById` | Detalle completo de un dump (raw text, stack trace). El id que trae el feed es una ruta: pasar solo el último segmento |
-| `RuntimeRunProgramWithProfiling` | Ejecuta programa con profiler (SAT) |
-| `RuntimeRunClassWithProfiling` | Ejecuta clase con profiler |
-| `RuntimeListProfilerTraceFiles` | Lista trazas del profiler |
-| `RuntimeAnalyzeProfilerTrace` | Analiza hotspots, tiempos, SQL de una traza |
+## Uso, ampliaciones, transacciones, transportes y versiones
 
-## Transportes
+| Tool | Obligatorios | Opcionales | Nota ABIX |
+|---|---|---|---|
+| `GetEnhancementImpl` | `enhancement_spot`, `enhancement_name` | — |  |
+| `GetEnhancements` | `object_name`, `object_type` | — | En ECC 7.50 falla ("No suitable resource found"). |
+| `GetEnhancementSpot` | `enhancement_spot` | — |  |
+| `GetInactiveObjects` | — | — |  |
+| `GetTransaction` | `transaction_name` | — | Responde "Not implemented" en S/4HANA y en ECC: usar SQL sobre `TSTC`. |
+| `GetTransport` | `transport_number` | include_objects, include_tasks |  |
+| `GetWhereUsed` | `object_name`, `object_type` | enable_all_types, enable_only_types, disable_types | En ECC 7.50 falla ("Error while converting object references"): usar SQL sobre `WBCROSSGT`. |
+| `ListTransports` | — | user, modifiable_only |  |
 
-| Tool | Descripcion |
-|------|-------------|
-| `ListTransports` | Lista transportes del usuario (modifiable + released) |
-| `GetTransport` | Objetos dentro de un transporte |
+## Runtime: dumps, logs, profiler y ejecución
 
-## Enhancement
+| Tool | Obligatorios | Opcionales | Nota ABIX |
+|---|---|---|---|
+| `RuntimeAnalyzeProfilerTrace` | `trace_id_or_uri` | view, top, with_system_events | Corta la conexión en trazas reales: usar `RuntimeGetProfilerTraceData` con `view: "db_accesses"`. |
+| `RuntimeCreateProfilerTraceParameters` | `description` | all_misc_abap_statements, all_procedural_units, all_internal_table_events, all_dynpro_events, … | Parte del perfilado por ejecución: preferir el comando /trace. |
+| `RuntimeGetDumpById` | `dump_id` | view, response_mode | El id que da `RuntimeListFeeds` es una ruta: pasar solo el último segmento. |
+| `RuntimeGetGatewayErrorLog` | — | error_url, user, max_results, from, … |  |
+| `RuntimeGetProfilerTraceData` | `trace_id_or_uri`, `view` | with_system_events, id, with_details, auto_drill_down_threshold | Usar `view: "db_accesses"`; la vista `hitlist` corta la conexión. |
+| `RuntimeListFeeds` | — | feed_type, user, max_results, from, … | Dumps (ST22): `feed_type: "dumps"`. No existe `RuntimeListDumps`. |
+| `RuntimeListProfilerTraceFiles` | — | — |  |
+| `RuntimeListSystemMessages` | — | user, max_results, from, to |  |
+| `RuntimeRunClass` | `class_name` | profile, description, all_procedural_units, all_misc_abap_statements, … | EJECUTA código en SAP: solo si el usuario lo pide. Devuelve `success: true` aunque falle: el resultado está en el `output`. |
+| `RuntimeRunClassWithProfiling` | `class_name` | description, all_procedural_units, all_misc_abap_statements, all_internal_table_events, … | Obsoleta y EJECUTA código: para perfilar, el comando /trace (el usuario captura en SAT). |
+| `RuntimeRunProgram` | `program_name` | profile, description, all_procedural_units, all_misc_abap_statements, … | EJECUTA código en SAP: solo si el usuario lo pide. |
+| `RuntimeRunProgramWithProfiling` | `program_name` | description, all_procedural_units, all_misc_abap_statements, all_internal_table_events, … | Obsoleta y EJECUTA código: para perfilar, el comando /trace (el usuario captura en SAT). |
 
-| Tool | Descripcion |
-|------|-------------|
-| `GetEnhancements` | Implementaciones de ampliacion aplicadas sobre el codigo de un objeto (`object_name`, `object_type`: class/program/include) |
-| `GetEnhancementImpl` | Source de una implementacion (`enhancement_spot`, `enhancement_name`) |
-| `GetEnhancementSpot` | Metadatos del spot (`enhancement_spot`) |
+## Análisis de código y sesión
+
+| Tool | Obligatorios | Opcionales | Nota ABIX |
+|---|---|---|---|
+| `GetAbapAST` | `code` | — |  |
+| `GetAbapSemanticAnalysis` | `code` | — | Analiza el código que se le pasa (símbolos, tipos); NO es la revisión de sintaxis del servidor. |
+| `GetAbapSystemSymbols` | `code` | — |  |
+| `GetSession` | — | force_new |  |

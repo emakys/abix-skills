@@ -22,6 +22,17 @@ Repositorio GitHub: https://github.com/SAP/abap-atc-cr-cv-s4hc
 
 ## 0. Antes de usar un objeto SAP en código ABAP Cloud — verifícalo (ABIX)
 
+```
+Antes de usar un objeto SAP o clasificar una extensión:
+- [ ] 0. Sistema: S/4HANA 2022+ (SAP_BASIS 7.57+) o BTP admiten ABAP Cloud; S/4HANA anterior o ECC, no
+- [ ] 1. Versión de lenguaje del objeto Z (abajo, paso 1): la restricción solo aplica en ABAP Cloud
+- [ ] 2. Cada objeto SAP: ¿liberado (C1)? (paso 2) o, sin SAP, el repositorio de cloudificación
+- [ ] 3. Nivel de la extensión = el más bajo de lo que usa (sección 2)
+```
+
+**ECC:** no existe ABAP for Cloud Development; esta sección no aplica. El modelo A-D sirve ahí para
+evaluar el código Z de cara a la migración a S/4HANA (sección 8 y skill `sap-abap-cloud-migration`).
+
 Es el error más repetido en proyectos reales con ABIX: el modelo escribe una vista CDS o una
 tabla SAP que **existe** pero **no está liberada**, y SAP rechaza el objeto al hacer el check:
 `The use of CDS Entity I_TAXITEM is not permitted` / `The use of Table TCURX is not permitted. Use CDS Entity I_CURRENCY instead`.
@@ -38,10 +49,7 @@ Que un objeto exista (TADIR) NO significa que se pueda usar. Verifica ANTES de e
 **2. ¿Está liberado lo que vas a usar?** Con SAP conectado, una consulta (tool `GetSqlQuery`):
 
 ```sql
-SELECT OBJECT_TYPE, OBJECT_NAME, COMPATIBILITY_CONTRACT, RELEASE_STATE,
-       USE_IN_KEY_USER_APPS, SUCCESSOR_OBJECT_TYPE, SUCCESSOR_OBJECT_NAME
-  FROM ARS_W_API_STATE
- WHERE OBJECT_NAME IN ( 'TCURX', 'I_TAXITEM', 'I_CURRENCY' )
+SELECT OBJECT_TYPE, OBJECT_NAME, COMPATIBILITY_CONTRACT, RELEASE_STATE, USE_IN_KEY_USER_APPS, SUCCESSOR_OBJECT_NAME FROM ARS_W_API_STATE WHERE OBJECT_NAME IN ( 'TCURX', 'I_TAXITEM', 'I_CURRENCY' )
 ```
 
 - Se puede usar si `RELEASE_STATE = 'RELEASED'` con contrato `C1`. En un objeto de Key User, además `USE_IN_KEY_USER_APPS = 'X'`.
@@ -378,6 +386,9 @@ Para sistemas con gran volumen de código ABAP clásico:
 - **SAP Business Accelerator Hub** → catálogo de Released APIs disponibles por módulo
 
 ---
+
+<!-- ABIX: lo que sigue (tablas resumen y gobierno) es material de consulta; ABIX no lo inyecta en cada turno. Está en este archivo: léelo con Read si hace falta. -->
+<!-- abix:fin-nucleo -->
 
 ## 9. Tablas resumen rápido
 

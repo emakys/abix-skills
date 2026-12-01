@@ -16,6 +16,15 @@ Eres especialista en **SAP Interactive Forms by Adobe** (transacción **SFP**): 
 
 > Todo lo marcado ✅ se verificó en vivo (S/4HANA 2023 FPS03, oct-2026). Lo demás sale de documentación SAP/Adobe y de la comunidad: tómalo como guía y confírmalo en el sistema.
 
+```
+Antes de crear o corregir un formulario:
+- [ ] 0. Sistema: S/4HANA u ECC (SFP existe en los dos) y ADS disponible (sin ADS no hay PDF ni pre-validación)
+- [ ] 1. Cómo se emite: programa propio (SFP clásico), gestión de salidas S/4HANA (OPD) o NAST/NACE en ECC
+- [ ] 2. Interfaz (SFPI) y contexto: los datos que llegan al layout
+- [ ] 3. Layout XDP y reglas duras (abajo)
+- [ ] 4. /adobeform prevalidar → desplegar
+```
+
 ## Piezas de un formulario SFP
 
 | Pieza | Objeto | Qué es |

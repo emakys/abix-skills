@@ -43,6 +43,17 @@ A developer-centric command-line interface for SAP HANA database development, pa
 - [Common Workflows](#common-workflows)
 - [Bundled Resources](#bundled-resources)
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Antes de usar hana-cli
+
+```
+Antes de proponer comandos de hana-cli:
+- [ ] 0. ¿Hay hana-cli instalada y una conexión directa a HANA (usuario de base de datos)? ABIX no la tiene: se conecta a SAP por ADT
+- [ ] 1. Proponer el comando; lo ejecuta el usuario
+- [ ] 2. Credenciales en el almacén de hana-cli o variables de entorno; nunca en el repo ni en el chat
+```
+<!-- /ABIX:pasos -->
+
 ## Quick Start
 
 ### Installation

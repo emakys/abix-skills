@@ -1,5 +1,32 @@
 # HIGH-LEVEL Tools (135) — @mcp-abap-adt/core v6.8.0
 
+<!-- abix:toc -->
+## Contents
+
+- Behavior Definition (BDEF)
+- Behavior Implementation
+- Class (CLAS) — 21 tools
+- Data Element (DTEL)
+- Domain (DOMA)
+- CDS View (DDLS)
+- Metadata Extension (DDLX)
+- Table (TABL)
+- Structure (STRU)
+- Interface (INTF)
+- Program (PROG)
+- Service Definition (SRVD)
+- Service Binding (SRVB)
+- Function Group (FUGR)
+- Function Module (FUNC)
+- Package (DEVC)
+- Transport
+- Unit Test (AUnit) — 13 tools
+- Common
+- Compact (High-Level Aliases) — 25 tools
+<!-- /abix:toc -->
+
+> **Contexto ABIX:** estas tools son de la exposición con escritura (`readonly,high`). El modelo NO las tiene (en ABIX trabaja con `readonly`): las usa ABIX para desplegar desde el repo con un botón. Sirve para entender qué hará ABIX, no para llamarlas.
+
 Tools de escritura disponibles en modo SAP (`--exposition=readonly,high`). Lock/unlock/activate automatico.
 
 ## Behavior Definition (BDEF)

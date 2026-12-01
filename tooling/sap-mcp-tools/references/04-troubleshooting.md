@@ -1,5 +1,14 @@
 # Troubleshooting — MCP Tools Errores Comunes
 
+<!-- abix:toc -->
+## Contents
+
+- Errores de Deploy
+- Errores de Conexion
+- Errores Especificos
+- Tips de Rendimiento
+<!-- /abix:toc -->
+
 ## Errores de Deploy
 
 ### "save operation" (generico)
@@ -57,10 +66,7 @@
 ### "Syntax error in line X"
 **Causa:** El source code tiene error de sintaxis ABAP/CDS.
 
-**Solucion:**
-- Usar `Check*` (CheckClass, CheckDdl, etc.) ANTES de Activate
-- Corregir el source y hacer Update de nuevo
-- `GetAbapSemanticAnalysis` da detalles mas ricos del error
+**Solucion:** el modelo no tiene tools de revisión de sintaxis (readonly). ABIX revisa la sintaxis en SAP después de cada turno (check-loop) y con `/validar`: corregir el archivo del repo según ese resultado. `GetAbapSemanticAnalysis` solo analiza el código que se le pasa (símbolos, tipos).
 
 ## Errores de Conexion
 
@@ -111,5 +117,5 @@
 1. **Minimizar llamadas**: Usar `ActivateObjects` para activar varios a la vez
 2. **Check antes de Activate**: Evita ciclos de error → corregir → reintentar
 3. **Batch deploy**: Crear todos los objetos primero, luego activar en orden
-4. **SearchObject con tipo**: `SearchObject(query="ZCL*", object_type="CLAS")` es mas rapido que sin tipo
+4. **SearchObject con tipo**: `SearchObject(object_name="ZCL*", object_type="CLAS")` es mas rapido que sin tipo
 5. **ReadClass version active**: Usar `version='active'` para leer la version productiva

@@ -32,7 +32,7 @@ node evals/apply-licenses.mjs <gpl-3.0.txt> <mit-likweitan.txt>
 ```
 
 Rehace los `LICENSE` y el aviso de modificación, y no duplica nada si se corre dos veces. Después,
-`node evals/apply-descriptions.mjs` (descripciones en español), `node evals/fix-dead-skill-links.mjs`, `node evals/apply-abix-blocks.mjs` y `node evals/add-reference-tocs.mjs core`.
+`node evals/apply-descriptions.mjs` (descripciones en español), `node evals/fix-dead-skill-links.mjs`, `node evals/apply-abix-blocks.mjs` y `node evals/add-reference-tocs.mjs core tooling`.
 El texto oficial de la GPL-3.0 está en https://www.gnu.org/licenses/gpl-3.0.txt y el MIT de
 likweitan en https://raw.githubusercontent.com/likweitan/abap-skills/main/LICENSE.
 

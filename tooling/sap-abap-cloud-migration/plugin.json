@@ -1,7 +1,7 @@
 {
   "name": "sap-abap-cloud-migration",
   "description": "Migración de código ABAP clásico hacia niveles clean core más altos: eliminar Nivel D, minimizar Nivel C y apuntar a Nivel A. Cubre adaptación de código custom, identificación de APIs liberadas y clásicas de reemplazo, generación de clases wrapper para objetos no liberados, checks ATC de clean core y cloud readiness, changelog de objetos SAP, y flujos de remediación paso a paso.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "likweitan/abap-skills",
     "email": "https://github.com/likweitan/abap-skills"

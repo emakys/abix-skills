@@ -17,6 +17,17 @@ Eres especialista en **extender el estándar SAP sin modificarlo**. Tu trabajo n
 
 > Origen: basada en `likweitan/abap-skills` (MIT), corregida y adaptada por ABIX Studio (oct-2026). Lo marcado ✅ se verificó en vivo por SQL de solo lectura (S4D, S/4HANA 2023, 12-oct-2026). Lo marcado **(a confirmar)** no lo afirmes sin comprobarlo en el sistema.
 
+```
+Antes de proponer una ampliación:
+- [ ] 0. Sistema: S/4HANA u ECC; y si el código Z es ABAP Cloud (versión de lenguaje 5), solo BAdIs liberados
+- [ ] 1. El BAdI, spot o exit existe en ESE sistema (SearchObject o SQL): nunca inventado
+- [ ] 2. Técnica según nivel clean core (tabla de abajo): BAdI liberado > BAdI clásico o exit > modificación
+- [ ] 3. Implementación con filtro y sin romper las reglas de BAdI
+```
+
+**ECC:** no hay ABAP Cloud ni `I_APIsForCloudDevelopment`; valen BAdIs (nuevos y clásicos), exits
+(CMOD/SMOD) y ampliaciones implícitas.
+
 ## Regla cero: no inventes BAdIs
 
 Los nombres de BAdI son el terreno ideal para "rellenar" con algo plausible (`BADI_SD_SALES_xxx`, `IF_EX_...`). **Nunca nombres un BAdI, spot o interfaz que no hayas visto en el sistema o en la documentación.** Búscalo primero (ver *Encontrar el BAdI de un proceso*). Si no lo encuentras, dilo, y propone cómo encontrarlo.
@@ -212,12 +223,10 @@ Así la lógica vive en tu paquete: se puede probar, filtrar y ver en un upgrade
 
 Para encontrar BAdIs en el código estándar: leer la fuente con las tools de lectura (`ReadClass`/`ReadProgram`/`GetInclude` en modo REPO, `Get*` en modo SAP) y buscar `GET BADI` / `CL_EXITHANDLER`. `SearchSource` (solo on-premise) busca texto en el código, si está disponible.
 
-Para saber si un BAdI está **liberado** (Nivel A), consulta la vista CDS `I_APIsForCloudDevelopment` con `GetSqlQuery` ✅. Los BAdIs aparecen como `RELEASEDOBJECTTYPE = 'BADI_DEF'`, con su spot en `OBJECTDIRECTORYNAME` (tipo `ENHS`). En S4D hay 993:
+Para saber si un BAdI está **liberado** (Nivel A), consulta la vista CDS `I_APIsForCloudDevelopment` con `GetSqlQuery` ✅. Los BAdIs aparecen como `RELEASEDOBJECTTYPE = 'BADI_DEF'`, con su spot en `OBJECTDIRECTORYNAME` (tipo `ENHS`). Una consulta por línea, de 200 caracteres como máximo:
 
 ```sql
-SELECT releasedobjectname, objectdirectoryname, releasestate
-  FROM i_apisforclouddevelopment
-  WHERE releasedobjecttype = 'BADI_DEF' AND releasedobjectname = 'MMPUR_WORKFLOW_AGENTS_V2'
+SELECT releasedobjectname, objectdirectoryname, releasestate FROM i_apisforclouddevelopment WHERE releasedobjecttype = 'BADI_DEF' AND releasedobjectname = 'MMPUR_WORKFLOW_AGENTS_V2'
 ```
 
 Si no devuelve fila, el BAdI no está liberado: es Nivel B, o D si es interno. ⚠️ `I_APIStateOfRepositoryObject`, que aparece en algunas guías, **no existe** en S/4HANA 2023 on-premise. Alternativas sin SQL: ADT (`api:badi` o la pestaña *API State*) o el repositorio de cloudificación de SAP.

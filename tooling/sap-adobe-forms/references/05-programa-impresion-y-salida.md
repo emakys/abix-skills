@@ -1,5 +1,18 @@
 # 05 — Programa de impresión y canales de salida
 
+<!-- abix:toc -->
+## Contents
+
+- Secuencia ✅
+- SFPOUTPUTPARAMS (campos verificados en S/4HANA 2023) ✅
+- SFPDOCPARAMS ✅
+- FPFORMOUTPUT (/1bcdwb/formoutput) ✅
+- Escenarios
+- Correo con el PDF (BCS)
+- Errores en runtime ✅
+- Diseño del programa
+<!-- /abix:toc -->
+
 Plantilla completa: `templates/programa-impresion.abap`.
 
 ## Secuencia ✅

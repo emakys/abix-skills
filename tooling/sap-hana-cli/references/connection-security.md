@@ -1,5 +1,18 @@
 # SAP HANA CLI - Connection & Security Guide
 
+<!-- abix:toc -->
+## Contents
+
+- Connection Credential Hierarchy
+- Connection Methods
+- SSL/TLS Configuration
+- Credential Storage
+- Security Best Practices
+- Connection File Templates
+- Troubleshooting Connections
+- Connection Profiles
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example](https://github.com/SAP-samples/hana-developer-cli-tool-example)
 
 ---

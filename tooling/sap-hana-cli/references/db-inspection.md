@@ -1,5 +1,16 @@
 # SAP HANA CLI - Database Inspection Functions
 
+<!-- abix:toc -->
+## Contents
+
+- Version & Metadata Functions
+- Table Inspection Functions
+- View Inspection Functions
+- Procedure & Function Functions
+- Utility Functions
+- System Tables Summary
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example/blob/main/utils/dbInspect.js](https://github.com/SAP-samples/hana-developer-cli-tool-example/blob/main/utils/dbInspect.js)
 
 Detailed documentation of the database inspection functions used by hana-cli.

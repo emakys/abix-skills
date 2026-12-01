@@ -16,6 +16,18 @@ Configure ABAP Test Cockpit (ATC) clean core checks against the SAP Cloudificati
 
 > The clean core level concept supersedes the former 3-tier extensibility model. ATC is the governance tool that makes levels measurable: priority 1 → Level D, priority 2 → Level C, priority 3 → Level B, no finding → Level A.
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos con el ATC de cloudificación
+
+```
+Antes de configurar o leer el ATC de cloudificación:
+- [ ] 0. Dónde corre: el ATC de cloudificación corre en S/4HANA 2022+ o BTP; un ECC se revisa en remoto desde ese sistema central
+- [ ] 1. En ABIX: comando /atc [VARIANTE] (sin variante usa la del sistema; corre en segundo plano)
+- [ ] 2. Prioridades 1-3 → niveles A-D con el repositorio de cloudificación de sap-clean-core
+- [ ] 3. Corrección: propuesta que aprueba el usuario; el código va al repo
+```
+<!-- /ABIX:pasos -->
+
 ## Overview
 
 The [SAP Cloudification Repository](https://github.com/SAP/abap-atc-cr-cv-s4hc) contains the release state and clean core classification of SAP objects. Its JSON files serve as ATC check content, enabling customers and partners to analyse custom code across all ECC and S/4HANA releases.

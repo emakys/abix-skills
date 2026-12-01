@@ -1,5 +1,19 @@
 # SAP HANA CLI - Development Environment Reference
 
+<!-- abix:toc -->
+## Contents
+
+- DevContainer Setup
+- Multi-Database Support
+- XS API Support (On-Premise)
+- SQL Injection Prevention
+- Testing Configuration
+- Fiori LaunchPad Configuration
+- Version Checking
+- UI5 Configuration
+- Building from Source
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example](https://github.com/SAP-samples/hana-developer-cli-tool-example)
 
 Configuration for development environments, testing, and multi-database support.

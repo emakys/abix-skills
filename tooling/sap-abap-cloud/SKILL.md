@@ -16,6 +16,23 @@ Guide for developing with the ABAP Cloud programming model, classifying extensio
 
 > **Terminology note**: SAP has evolved the former **3-tier extensibility model** into the **clean core level concept**. The 3-tier model (Tier 1/2/3) is superseded — use Levels A, B, C, D instead. Current product naming: **SAP Cloud ERP** (public), **SAP Cloud ERP Private** (formerly S/4HANA Cloud Private Edition), **SAP Business AI Platform** (includes SAP BTP capabilities), **SAP Build** (pro-code and low-code tooling, includes ABAP Cloud).
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos antes de clasificar o escribir código ABAP Cloud
+
+```
+Antes de clasificar una extensión o escribir ABAP Cloud:
+- [ ] 0. Sistema: S/4HANA 2022+ (SAP_BASIS 7.57+) o BTP ABAP Environment admiten ABAP Cloud; S/4HANA anterior o ECC, no
+- [ ] 1. Versión de lenguaje del objeto Z: PROGDIR-UCCHECK / DDDDLSRC-ABAP_LANGUAGE_VERSION ('5' = ABAP Cloud)
+- [ ] 2. Cada objeto SAP que use: ¿liberado (C1)? → ARS_W_API_STATE (skill sap-clean-core, sección 0)
+- [ ] 3. Nivel A-D de la extensión = el más bajo de lo que usa
+```
+
+- **ECC:** no existe ABAP for Cloud Development. El modelo A-D sirve solo para evaluar el código Z de
+  cara a una migración a S/4HANA (skill sap-abap-cloud-migration).
+- **Consultas** con la tool `GetSqlQuery` (Claude Code `mcp__sap-adt__GetSqlQuery`, Codex
+  `mcp__sap_adt__GetSqlQuery`): una línea de 200 caracteres como máximo, alias `A~CAMPO`.
+<!-- /ABIX:pasos -->
+
 ## Workflow
 
 1. **Determine the user's context**:
@@ -312,6 +329,7 @@ When helping with ABAP Cloud / clean core topics, structure responses as:
 - [Priority and check name, if any]
 ```
 
+<!-- abix:fin-nucleo -->
 ## References
 
 - Clean Core Extensibility Whitepaper (level concept): https://www.sap.com/documents/2023/11/2e6b5b98-957e-001e-9e9e-cbd0b2b1f1e0.html

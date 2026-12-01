@@ -1,9 +1,23 @@
 # Workflows de Deploy — MCP Tools
 
+<!-- abix:toc -->
+## Contents
+
+- Deploy de Clase ABAP
+- Deploy de CDS View
+- Deploy RAP Completo (orden estricto)
+- Deploy de Function Module
+- Actualizar Objeto Existente
+- Publicar Servicio OData
+- Eliminar Objeto (con analisis de impacto)
+<!-- /abix:toc -->
+
+> **Contexto ABIX:** estas tools son de la exposición con escritura (`readonly,high`). El modelo NO las tiene (en ABIX trabaja con `readonly`): las usa ABIX para desplegar desde el repo con un botón. Sirve para entender qué hará ABIX, no para llamarlas.
+
 ## Deploy de Clase ABAP
 
 ```
-1. SearchObject(query="ZCL_EXAMPLE", object_type="CLAS")
+1. SearchObject(object_name="ZCL_EXAMPLE", object_type="CLAS")
    → Si existe: usar Update. Si no: usar Create.
 
 2. CreateClass(class_name="ZCL_EXAMPLE", package="ZDEV", transport_request="S4DK900123",
@@ -22,7 +36,7 @@
 ## Deploy de CDS View
 
 ```
-1. SearchObject(query="ZI_MATERIAL", object_type="DDLS")
+1. SearchObject(object_name="ZI_MATERIAL", object_type="DDLS")
 
 2. CreateDdl(ddl_name="ZI_MATERIAL", package="ZDEV", transport_request="S4DK900123",
               source="@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_Material...")
@@ -96,7 +110,7 @@ Paso 9: Service Binding
 ## Actualizar Objeto Existente
 
 ```
-1. SearchObject(query="ZCL_EXAMPLE") → confirmar que existe
+1. SearchObject(object_name="ZCL_EXAMPLE") → confirmar que existe
 2. ReadClass(class_name="ZCL_EXAMPLE") → leer version actual (opcional, para diff)
 3. UpdateClass(class_name="ZCL_EXAMPLE", source="...", transport_request="...")
 4. CheckClass(class_name="ZCL_EXAMPLE")

@@ -16,6 +16,22 @@ Guide for systematically raising the **clean core level** of classic ABAP custom
 
 > **Terminology note**: the former 3-tier extensibility model is superseded by the clean core **level concept** (A, B, C, D). Migration is no longer "get everything to Tier 1" — it is "eliminate Level D, minimize Level C, accept stable Level B, target Level A for new work". See the `sap-abap-cloud` skill for the level definitions.
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos antes de evaluar o remediar código Z
+
+```
+Antes de evaluar o remediar código Z:
+- [ ] 0. Origen y destino: ECC → S/4HANA (conversión) o S/4HANA clásico → ABAP Cloud (clean core)
+- [ ] 1. Release: SAP_BASIS del bloque <sistema_sap> o de CVERS
+- [ ] 2. Hallazgos: en ABIX, comando /atc [VARIANTE] (niveles A-D con el repositorio de cloudificación de sap-clean-core)
+- [ ] 3. Por objeto: reemplazo liberado, wrapper o queda en nivel B/C; la corrección es una propuesta que aprueba el usuario
+```
+
+- **ECC:** los objetos SAP que usa el código Z se comparan con el repositorio de cloudificación que
+  trae la skill sap-clean-core (sin SAP S/4HANA conectado no hay estado de liberación que consultar).
+- **Nada se escribe en SAP desde el modelo:** el código corregido va al repo y lo despliega ABIX.
+<!-- /ABIX:pasos -->
+
 ## Workflow
 
 1. **Assess current state**: run ATC clean core checks on existing code
@@ -411,6 +427,7 @@ When helping with migration topics, structure responses as:
 - Residual exemptions required: [list with justification]
 ```
 
+<!-- abix:fin-nucleo -->
 ## References
 
 - Clean Core Extensibility Whitepaper — the authoritative source for the level concept

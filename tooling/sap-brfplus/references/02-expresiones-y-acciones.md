@@ -1,5 +1,15 @@
 # 02 · Tipos de expresión y de acción
 
+<!-- abix:toc -->
+## Contents
+
+- Acciones (GC_EXTY_ACTN_) ✅
+- Cómo crear cada tipo por API
+- Fórmulas: funciones
+- Búsqueda en BD vs. llamada a procedimiento
+- DSM y tipos no soportados
+<!-- /abix:toc -->
+
 Las constantes `IF_FDT_CONSTANTS=>GC_EXTY_*` identifican cada tipo (son IDs fijos, iguales en todo sistema). La columna "Uso" es **orientativa**: conteo de expresiones de almacenamiento sistema (casi todas estándar SAP) medido en **un** S/4HANA 2023 ✅; en otro sistema varía según versión y componentes instalados. Sirve para saber qué tipos conviene dominar primero. Para medirlo en el sistema actual: `SELECT expr_type_id, COUNT(*) FROM fdt_expr_0000s GROUP BY expr_type_id` (y `fdt_expr_0000` para las del mandante).
 
 | Expresión | Constante | Uso (orientativo) | Para qué |

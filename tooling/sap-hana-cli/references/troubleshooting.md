@@ -1,5 +1,18 @@
 # SAP HANA CLI - Troubleshooting Guide
 
+<!-- abix:toc -->
+## Contents
+
+- Diagnostic Commands
+- Common Issues
+- Error Messages Reference
+- Credential File Issues
+- System Resource Issues
+- Debug Mode
+- Reporting Issues
+- Getting Help
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/hana-developer-cli-tool-example](https://github.com/SAP-samples/hana-developer-cli-tool-example)
 
 Common issues, diagnostic commands, and solutions.
