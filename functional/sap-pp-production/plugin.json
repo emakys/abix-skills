@@ -1,7 +1,7 @@
 {
   "name": "sap-pp-production",
   "description": "SAP PP Production Planning — Super Skill funcional + tecnico. MRP, Production Orders, BOM, Routing, Capacity Planning, Shop Floor Control, Confirmation, Backflush, MTS/MTO, Repetitive Manufacturing, Process Industries. Optimizado para S/4HANA 2023 (MATDOC, ACDOCA, Demand-Driven MRP, Fiori).",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "category": "functional",
   "keywords": [
     "production",
@@ -136,8 +136,6 @@
     "sequence",
     "secuencia",
     "lot size",
-    "tamano lote",
-    "lote",
     "safety stock",
     "stock seguridad",
     "reorder point",
@@ -156,7 +154,9 @@
     "KKAO",
     "variance",
     "desviacion",
-    "KKS1"
+    "KKS1",
+    "tamaño de lote",
+    "tamaño lote"
   ],
   "author": {
     "name": "ABIX Studio",

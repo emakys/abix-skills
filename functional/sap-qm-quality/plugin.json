@@ -1,7 +1,7 @@
 {
   "name": "sap-qm-quality",
   "description": "SAP QM Quality Management — Super Skill funcional + tecnico. Inspection Planning, Inspection Lots, Results Recording, Usage Decision, Quality Notifications, Quality Certificates, Calibration, Stability Study, Audit Management. Integrado con MM (GR inspection), PP (in-process), SD (certificates). Optimizado para S/4HANA 2023 (MATDOC, ACDOCA, Fiori, Embedded Analytics).",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "category": "functional",
   "keywords": [
     "quality",
@@ -12,7 +12,6 @@
     "inspection",
     "inspeccion",
     "inspection lot",
-    "lote inspeccion",
     "QA01",
     "QA02",
     "QA03",
@@ -60,12 +59,6 @@
     "procedimiento muestreo",
     "inspection type",
     "tipo inspeccion",
-    "01",
-    "03",
-    "04",
-    "08",
-    "09",
-    "10",
     "material specification",
     "especificacion material",
     "inspection method",
@@ -120,9 +113,7 @@
     "stock posting",
     "contabilizacion stock",
     "batch",
-    "lote",
     "batch management",
-    "gestion lotes",
     "certificate profile",
     "perfil certificado",
     "dynamic modification",
@@ -163,7 +154,10 @@
     "quality control",
     "control calidad",
     "quality assurance",
-    "aseguramiento calidad"
+    "aseguramiento calidad",
+    "lote de inspección",
+    "lote de control",
+    "gestión de lotes"
   ],
   "author": {
     "name": "ABIX Studio",

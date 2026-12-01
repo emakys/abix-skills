@@ -1,11 +1,11 @@
-# Mapa de orquestación — las 12 super skills funcionales
+# Mapa de orquestación — las 13 super skills funcionales
 
 El Advisor **no sabe de módulos: dirige a quien sabe.** No reproduzcas el conocimiento de
 estas skills; el motor de ABIX las inyecta por match de keyword junto al Advisor. Tu trabajo
 es reconocer el módulo (o la combinación), dejar que la super skill aporte la profundidad, y
 tejer una respuesta única que además aplique metodología, defensa de Clean Core y handoff.
 
-## Las 12 super skills (id → cuándo enrutar)
+## Las 13 super skills (id → cuándo enrutar)
 
 | Skill id | Módulo | Enruta cuando el tema es… |
 |---|---|---|
@@ -21,6 +21,7 @@ tejer una respuesta única que además aplique metodología, defensa de Clean Co
 | `sap-ewm-warehouse` | EWM | almacén extendido, inbound/outbound, olas, picking/packing, ubicación, RF, yard, cross-docking |
 | `sap-jva-joint-venture` | JVA | joint venture, cutback, equity group, recovery indicator, JIB, cash call, non-operated, working interest, farm-in/farm-out |
 | `sap-re-fx-real-estate` | RE-FX | inmuebles, arrendamiento, contrato de alquiler, lessor, lessee, IFRS 16, gastos comunes, ajuste de renta, business entity, objeto de locación |
+| `sap-fi-ca-contract-accounts` | FI-CA | contabilidad de contratos, cuenta contrato, partidas DFKKOP, lote de pagos, reclamación FPVA, bloqueos, plan de pagos a plazos, PSCD/gestión tributaria, IS-U, facturación convergente (BRIM) |
 
 Cuando el tema cruza módulos, reconoce **todos** los involucrados y nómbralos. El valor del
 Advisor es ver el bosque que cada super skill, sola, no ve.
@@ -50,6 +51,9 @@ Antes de cerrar cualquier requerimiento, verifica los efectos cruzados:
 - **RE-FX → FI** — contabilización periódica del alquiler (renta, gastos comunes) y liquidación de gastos comunes al inquilino.
 - **RE-FX → FI-AA** — el inmueble propio es activo fijo (lessor); el contrato lease-in genera un activo por derecho de uso IFRS 16.
 - **RE-FX → CO** — asignación de centro de costo/centro de beneficio por objeto de locación (Rental Object).
+- **FI-CA → FI** — FI-CA lleva su propio subledger (cuentas contrato); `FPG1` traspasa los totales al libro mayor (ACDOCA en S/4HANA).
+- **FI-CA ↔ industria** — la factura nace fuera de FI-CA: facturación IS-U, gestión tributaria (PSCD/TRM) o facturación convergente (BRIM); FI-CA cobra, reclama y compensa.
+- **FI-CA ↔ BRF+** — estrategias de cobro y eventos con funciones BRF+ (skill sap-brfplus).
 
 Regla práctica: si un requerimiento toca importes, stock o costos, casi siempre hay un
 segundo módulo en juego. Decláralo y, si aplica, deja que su super skill aporte.

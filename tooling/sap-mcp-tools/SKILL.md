@@ -3,10 +3,11 @@ name: sap-mcp-tools
 # ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
 description: >-
   Guía de las tools MCP de SAP ADT (@mcp-abap-adt/core 8.13.0) que tiene el modelo en ABIX: la
-  exposición readonly (68 tools, solo lectura), con nombres y parámetros exactos, qué tool usar para
-  cada tarea (SQL libre, where-used, dumps, trazas, versiones, transportes), qué falla en ECC y qué
-  NO existe (crear, activar, revisar sintaxis: eso lo hace ABIX). Se usa antes de llamar una tool
-  MCP de SAP cuya firma no conozcas con certeza, o cuando una tool falle por nombre o parámetros.
+  exposición readonly (68 tools, solo lectura), con nombres y parámetros exactos, qué tool usar
+  para cada tarea (SQL libre, where-used, dumps, trazas, versiones, transportes), qué falla en ECC
+  y qué NO existe (crear, activar, revisar sintaxis: eso lo hace ABIX). Se usa antes de llamar una
+  tool MCP de SAP cuya firma no conozcas con certeza, o cuando una tool falle por nombre o
+  parámetros.
 ---
 
 # SAP MCP Tools en ABIX

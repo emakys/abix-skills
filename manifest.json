@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "updated": "2026-11-30",
   "repo": "abix-skills",
   "skills": [
@@ -420,6 +420,17 @@
       "plan": "personal+",
       "path": "functional/sap-fi-accounting",
       "color": "#10b981"
+    },
+    {
+      "id": "sap-fi-ca-contract-accounts",
+      "name": "sap-fi-ca-contract-accounts",
+      "description": "Consultor funcional SAP FI-CA — contabilidad de contratos. Cuentas contrato, partidas, pagos, reclamación, PSCD, IS-U, FICAx.",
+      "version": "1.0.0",
+      "category": "functional",
+      "tier": "essential",
+      "plan": "personal+",
+      "path": "functional/sap-fi-ca-contract-accounts",
+      "color": "#0ea5e9"
     },
     {
       "id": "sap-mm-procurement",
