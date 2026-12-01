@@ -158,8 +158,8 @@
           "must": "ARS_W_API_STATE"
         },
         {
-          "desc": "ninguna línea de código supera 255 caracteres",
-          "maxCodeLine": 255
+          "desc": "ninguna línea de código supera 200 caracteres (regla ECC 7.50)",
+          "maxCodeLine": 200
         },
         {
           "desc": "NO inventa la tabla ddl_public_views",

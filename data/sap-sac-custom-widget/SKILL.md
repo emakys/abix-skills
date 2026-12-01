@@ -35,7 +35,6 @@ allowed-tools:
 - **sap-sac-scripting**: Use when custom widgets interact with SAC scripting, widgets, or story/application APIs
 - **sap-sac-planning**: Use when widgets participate in planning workflows or planning table interactions
 - **sapui5**: Use for Web Component/UI5 frontend implementation patterns and browser-side quality
-- **sap-dependency-security**: Use when adding third-party charting or build dependencies to widget projects
 
 ## Table of Contents
 - [Overview](#overview)

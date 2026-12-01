@@ -27,7 +27,6 @@ metadata:
 - **sap-abap-cds**: Use when consuming ABAP CDS views as OData services or working with ABAP backends
 - **sap-btp-cloud-platform**: Use for deployment targets, BTP destination configuration, and Cloud Foundry deployment
 - **sap-api-style**: Use when documenting OData APIs or following API documentation standards for Fiori apps
-- **sap-dependency-security**: Use when tightening npm/JavaScript supply-chain controls, exact MCP server pins, and dependency updates
 
 ## When to Use This Skill
 
@@ -418,7 +417,7 @@ The `fiori-tools` MCP server (`@sap-ux/fiori-mcp-server`) integrates AI coding a
 directly with Fiori development, providing semantic documentation search and programmatic
 app generation.
 
-**Prerequisite**: Node.js 20+. No authentication required. The bundled MCP config pins `@sap-ux/fiori-mcp-server@1.4.0`; MCP package pins are governed by **sap-dependency-security** and validated by `npm run validate:mcp-security`.
+**Prerequisite**: Node.js 20+. No authentication required. The bundled MCP config pins `@sap-ux/fiori-mcp-server@1.4.0`;
 
 ### Available Tools
 

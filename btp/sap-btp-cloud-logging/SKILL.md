@@ -23,7 +23,6 @@ metadata:
 ## Related Skills
 
 - **sap-btp-cloud-platform**: Use for BTP subaccount setup, entitlements, and runtime context
-- **sap-btp-cloud-identity-services**: Use for SAML/IAS authentication and trust configuration
 - **sap-btp-developer-guide**: Use for application observability patterns across CAP and BTP apps
 - **sap-btp-best-practices**: Use for production monitoring and operations governance
 

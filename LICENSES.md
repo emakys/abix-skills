@@ -23,7 +23,8 @@ El sync reemplaza `SKILL.md`. Después de cada sync, correr:
 node evals/apply-licenses.mjs <gpl-3.0.txt> <mit-likweitan.txt>
 ```
 
-Rehace los `LICENSE` y el aviso de modificación, y no duplica nada si se corre dos veces.
+Rehace los `LICENSE` y el aviso de modificación, y no duplica nada si se corre dos veces. Después,
+`node evals/apply-descriptions.mjs` (descripciones en español) y `node evals/fix-dead-skill-links.mjs`.
 El texto oficial de la GPL-3.0 está en https://www.gnu.org/licenses/gpl-3.0.txt y el MIT de
 likweitan en https://raw.githubusercontent.com/likweitan/abap-skills/main/LICENSE.
 

@@ -38,6 +38,23 @@ metadata:
 
 Use this skill when creating ABAP CDS views or view entities, defining associations and cardinalities, adding UI or semantic annotations, implementing DCL access control, handling currency/unit fields, troubleshooting CDS compiler errors, or comparing classic CDS views with newer view entities.
 
+<!-- ABIX: sección propia de ABIX sobre una skill sincronizada desde secondsky. Re-aplicar tras cada sync. -->
+## ABIX — Antes de escribir una CDS: el release del sistema
+
+```
+Antes de crear o corregir una CDS:
+- [ ] 0. Release: SAP_BASIS del bloque <sistema_sap> o de CVERS → sintaxis según "Version Compatibility"
+- [ ] 1. Tablas y vistas de origen verificadas en SAP (campos en DD03L), no supuestas
+- [ ] 2. En ABAP Cloud, solo vistas y tablas liberadas (skill sap-abap, bloque ABIX)
+```
+
+- **Release:** `SELECT COMPONENT, RELEASE, EXTRELEASE FROM CVERS WHERE COMPONENT = 'SAP_BASIS'` (tool
+  `GetSqlQuery`: Claude Code `mcp__sap-adt__GetSqlQuery`, Codex `mcp__sap_adt__GetSqlQuery`).
+- **Menor que 7.55** (ECC y S/4HANA hasta 1909): `DEFINE VIEW` con `@AbapCatalog.sqlViewName` (16
+  caracteres como máximo); `DEFINE VIEW ENTITY` no existe. **7.55 o mayor:** preferir `DEFINE VIEW ENTITY`.
+- **RAP** (behavior definitions) no existe en ECC: requiere S/4HANA 1909 (SAP_BASIS 7.54) o superior.
+<!-- /ABIX -->
+
 **Quick Reference**: [https://help.sap.com/doc/abapdocu_cp_index_htm/CLOUD/en-US/abencds.html](https://help.sap.com/doc/abapdocu_cp_index_htm/CLOUD/en-US/abencds.html) | SAP Cheat Sheets: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/15_CDS_View_Entities.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/15_CDS_View_Entities.md)
 
 ## Version Compatibility

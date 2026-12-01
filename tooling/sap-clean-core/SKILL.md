@@ -47,7 +47,7 @@ SELECT OBJECT_TYPE, OBJECT_NAME, COMPATIBILITY_CONTRACT, RELEASE_STATE,
 - Se puede usar si `RELEASE_STATE = 'RELEASED'` con contrato `C1`. En un objeto de Key User, además `USE_IN_KEY_USER_APPS = 'X'`.
 - `NOT_TO_BE_RELEASED` con `SUCCESSOR_OBJECT_NAME` → usa el sucesor (es lo que SAP propone).
 - **Sin fila = no liberado para ABAP Cloud.** Ojo con la palabra "liberada": una vista con `@VDM.lifecycle.contract.type: #PUBLIC_LOCAL_API` (p. ej. `I_TAXITEM`) es una API pública **para código Standard ABAP**, y en ADT puede verse como liberada; pero si no tiene estado C1 con *Use in Cloud Development*, un objeto ABAP Cloud la rechaza (`… is not permitted`). Responde siempre distinguiendo los dos usos. Busca una alternativa: `... WHERE OBJECT_TYPE = 'DDLS' AND RELEASE_STATE = 'RELEASED' AND OBJECT_NAME LIKE 'I_LEDGERGROUP%'`.
-- El SQL libre de ADT no acepta líneas de más de 255 caracteres: deja espacios entre los elementos del `IN ( … )`.
+- El SQL libre de ADT: cada consulta en una sola línea de 200 caracteres como máximo, contando los valores ya reemplazados (en ECC 7.50 una línea más larga falla), con espacios entre los elementos del `IN ( … )`.
 
 Sin SAP conectado: el mismo dato está en `references/objectReleaseInfo_PCELatest.json` (on-premise / Private
 Edition) de esta skill. Búscalo por nombre, sin abrir el archivo entero (pesa 12 MB):

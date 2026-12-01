@@ -22,7 +22,6 @@ metadata:
 
 ## Related Skills
 
-- **sap-dependency-security**: Use for secure dependency pinning and upgrade workflows in Python/auxiliary tooling used alongside HANA ML stacks
 
 ## When to Use This Skill
 

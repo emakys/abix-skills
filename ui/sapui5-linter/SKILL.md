@@ -24,7 +24,6 @@ metadata:
 
 ## Related Skills
 
-- **sap-dependency-security**: Use when hardening dependency management for UI5 linting toolchain upgrades and plugin/toolchain lockfile controls
 
 ## When to Use This Skill
 

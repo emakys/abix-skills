@@ -22,7 +22,6 @@ metadata:
 
 ## Related Skills
 
-- **sap-dependency-security**: Use for secure CLI/toolchain upgrades, lockfile hardening, and deterministic installs in UI5 tooling workflows
 
 ## Table of Contents
 - [Overview](#overview)

@@ -27,7 +27,6 @@ Cloud Integration Automation Service provides guided workflows to integrate SAP 
 - **sap-btp-cloud-platform**: Use for subaccount, subscription, entitlement, and role collection setup
 - **sap-btp-connectivity**: Use for destinations, OAuth2 service instances, and Cloud Connector dependencies
 - **sap-btp-integration-suite**: Use when CIAS scenarios produce or depend on Integration Suite artifacts
-- **sap-btp-cloud-identity-services**: Use for identity-provider and trust configuration that affects CIAS access
 
 ## When to Use This Skill
 

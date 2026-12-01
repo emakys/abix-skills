@@ -24,7 +24,6 @@ metadata:
 
 - **sap-cap-capire**: Use for building CAP applications that consume AI services, including event handler patterns and async LLM orchestration
 - **sap-ai-core**: Use for AI Core platform setup, orchestration configuration, and model deployment
-- **sap-dependency-security**: Hardening guidance for npm package upgrades, lockfile policies, and secure dependency workflows
 
 The official SDK for SAP AI Core, SAP Generative AI Hub, and Orchestration Service. Package versions are verified against public registries; AI Core tenant execution and exact model availability still require target-tenant validation.
 

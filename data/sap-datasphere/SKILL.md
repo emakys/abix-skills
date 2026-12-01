@@ -22,7 +22,6 @@ metadata:
 
 ## Related Skills
 
-- **sap-dependency-security**: Use for secure dependency policy, lockfile hygiene, and exact MCP server pins when managing large connector or integration projects with package-managed tooling
 
 ## Table of Contents
 
@@ -650,7 +649,7 @@ This plugin includes 3 specialized agents, 5 slash commands, and validation hook
 
 ## MCP Integration
 
-This skill includes a connection recipe for the **SAP Datasphere MCP Server** (`@mariodefe/sap-datasphere-mcp`). The bundled MCP config uses the approved exact pin `1.2.1`, governed by **sap-dependency-security** and validated by `npm run validate:mcp-security`; package evidence records `1.4.0` as an upgrade candidate. Treat MCP behavior and live tenant tool counts as pending until your harness loads the server and verifies the available tools.
+This skill includes a connection recipe for the **SAP Datasphere MCP Server** (`@mariodefe/sap-datasphere-mcp`). The bundled MCP config uses the approved exact pin `1.2.1`; package evidence records `1.4.0` as an upgrade candidate. Treat MCP behavior and live tenant tool counts as pending until your harness loads the server and verifies the available tools.
 
 | MCP detail | Value |
 |------------|-------|

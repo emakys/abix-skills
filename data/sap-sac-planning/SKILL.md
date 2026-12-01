@@ -30,7 +30,6 @@ metadata:
 - **sap-sac-scripting**: Use for Analytics Designer/OSE scripts that automate planning interactions
 - **sap-datasphere**: Use for Seamless Planning with Datasphere and data foundation design
 - **sap-sac-custom-widget**: Use when planning applications include custom widgets
-- **sap-dependency-security**: Use for source-pinned SAC MCP setup and local tooling trust
 
 Comprehensive skill for building enterprise planning applications with SAP Analytics Cloud.
 
