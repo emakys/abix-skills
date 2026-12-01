@@ -1,5 +1,20 @@
 # UI5 Linter - Complete Autofix Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Using Autofix
+- Rules with Autofix Support
+- General Autofix Restrictions
+- Autofix Development Standards
+- Best Practices
+- Common Autofix Scenarios
+- Troubleshooting Autofix
+- Version History
+- Further Reading
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/UI5/linter/blob/main/docs/Scope-of-Autofix.md](https://github.com/UI5/linter/blob/main/docs/Scope-of-Autofix.md)
 **Last Updated**: 2025-11-21
 **UI5 Linter Version**: 1.22.0

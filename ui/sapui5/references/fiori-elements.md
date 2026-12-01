@@ -1,5 +1,20 @@
 # SAP Fiori Elements Guide
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Application Types
+- Common Annotations
+- Actions
+- Draft Handling
+- Flexible Column Layout
+- Building Blocks
+- Extension Points
+- manifest.json Configuration
+- Links to Official Documentation
+<!-- /abix:toc -->
+
 **Source**: Official SAP SAPUI5 Documentation
 **Documentation**: [https://github.com/SAP-docs/sapui5/tree/main/docs/06_SAP_Fiori_Elements](https://github.com/SAP-docs/sapui5/tree/main/docs/06_SAP_Fiori_Elements)
 **Last Updated**: 2025-11-21

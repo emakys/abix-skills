@@ -122,6 +122,51 @@ Antes de proponer comandos de hana-cli:
 - [ ] 2. Credenciales en el almacén de hana-cli o variables de entorno; nunca en el repo ni en el chat
 ${FENCE}`,
 
+  'ui/sap-fiori-tools': `## ABIX — Pasos antes de generar o cambiar una app Fiori
+
+${FENCE}
+Antes de generar o cambiar una app Fiori:
+- [ ] 0. ¿App estándar de SAP o desarrollo propio? Una app estándar (F1234…) es consulta funcional o de extensibilidad, no generación
+- [ ] 1. Backend: OData V4 de RAP (service binding) o V2; en ECC no hay RAP: OData V2 de SEGW o CDS con @OData.publish
+- [ ] 2. Fiori Elements: anotaciones UI en la CDS (metadata extension) antes que tocar el frontend
+- [ ] 3. Generar o editar con Fiori tools (VS Code o BAS): lo hace el usuario; ABIX no las ejecuta
+${FENCE}
+
+- **MCP de Fiori tools:** ABIX no lo incluye (ver la sección "MCP Tools" más abajo).
+- **Despliegue** (\`npm run deploy\`, \`fiori deploy\`): propón el comando; lo corre el usuario, con las
+  credenciales fuera del repo.`,
+
+  'ui/sapui5': `## ABIX — Pasos antes de escribir código UI5
+
+${FENCE}
+Antes de escribir código UI5:
+- [ ] 0. Versión de UI5: "minUI5Version" del manifest.json o ui5.yaml; en un servidor ABAP, componente SAP_UI en CVERS
+- [ ] 1. Modelo OData V2 o V4 (APIs distintas)
+- [ ] 2. ¿Freestyle o Fiori Elements? Si es Elements, primero anotaciones (skill sap-fiori-tools)
+- [ ] 3. Solo APIs y controles de esa versión; nada obsoleto (skill sapui5-linter)
+${FENCE}
+
+En un ECC la UI5 del servidor suele ser antigua: verifica la versión antes de usar controles o APIs
+nuevas (\`SELECT COMPONENT, RELEASE, EXTRELEASE FROM CVERS WHERE COMPONENT = 'SAP_UI'\`).`,
+
+  'ui/sapui5-cli': `## ABIX — Pasos antes de usar UI5 Tooling
+
+${FENCE}
+Antes de proponer comandos de UI5 Tooling:
+- [ ] 0. Versión: @ui5/cli del package.json y specVersion del ui5.yaml
+- [ ] 1. Proponer el comando (ui5 serve, ui5 build…); lo ejecuta el usuario
+- [ ] 2. Despliegue a un sistema ABAP: credenciales en variables de entorno o .env fuera de git, nunca en ui5.yaml versionado
+${FENCE}`,
+
+  'ui/sapui5-linter': `## ABIX — Pasos antes de correr el linter
+
+${FENCE}
+Antes de proponer el linter de UI5:
+- [ ] 0. Versión de @ui5/linter y versión de UI5 objetivo (la migración a 2.x cambia las reglas)
+- [ ] 1. Proponer el comando (ui5lint); lo ejecuta el usuario
+- [ ] 2. Autocorrección: revisar el diff en el repo antes de aceptarla
+${FENCE}`,
+
   'core/sap-hana-ml': `## ABIX — Pasos para trabajar con hana-ml
 
 ${FENCE}
@@ -155,7 +200,57 @@ menciona el original: busca entidades, servicios, aspectos y handlers en los arc
 \`db/\`, \`srv/\` y \`app/\` del repo. Si el usuario configura el MCP de CAP por su cuenta, la guía está en
 \`references/mcp-integration.md\` y los casos de uso en \`references/mcp-use-cases.md\`.`,
   },
+  'ui/sapui5': {
+    '## Using MCP Tools (New in v2.0.0)': `<!-- ABIX: sección reemplazada por evals/apply-abix-blocks.mjs (ABIX no incluye el MCP de UI5) -->
+ABIX no incluye el MCP de UI5 (\`@ui5/mcp-server\`) ni los agentes y comandos (\`/ui5-scaffold\`, \`/ui5-api\`…)
+que menciona el original: usa las references y las plantillas de esta skill. Si el usuario configura el
+MCP por su cuenta, la guía está en \`references/mcp-integration.md\`.`,
+    '## Bundled Reference Files': `<!-- ABIX: lista repetida con "Bundled Resources" (abajo); reemplazada por evals/apply-abix-blocks.mjs -->
+La lista de references está en "Bundled Resources", al final, y en el índice de references que arma ABIX.`,
+    '## Instructions for Claude': `<!-- ABIX: compactada por evals/apply-abix-blocks.mjs (límite de 500 líneas) -->
+Patrones asíncronos (\`sap.ui.define\`, \`async: true\`), vistas XML, data binding (protege contra XSS),
+plantillas de \`templates/\`, references para el detalle y ejemplos probados; seguridad, rendimiento y accesibilidad.`,
+  },
+  'ui/sap-fiori-tools': {
+    '## MCP Tools (AI-Assisted Development)': `<!-- ABIX: sección reemplazada por evals/apply-abix-blocks.mjs (ABIX no incluye el MCP de Fiori tools) -->
+ABIX no incluye el MCP de Fiori tools (\`@sap-ux/fiori-mcp-server\`: \`search_docs\`, \`list_fiori_apps\`,
+\`execute_functionality\`…): usa las references de esta skill y deja la generación al usuario en VS Code o BAS.`,
+  },
 };
+
+// Secciones que se mueven a una reference (para bajar de 500 líneas sin perder contenido). Se toman
+// del SKILL.md recién sincronizado, así que la reference se actualiza con el original.
+const MOVES = {
+  'ui/sapui5-cli': [
+    ['## Decision Trees', 'decision-trees.md', 'UI5 CLI — Decision Trees'],
+    ['## Known Issues & Limitations', 'known-issues.md', 'UI5 CLI — Known Issues & Limitations'],
+  ],
+};
+
+/** Mueve el cuerpo de una sección `## ` a references/<file> y deja un puntero con sus subtítulos. */
+function moveSection(lines, rel, heading, file, title) {
+  const i = lines.findIndex(l => l.trim() === heading);
+  if (i < 0) throw new Error(`${rel}: sin "${heading}"`);
+  let fence = false, end = lines.length;
+  for (let j = i + 1; j < lines.length; j++) {
+    if (/^\s*(```|~~~)/.test(lines[j])) { fence = !fence; continue; }
+    if (!fence && /^## /.test(lines[j])) { end = j; break; }
+  }
+  const body = lines.slice(i + 1, end);
+  if (body.some(l => l.includes(`references/${file}`))) return lines; // ya movida
+  while (body.length && /^\s*(---)?\s*$/.test(body[body.length - 1])) body.pop();
+  while (body.length && !body[0].trim()) body.shift();
+  const subs = [];
+  fence = false;
+  for (const l of body) {
+    if (/^\s*(```|~~~)/.test(l)) { fence = !fence; continue; }
+    if (!fence && /^### /.test(l)) subs.push(l.replace(/^###\s+/, '').replace(/[`*]/g, '').trim());
+  }
+  const ref = [`# ${title}`, '', `<!-- ABIX: sección movida desde SKILL.md por evals/apply-abix-blocks.mjs (límite de 500 líneas). Contenido de secondsky/sap-skills, GPL-3.0. -->`, '',
+    ...body.map(l => l.replace(/^### /, '## ').replace(/^#### /, '### ')), ''].join('\n');
+  if (!check) fs.writeFileSync(path.join(ROOT, rel, 'references', file), ref);
+  return [...lines.slice(0, i + 1), '', `Detalle en \`references/${file}\`${subs.length ? `: ${subs.join(' · ')}` : ''}.`, '', ...lines.slice(end)];
+}
 
 /** Reemplaza el cuerpo de una sección `## ` (hasta el siguiente `## ` fuera de código). */
 function replaceSection(lines, heading, body) {
@@ -176,6 +271,13 @@ const KEYWORDS = {
     'documentar api', 'documentación de la api', 'api deprecation', 'deprecar api', 'naming conventions api'],
   'tooling/sap-hana-cli': ['sap-hana-cli', 'hana-cli', 'hana cli', 'hdi container', 'contenedor hdi',
     'hana cloud cli'],
+  // ui: entraban por "http", "json", "fiori" a secas (consultas funcionales sobre apps estándar).
+  'ui/sap-fiori-tools': ['sap-fiori-tools', 'fiori tools', 'fiori elements', 'list report', 'object page',
+    'page editor', 'guided development', 'generador fiori', 'fiori generator', 'adaptation project'],
+  'ui/sapui5': ['sapui5', 'openui5', 'ui5', 'xml view', 'vista xml', 'sap.m', 'sap.ui', 'custom control',
+    'control ui5', 'controlador ui5', 'manifest.json', 'freestyle'],
+  'ui/sapui5-cli': ['sapui5-cli', 'ui5 cli', '@ui5/cli', 'ui5.yaml', 'ui5 build', 'ui5 serve', 'ui5 tooling'],
+  'ui/sapui5-linter': ['sapui5-linter', 'ui5 linter', '@ui5/linter', 'ui5lint', 'ui5 2.0', 'ui5 2.x'],
 };
 
 // Marca de fin del núcleo (skillSelection.skillBody inyecta hasta ahí, sin el tope de 20.000):
@@ -219,6 +321,7 @@ for (const [rel, block] of Object.entries(BLOCKS)) {
   const base = text.replace(re, '');
   let lines = base.split(/\r?\n/);
   for (const [heading, body] of Object.entries(SECTIONS[rel] || {})) lines = replaceSection(lines, heading, body);
+  for (const [heading, file, title] of MOVES[rel] || []) lines = moveSection(lines, rel, heading, file, title);
   // Por defecto, al final de la sección "When to Use This Skill" (el siguiente `## ` fuera de código);
   // si la skill no la tiene, antes del primer `## ` (o del título de ANCHORS).
   let at = lines.length;

@@ -1,5 +1,15 @@
 # SAPUI5 Core Architecture & Concepts
 
+<!-- abix:toc -->
+## Contents
+
+- Framework Architecture
+- Core Concepts
+- Performance Optimization
+- Security
+- Links to Official Documentation
+<!-- /abix:toc -->
+
 **Source**: Official SAP SAPUI5 Documentation
 **Documentation**: [https://github.com/SAP-docs/sapui5/tree/main/docs/04_Essentials](https://github.com/SAP-docs/sapui5/tree/main/docs/04_Essentials)
 **Last Updated**: 2025-11-21

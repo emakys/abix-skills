@@ -1,5 +1,22 @@
 # UI5 Linter - Contributing Guide
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Before You Contribute
+- Reporting Issues
+- Security Issues
+- Feature Requests
+- Issue Labels
+- Code Contributions
+- RFC Process (Request for Comments)
+- Contribution Best Practices
+- Common Contribution Scenarios
+- Resources for Contributors
+- Summary
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/UI5/linter/blob/main/CONTRIBUTING.md](https://github.com/UI5/linter/blob/main/CONTRIBUTING.md)
 **Last Updated**: 2025-11-21
 **UI5 Linter Version**: 1.22.0

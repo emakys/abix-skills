@@ -1,5 +1,25 @@
 # SAPUI5 Glossary
 
+<!-- abix:toc -->
+## Contents
+
+- Core UI Concepts
+- Architecture & Development
+- Data & Integration
+- SAP Fiori Elements
+- MVC Pattern
+- Testing & Quality
+- Performance & Security
+- Accessibility & Internationalization
+- Routing & Navigation
+- Theming & Styling
+- Build & Deployment
+- Supporting Technologies
+- APF (Analysis Path Framework)
+- SAPUI5-Specific Features
+- Additional Concepts
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-docs/sapui5/blob/main/docs/glossary-9ef211e.md](https://github.com/SAP-docs/sapui5/blob/main/docs/glossary-9ef211e.md)
 **Last Updated**: 2025-11-21
 

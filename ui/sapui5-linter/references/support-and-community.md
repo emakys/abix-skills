@@ -1,5 +1,23 @@
 # UI5 Linter - Support and Community Resources
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- ⚠️ Important: Do NOT Use GitHub Issues for Questions
+- Official Support Channels
+- When to Use Each Channel
+- Getting Help Checklist
+- Common Questions and Where to Ask
+- Community Resources
+- Troubleshooting Before Asking
+- Response Time Expectations
+- Security Issues
+- Reporting Success Stories
+- Contributing Back
+- Summary
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/UI5/linter/blob/main/SUPPORT.md](https://github.com/UI5/linter/blob/main/SUPPORT.md)
 **Last Updated**: 2025-11-21
 **UI5 Linter Version**: 1.22.0

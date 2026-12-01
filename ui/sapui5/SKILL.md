@@ -43,20 +43,27 @@ Use this skill when building SAPUI5/OpenUI5 applications, XML views, controllers
 
 Comprehensive skill for building enterprise applications with SAP UI5 framework.
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos antes de escribir código UI5
+
+```
+Antes de escribir código UI5:
+- [ ] 0. Versión de UI5: "minUI5Version" del manifest.json o ui5.yaml; en un servidor ABAP, componente SAP_UI en CVERS
+- [ ] 1. Modelo OData V2 o V4 (APIs distintas)
+- [ ] 2. ¿Freestyle o Fiori Elements? Si es Elements, primero anotaciones (skill sap-fiori-tools)
+- [ ] 3. Solo APIs y controles de esa versión; nada obsoleto (skill sapui5-linter)
+```
+
+En un ECC la UI5 del servidor suele ser antigua: verifica la versión antes de usar controles o APIs
+nuevas (`SELECT COMPONENT, RELEASE, EXTRELEASE FROM CVERS WHERE COMPONENT = 'SAP_UI'`).
+<!-- /ABIX:pasos -->
+
 ## Using MCP Tools (New in v2.0.0)
 
-This skill integrates with the official **@ui5/mcp-server** for live development tools:
-
-- **Scaffolding**: Create projects with `ui5-app-scaffolder` agent or `/ui5-scaffold` command
-- **API Reference**: Lookup controls with `ui5-api-explorer` agent or `/ui5-api` command
-- **Code Quality**: Run linter with `ui5-code-quality-advisor` agent or `/ui5-lint` command
-- **Migration**: Upgrade versions with `ui5-migration-specialist` agent
-- **Version Info**: Check releases with `/ui5-version` command
-- **Tool Catalog**: List all MCP tools with `/ui5-mcp-tools` command
-
-For setup and troubleshooting, see [references/mcp-integration.md](references/mcp-integration.md).
-
-**Graceful Fallback**: All features work without MCP by using reference files and built-in templates.
+<!-- ABIX: sección reemplazada por evals/apply-abix-blocks.mjs (ABIX no incluye el MCP de UI5) -->
+ABIX no incluye el MCP de UI5 (`@ui5/mcp-server`) ni los agentes y comandos (`/ui5-scaffold`, `/ui5-api`…)
+que menciona el original: usa las references y las plantillas de esta skill. Si el usuario configura el
+MCP por su cuenta, la guía está en `references/mcp-integration.md`.
 
 ## Table of Contents
 
@@ -441,27 +448,8 @@ npm test     # Run tests
 
 ## Bundled Reference Files
 
-This skill includes comprehensive reference documentation (15 files):
-
-1. **references/glossary.md**: Complete SAPUI5 terminology and concepts (100+ terms)
-2. **references/core-architecture.md**: Framework architecture, components, MVC, bootstrapping
-3. **references/data-binding-models.md**: Data binding, models, filters, sorters
-4. **references/testing.md**: QUnit, OPA5, mock server, test automation
-5. **references/fiori-elements.md**: Fiori Elements templates, annotations, configuration
-6. **references/typescript-support.md**: TypeScript setup, configuration, migration
-7. **references/routing-navigation.md**: Routing, navigation, Flexible Column Layout
-8. **references/performance-optimization.md**: Performance best practices, optimization
-9. **references/accessibility.md**: WCAG 2.1 compliance, screen readers, ARIA
-10. **references/security.md**: XSS prevention, CSP, authentication, CSRF
-11. **references/mdc-typescript-advanced.md**: MDC controls, TypeScript control libraries
-12. **references/mcp-integration.md**: MCP setup, troubleshooting, and fallback behavior
-13. **references/code-quality-checklist.md**: Review checklist for UI5 projects
-14. **references/migration-patterns.md**: Upgrade and modernization patterns
-15. **references/scaffolding-templates.md**: Project scaffolding guidance
-
-**Access these files** for detailed information on specific topics while keeping the main skill concise.
-
----
+<!-- ABIX: lista repetida con "Bundled Resources" (abajo); reemplazada por evals/apply-abix-blocks.mjs -->
+La lista de references está en "Bundled Resources", al final, y en el índice de references que arma ABIX.
 
 ## Templates Included
 
@@ -477,17 +465,9 @@ Ready-to-use templates in `templates/` directory:
 
 ## Instructions for Claude
 
-When using this skill:
-
-1. **Always use async patterns** - sap.ui.define, async:true
-2. **Prefer XML views** - more declarative and tooling-friendly
-3. **Use data binding** - automatic XSS protection
-4. **Refer to reference files** - for detailed information
-5. **Use templates** - copy from templates/ and replace placeholders
-6. **Follow best practices** - security, performance, accessibility
-7. **Provide working examples** - test code patterns before suggesting
-
----
+<!-- ABIX: compactada por evals/apply-abix-blocks.mjs (límite de 500 líneas) -->
+Patrones asíncronos (`sap.ui.define`, `async: true`), vistas XML, data binding (protege contra XSS),
+plantillas de `templates/`, references para el detalle y ejemplos probados; seguridad, rendimiento y accesibilidad.
 
 ## Bundled Resources
 

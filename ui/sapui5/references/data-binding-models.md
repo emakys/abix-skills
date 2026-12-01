@@ -1,5 +1,17 @@
 # SAPUI5 Data Binding & Models
 
+<!-- abix:toc -->
+## Contents
+
+- Data Binding Overview
+- Binding Modes
+- Model Types
+- Binding Syntax
+- Formatters & Data Types
+- Filters & Sorters
+- Links to Official Documentation
+<!-- /abix:toc -->
+
 **Source**: Official SAP SAPUI5 Documentation
 **Documentation**: [https://github.com/SAP-docs/sapui5/tree/main/docs/04_Essentials](https://github.com/SAP-docs/sapui5/tree/main/docs/04_Essentials)
 **Last Updated**: 2025-11-21

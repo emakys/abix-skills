@@ -1,5 +1,20 @@
 # SAPUI5 Performance Optimization
 
+<!-- abix:toc -->
+## Contents
+
+- Core Loading Strategies
+- Resource Optimization
+- Code Optimization
+- Data Handling
+- UI Control Performance
+- Network & Debugging
+- Anti-Patterns to Avoid
+- Performance Checklist
+- Performance Metrics
+- Official Documentation
+<!-- /abix:toc -->
+
 **Source**: Official SAP SAPUI5 Documentation
 **Documentation**: [https://github.com/SAP-docs/sapui5/tree/main/docs/05_Developing_Apps](https://github.com/SAP-docs/sapui5/tree/main/docs/05_Developing_Apps)
 **Last Updated**: 2025-11-21

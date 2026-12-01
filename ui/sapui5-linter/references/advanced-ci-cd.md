@@ -1,5 +1,26 @@
 # UI5 Linter - Advanced CI/CD Integration
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- UI5 Linter's Own CI Workflow (Real-World Example)
+- Advanced GitHub Actions Patterns
+- Coverage Reporting Integration
+- License Checking
+- Dependency Checking
+- Security Scanning
+- Artifact Management
+- Pull Request Comments
+- GitLab CI Integration
+- Jenkins Pipeline
+- Pre-Commit Hooks (Advanced)
+- Monorepo Integration
+- Environment-Specific Configurations
+- Summary Checklist
+- Resources
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/UI5/linter/blob/main/.github/workflows/ci.yml](https://github.com/UI5/linter/blob/main/.github/workflows/ci.yml)
 **Last Updated**: 2025-11-21
 **UI5 Linter Version**: 1.22.0

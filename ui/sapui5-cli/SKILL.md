@@ -52,6 +52,17 @@ Use this skill when you need to:
 - **Migrate** between CLI versions (v1 → v2 → v3 → v4)
 - **Optimize** build performance and analyze dependencies
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos antes de usar UI5 Tooling
+
+```
+Antes de proponer comandos de UI5 Tooling:
+- [ ] 0. Versión: @ui5/cli del package.json y specVersion del ui5.yaml
+- [ ] 1. Proponer el comando (ui5 serve, ui5 build…); lo ejecuta el usuario
+- [ ] 2. Despliegue a un sistema ABAP: credenciales en variables de entorno o .env fuera de git, nunca en ui5.yaml versionado
+```
+<!-- /ABIX:pasos -->
+
 ## Quick Start Workflow
 
 ### New Project Setup
@@ -317,57 +328,7 @@ This main skill file provides essential workflows and quick reference. For detai
 
 ## Decision Trees
 
-### Framework Selection Decision
-
-**Question**: Which framework should I use?
-
-```
-Does project need SAP-specific components (e.g., sap.ui.comp, sap.ushell)?
-├─ YES → Use SAPUI5
-│  └─ Command: ui5 use sapui5@latest
-└─ NO → Can use OpenUI5
-   └─ Command: ui5 use openui5@latest
-
-Note: SAPUI5 projects can depend on OpenUI5, but not vice versa.
-```
-
-### Build Type Decision
-
-**Question**: Which build type should I use?
-
-```
-What is the deployment target?
-├─ Standard deployment (with separate framework loading)
-│  └─ Use: ui5 build --all
-│
-├─ Standalone deployment (single bundle with framework)
-│  └─ Use: ui5 build self-contained --all
-│
-├─ Documentation generation
-│  └─ Use: ui5 build jsdoc
-│
-└─ Development/testing (no build needed)
-   └─ Use: ui5 serve
-```
-
-### Custom Extension Decision
-
-**Question**: Should I create a custom task or middleware?
-
-```
-What do you need to extend?
-├─ Build process (modify/generate resources during build)
-│  └─ Create custom task (see templates/custom-task-template.js)
-│     Examples: Transpiling, image optimization, file generation
-│
-├─ Development server (modify requests/responses during dev)
-│  └─ Create custom middleware (see templates/custom-middleware-template.js)
-│     Examples: Proxying, authentication, dynamic content
-│
-└─ Third-party library configuration
-   └─ Create project shim (see references/extensibility.md)
-      Examples: Configuring non-UI5 npm packages
-```
+Detalle en `references/decision-trees.md`: Framework Selection Decision · Build Type Decision · Custom Extension Decision.
 
 ## Templates
 
@@ -418,42 +379,7 @@ Clear cache: `rm -rf ~/.ui5/framework/`
 
 ## Known Issues & Limitations
 
-### ECMAScript Module Limitations
-
-UI5 CLI **does not support** JavaScript modules with `import`/`export` syntax. All modules must use `sap.ui.define` format.
-
-**Unsupported**:
-```javascript
-import Module from './module.js';
-export default MyClass;
-```
-
-**Supported**:
-```javascript
-sap.ui.define(['./module'], function(Module) {
-    return MyClass;
-});
-```
-
-### Template Literal Restrictions
-
-Expressions in template literals cannot be used in:
-- Dependency declarations
-- Smart Template names
-- Library initialization calls
-
-**Unsupported**:
-```javascript
-sap.ui.define([`modules/${moduleName}`], ...);  // Will fail
-```
-
-### Bundling Restrictions (v4.0+)
-
-JavaScript modules requiring 'top level scope' cannot be bundled as strings. They will be omitted from bundles with error logging.
-
-### Manifest Version Compatibility
-
-For UI5 1.71, manifest `_version` property must be ≤ 1.17.0 for `supportedLocales` generation. Update manifest version to match UI5 framework version.
+Detalle en `references/known-issues.md`: ECMAScript Module Limitations · Template Literal Restrictions · Bundling Restrictions (v4.0+) · Manifest Version Compatibility.
 
 ## Troubleshooting Quick Reference
 

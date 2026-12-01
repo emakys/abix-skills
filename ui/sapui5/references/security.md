@@ -1,5 +1,25 @@
 # SAPUI5 Security Guide
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Cross-Site Scripting (XSS) Prevention
+- Content Security Policy (CSP)
+- Clickjacking Prevention
+- Authentication & Authorization
+- Secure Data Transmission
+- CSRF Protection
+- Input Validation
+- Secure Storage
+- SQL Injection Prevention
+- Secure Configuration
+- Security Testing
+- Security Checklist
+- Common Vulnerabilities
+- Official Documentation
+<!-- /abix:toc -->
+
 **Source**: Official SAP SAPUI5 Documentation
 **Documentation**: [https://github.com/SAP-docs/sapui5/tree/main/docs/05_Developing_Apps](https://github.com/SAP-docs/sapui5/tree/main/docs/05_Developing_Apps)
 **Last Updated**: 2025-11-21

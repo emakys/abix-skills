@@ -1,5 +1,25 @@
 # UI5 Linter - Performance Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Benchmark Projects
+- Latest Benchmark Results
+- Performance Trends
+- Benchmarking Methodology
+- Performance Optimization Strategies
+- Performance by Project Size
+- Performance Monitoring
+- CI/CD Performance Best Practices
+- Performance Comparison
+- Real-World Performance Tips
+- Advanced Performance Tuning
+- Performance Regression Testing
+- Future Performance Improvements
+- Further Reading
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/UI5/linter/blob/main/docs/Performance.md](https://github.com/UI5/linter/blob/main/docs/Performance.md)
 **Last Updated**: 2025-11-21
 **UI5 Linter Version**: 1.22.0

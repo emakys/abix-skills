@@ -1,5 +1,20 @@
 # UI5 Linter - CLI Options Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Command Structure
+- Output & Formatting Options
+- File Management Options
+- Logging & Diagnostic Options
+- Information Options
+- File Patterns (Positional Arguments)
+- Common Option Combinations
+- Exit Codes
+- Environment Variables
+- Further Reading
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/UI5/linter/blob/main/README.md](https://github.com/UI5/linter/blob/main/README.md)
 **Last Updated**: 2025-11-21
 **UI5 Linter Version**: 1.22.0

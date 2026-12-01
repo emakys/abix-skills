@@ -1,5 +1,25 @@
 # UI5 Linter - Configuration Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Configuration Overview
+- Configuration File Location
+- Configuration File Formats
+- Configuration Options
+- Complete Configuration Examples
+- Using CLI Options to Override Config
+- Integration with package.json
+- Integration with ui5.yaml
+- Platform-Specific Considerations
+- Debugging Configuration
+- Common Configuration Patterns
+- Environment-Specific Configurations
+- Best Practices
+- Troubleshooting
+- Further Reading
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/UI5/linter/blob/main/README.md](https://github.com/UI5/linter/blob/main/README.md)
 **Last Updated**: 2025-11-21
 **UI5 Linter Version**: 1.22.0

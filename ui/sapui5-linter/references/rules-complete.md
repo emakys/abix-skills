@@ -1,5 +1,15 @@
 # UI5 Linter - Complete Rules Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Rules by Category
+- Rule Summary Table
+- Using Rules
+- Further Reading
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/UI5/linter/blob/main/docs/Rules.md](https://github.com/UI5/linter/blob/main/docs/Rules.md)
 **Last Updated**: 2025-11-21
 **UI5 Linter Version**: 1.22.0

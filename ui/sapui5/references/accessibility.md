@@ -1,5 +1,23 @@
 # SAPUI5 Accessibility Guide
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Screen Reader Support
+- Keyboard Navigation
+- ARIA Implementation
+- Labeling & Tooltips
+- Form Accessibility
+- Table Accessibility
+- High Contrast Themes
+- Right-to-Left (RTL) Support
+- Testing Accessibility
+- Accessibility Checklist
+- Common Issues
+- Official Documentation
+<!-- /abix:toc -->
+
 **Source**: Official SAP SAPUI5 Documentation
 **Documentation**: [https://github.com/SAP-docs/sapui5/tree/main/docs/05_Developing_Apps](https://github.com/SAP-docs/sapui5/tree/main/docs/05_Developing_Apps)
 **Last Updated**: 2025-11-21

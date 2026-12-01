@@ -1,5 +1,16 @@
 # Metadata-Driven Controls (MDC) and TypeScript Control Library Development
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Part A: Metadata-Driven Controls (MDC)
+- Part B: TypeScript Control Library Development
+- Best Practices
+- Common Issues
+- Resources
+<!-- /abix:toc -->
+
 **Sources**: 
 - MDC Tutorial: [https://github.com/SAP-samples/ui5-mdc-json-tutorial](https://github.com/SAP-samples/ui5-mdc-json-tutorial)
 - TypeScript Control Library: [https://github.com/SAP-samples/ui5-typescript-control-library](https://github.com/SAP-samples/ui5-typescript-control-library)

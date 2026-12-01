@@ -1,5 +1,23 @@
 # SAPUI5 Routing & Navigation
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Core Concepts
+- Configuration
+- Initializing Router
+- Navigation
+- Route Matching
+- Route Parameters
+- Master-Detail Pattern
+- Advanced Patterns
+- Error Handling
+- Best Practices
+- Troubleshooting
+- Official Documentation
+<!-- /abix:toc -->
+
 **Source**: Official SAP SAPUI5 Documentation
 **Documentation**: [https://github.com/SAP-docs/sapui5/tree/main/docs/04_Essentials](https://github.com/SAP-docs/sapui5/tree/main/docs/04_Essentials)
 **Last Updated**: 2025-11-21

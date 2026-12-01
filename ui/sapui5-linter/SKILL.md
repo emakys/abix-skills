@@ -29,6 +29,17 @@ metadata:
 
 Use this skill when adding or running `@ui5/linter`, configuring UI5 lint rules, preparing UI5 2.x migrations, autofixing deprecated APIs/globals/manifest issues, producing CI reports, or troubleshooting `ui5lint` parsing, performance, or configuration behavior.
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos antes de correr el linter
+
+```
+Antes de proponer el linter de UI5:
+- [ ] 0. Versión de @ui5/linter y versión de UI5 objetivo (la migración a 2.x cambia las reglas)
+- [ ] 1. Proponer el comando (ui5lint); lo ejecuta el usuario
+- [ ] 2. Autocorrección: revisar el diff en el repo antes de aceptarla
+```
+<!-- /ABIX:pasos -->
+
 ## Table of Contents
 - [Overview](#overview)
 - [Quick Start](#quick-start)

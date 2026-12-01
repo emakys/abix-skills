@@ -34,6 +34,22 @@ Use this skill when generating Fiori Elements or Freestyle SAPUI5 applications, 
 
 Comprehensive guidance for developing SAP Fiori applications using SAP Fiori tools extensions.
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos antes de generar o cambiar una app Fiori
+
+```
+Antes de generar o cambiar una app Fiori:
+- [ ] 0. ¿App estándar de SAP o desarrollo propio? Una app estándar (F1234…) es consulta funcional o de extensibilidad, no generación
+- [ ] 1. Backend: OData V4 de RAP (service binding) o V2; en ECC no hay RAP: OData V2 de SEGW o CDS con @OData.publish
+- [ ] 2. Fiori Elements: anotaciones UI en la CDS (metadata extension) antes que tocar el frontend
+- [ ] 3. Generar o editar con Fiori tools (VS Code o BAS): lo hace el usuario; ABIX no las ejecuta
+```
+
+- **MCP de Fiori tools:** ABIX no lo incluye (ver la sección "MCP Tools" más abajo).
+- **Despliegue** (`npm run deploy`, `fiori deploy`): propón el comando; lo corre el usuario, con las
+  credenciales fuera del repo.
+<!-- /ABIX:pasos -->
+
 ## Table of Contents
 - [Overview](#overview)
 - [Sample Projects](#sample-projects)
@@ -413,37 +429,9 @@ For detailed information on specific topics:
 
 ## MCP Tools (AI-Assisted Development)
 
-The `fiori-tools` MCP server (`@sap-ux/fiori-mcp-server`) integrates AI coding assistants
-directly with Fiori development, providing semantic documentation search and programmatic
-app generation.
-
-**Prerequisite**: Node.js 20+. No authentication required. The bundled MCP config pins `@sap-ux/fiori-mcp-server@1.4.0`;
-
-### Available Tools
-
-| Tool | Description |
-|------|-------------|
-| `search_docs` | Semantic search across Fiori Elements, Annotations, UI5, and Fiori tools docs |
-| `list_fiori_apps` | Scan a directory to identify existing Fiori apps available for modification |
-| `list_functionalities` | Return supported operations for creating or modifying applications |
-| `get_functionality_details` | Retrieve required parameters for a specific operation |
-| `execute_functionality` | Execute the creation or modification with provided parameters |
-
-### Typical Workflow
-
-1. Use `search_docs` to find annotation patterns or Fiori Elements configuration options
-2. Use `list_fiori_apps` to discover apps in the current workspace
-3. Use `list_functionalities` to see what modifications are supported
-4. Use `get_functionality_details` to understand required parameters
-5. Use `execute_functionality` to apply the change
-
-### Complementary MCP Servers
-
-SAP recommends using alongside:
-- **sapui5** skill: includes `@ui5/mcp-server` for UI5 framework tooling
-- **sap-cap-capire** skill: includes `@cap-js/mcp-server` for CAP backend
-
----
+<!-- ABIX: sección reemplazada por evals/apply-abix-blocks.mjs (ABIX no incluye el MCP de Fiori tools) -->
+ABIX no incluye el MCP de Fiori tools (`@sap-ux/fiori-mcp-server`: `search_docs`, `list_fiori_apps`,
+`execute_functionality`…): usa las references de esta skill y deja la generación al usuario en VS Code o BAS.
 
 ## Bundled Resources
 
