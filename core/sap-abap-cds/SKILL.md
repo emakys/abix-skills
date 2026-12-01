@@ -11,7 +11,7 @@ description: >-
   CDS de CAP (archivos .cds): usa sap-cap-capire.
 license: GPL-3.0
 metadata:
-  abix_modifications: "Modificado por ABIX Studio (desde 2026-08): descripción en español en el frontmatter y secciones marcadas ABIX. Distribuido bajo GPL-3.0 (ver LICENSE)."
+  abix_modifications: "Modificado por ABIX Studio (desde 2026-08): descripción en español, secciones marcadas ABIX y, desde 2026-11-30, reestructurada (secciones movidas a references/) y mantenida por ABIX sin sincronizar con secondsky. Distribuido bajo GPL-3.0 (ver LICENSE)."
   maintainer: "Eduard Jiglau"
   maintainer_email: "hello@sap-ai-skills.com"
   website: "https://sap-ai-skills.com"
@@ -300,6 +300,7 @@ dats_days_between(start_date, end_date) as Duration
 -- Type conversion
 cast(field as abap.char(10)) as TextField,
 cast(amount as abap.curr(15,2)) as CurrencyField
+```
 
 **ABAP Types**: `abap.char()`, `abap.numc()`, `abap.int4`, `abap.dats`, `abap.tims`, `abap.curr()`, `abap.cuky`, `abap.quan()`, `abap.unit()`
 
@@ -387,109 +388,25 @@ For complete association reference, see `references/associations-reference.md`.
 
 ## 7. Input Parameters
 
-### Defining Parameters
-
-```sql
-define view Z_PARAM_EXAMPLE
-  with parameters
-    p_date_from : dats,
-    p_date_to   : dats,
-    @Environment.systemField: #SYSTEM_LANGUAGE
-    p_langu     : spras
-  as select from vbak as v
-{
-  key v.vbeln,
-      v.erdat,
-      v.erzet
-}
-where v.erdat between :p_date_from and :p_date_to
-```
-
-### Parameter Reference
-Use colon notation `:p_date_from` or `$parameters.p_date_from`
-
-**Calling from ABAP**:
-```abap
-SELECT * FROM z_param_example(
-  p_date_from = '20240101',
-  p_date_to   = '20241231',
-  p_langu     = @sy-langu
-) INTO TABLE @DATA(lt_result).
-```
+Detalle en `references/input-parameters.md`: Defining Parameters · Parameter Reference.
 
 ---
 
 ## 8. Aggregate Expressions
 
-### Aggregate Functions
-
-```sql
-define view Z_AGG_EXAMPLE as select from vbap as i
-{
-  i.vbeln,
-  sum(i.netwr) as TotalAmount,
-  avg(i.netwr) as AvgAmount,
-  max(i.netwr) as MaxAmount,
-  min(i.netwr) as MinAmount,
-  count(*) as ItemCount
-}
-group by i.vbeln
-having sum(i.netwr) > 1000
-```
+Detalle en `references/aggregate-expressions.md`: Aggregate Functions.
 
 ---
 
 ## 9. Access Control (DCL)
 
-### Basic DCL Structure
-
-```sql
-@MappingRole: true
-define role Z_CDS_EXAMPLE_DCL {
-  grant select on Z_CDS_EXAMPLE
-    where (bukrs) = aspect pfcg_auth(F_BKPF_BUK, BUKRS, ACTVT = '03');
-}
-```
-
-### Authorization Check Options
-
-**Available values**:
-- `#NOT_REQUIRED` - No authorization check
-- `#CHECK` - Warning if no DCL exists
-- `#MANDATORY` - Error if no DCL exists
-- `#NOT_ALLOWED` - DCL ignored if exists
-
-**Complete Reference**: See `references/access-control-reference.md` for detailed DCL patterns.
-
-### Condition Types
-
-**PFCG Authorization**: `where (field) = aspect pfcg_auth(AUTH_OBJECT, AUTH_FIELD, ACTVT = '03')`
-
-**Literal Condition**: `where status <> 'DELETED'`
-
-**User Aspect**: `where created_by ?= aspect user`
-
-**Combined**: `where (bukrs) = aspect pfcg_auth(...) and status = 'ACTIVE'`
-
-For complete access control reference, see `references/access-control-reference.md`.
+Detalle en `references/dcl-basics.md`: Basic DCL Structure · Authorization Check Options · Condition Types.
 
 ---
 
 ## 10. Data Retrieval from ABAP
 
-### Standard SELECT
-```abap
-SELECT * FROM zcds_example
-  WHERE field1 = @lv_value
-  INTO TABLE @DATA(lt_result).
-```
-
-### SALV IDA (Integrated Data Access)
-```abap
-cl_salv_gui_table_ida=>create_for_cds_view(
-  CONV #( 'ZCDS_EXAMPLE' )
-)->fullscreen( )->display( ).
-```
+Detalle en `references/abap-consumption-salv-ida.md`: Standard SELECT · SALV IDA (Integrated Data Access).
 
 ---
 
@@ -533,24 +450,7 @@ For complete troubleshooting guide, see `references/troubleshooting.md`.
 
 ## 12. Useful Transactions and Tables
 
-### Key Transactions
-- **SDDLAR** - Display/repair DDL structures
-- **RSRTS_ODP_DIS** - TransientProvider preview
-- **RSRTS_QUERY_CHECK** - CDS query metadata validation
-- **SE63** - Translation (EndUserText)
-- **SE11** - ABAP Dictionary
-- **SU21** - Authorization objects
-
-### Important Tables
-- **DDHEADANNO** - Header-level annotations
-- **CDSVIEWANNOPOS** - CDS view header annotations
-- **CDS_FIELD_ANNOTATION** - Field-level annotations
-- **ABDOC_CDS_ANNOS** - SAP annotation definitions
-
-### API Class
-`CL_DD_DDL_ANNOTATION_SERVICE` - Programmatic annotation access:
-- `get_annos()` - Get all annotations
-- `get_label_4_element()` - Get @EndUserText.label
+Detalle en `references/transactions-tables-api.md`: Key Transactions · Important Tables · API Class.
 
 ---
 
@@ -565,6 +465,11 @@ For detailed guidance, see the reference files in `references/`:
 - `access-control-reference.md` - DCL and authorization patterns
 - `expressions-reference.md` - Expressions and operators
 - `troubleshooting.md` - Common errors and solutions
+- `input-parameters.md` - Defining and passing input parameters
+- `aggregate-expressions.md` - Aggregate functions, GROUP BY, HAVING
+- `dcl-basics.md` - DCL structure, authorization check options, condition types
+- `abap-consumption-salv-ida.md` - Reading CDS views from ABAP (SELECT, SALV IDA)
+- `transactions-tables-api.md` - Useful transactions, DDIC tables and API classes
 
 ### Templates
 For templates, see `templates/`:

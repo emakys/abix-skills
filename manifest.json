@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "updated": "2026-11-30",
   "repo": "abix-skills",
   "skills": [
@@ -29,7 +29,7 @@
       "id": "sap-abap-cds",
       "name": "sap-abap-cds",
       "description": "CDS Views · Annotations · Data Models · Associations",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "category": "core",
       "tier": "essential",
       "plan": "start",
@@ -40,7 +40,7 @@
       "id": "sap-sqlscript",
       "name": "sap-sqlscript",
       "description": "HANA Procedures · AMDP · Table Functions",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "core",
       "tier": "essential",
       "plan": "start",

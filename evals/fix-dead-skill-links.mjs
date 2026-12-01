@@ -55,6 +55,18 @@ for (const cat of fs.readdirSync(ROOT)) {
   const catDir = path.join(ROOT, cat);
   if (!fs.statSync(catDir).isDirectory() || cat.startsWith('.') || cat === 'abix-fuente' || cat === 'evals') continue;
   for (const name of fs.readdirSync(catDir)) {
+    // plugin.json de secondsky declara agents/commands/hooks del plugin original que ABIX no distribuye.
+    const pj = path.join(catDir, name, 'plugin.json');
+    if (fs.existsSync(pj)) {
+      const plugin = JSON.parse(fs.readFileSync(pj, 'utf8'));
+      const phantom = ['agents', 'commands', 'hooks'].filter(k => k in plugin &&
+        !fs.existsSync(path.join(catDir, name, k)));
+      if (phantom.length) {
+        changed++;
+        for (const k of phantom) delete plugin[k];
+        if (!check) fs.writeFileSync(pj, JSON.stringify(plugin, null, 2) + '\n');
+      }
+    }
     for (const f of files(path.join(catDir, name))) {
       const before = fs.readFileSync(f, 'utf8');
       let s = before.replace(BULLET, '');

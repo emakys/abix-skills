@@ -1,7 +1,7 @@
 {
   "name": "sap-sqlscript",
   "description": "This skill should be used when the user asks to \"write a SQLScript procedure\", \"create HANA stored procedure\", \"implement AMDP method\", \"optimize SQLScript performance\", \"handle SQLScript exceptions\", \"debug HANA procedure\", \"create table function\", or mentions SQLScript, SAP HANA procedures, AMDP, EXIT HANDLER, or code-to-data paradigm. Comprehensive SQLScript development guidance for SAP HANA database programming including syntax patterns, built-in functions, exception handling, performance optimization, cursor management, and ABAP Managed Database Procedure (AMDP) integration.",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "author": {
     "name": "E.J.",
     "email": "maintainers@example.com"
@@ -22,15 +22,5 @@
     "visualization"
   ],
   "category": "core",
-  "agents": [
-    "./agents/amdp-helper.md",
-    "./agents/procedure-generator.md",
-    "./agents/sqlscript-analyzer.md"
-  ],
-  "commands": [
-    "./commands/sqlscript-validate.md",
-    "./commands/sqlscript-convert.md",
-    "./commands/sqlscript-optimize.md",
-    "./commands/sqlscript-setup.md"
-  ]
+  "abix_fork": "Mantenida por ABIX desde 2026-11-30: NO sincronizar con secondsky/sap-skills (ver LICENSES.md)."
 }

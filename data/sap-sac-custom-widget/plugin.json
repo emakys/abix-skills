@@ -21,15 +21,5 @@
     "visualization",
     "widget"
   ],
-  "category": "data",
-  "agents": [
-    "./agents/widget-debugger.md",
-    "./agents/widget-architect.md",
-    "./agents/widget-api-assistant.md"
-  ],
-  "commands": [
-    "./commands/widget-validate.md",
-    "./commands/widget-lint.md",
-    "./commands/widget-generate.md"
-  ]
+  "category": "data"
 }

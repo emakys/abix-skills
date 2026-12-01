@@ -10,7 +10,7 @@ description: >-
   sap-abap.
 license: GPL-3.0
 metadata:
-  abix_modifications: "Modificado por ABIX Studio (desde 2026-08): descripción en español en el frontmatter y secciones marcadas ABIX. Distribuido bajo GPL-3.0 (ver LICENSE)."
+  abix_modifications: "Modificado por ABIX Studio (desde 2026-08): descripción en español, secciones marcadas ABIX y, desde 2026-11-30, reestructurada (secciones movidas a references/) y mantenida por ABIX sin sincronizar con secondsky. Distribuido bajo GPL-3.0 (ver LICENSE)."
   maintainer: "Eduard Jiglau"
   maintainer_email: "hello@sap-ai-skills.com"
   website: "https://sap-ai-skills.com"
@@ -308,111 +308,13 @@ END;
 
 ## Cursors
 
-Cursors handle result sets row by row. Pattern: **Declare → Open → Fetch → Close**
-
-> **Performance Note:** Cursors bypass the database optimizer and process rows sequentially. Use primarily with primary key-based queries. Prefer set-based operations when possible.
-
-```sql
-DECLARE CURSOR <cursor_name> FOR
-  SELECT <columns> FROM <table> [WHERE <condition>];
-
-OPEN <cursor_name>;
-
-FETCH <cursor_name> INTO <variables>;
-
-CLOSE <cursor_name>;
-```
-
-**Complete Example:**
-```sql
-DO
-BEGIN
-  DECLARE lv_id INTEGER;
-  DECLARE lv_name NVARCHAR(100);
-  DECLARE CURSOR cur_employees FOR
-    SELECT id, name FROM "EMPLOYEES" WHERE dept = 'IT';
-
-  OPEN cur_employees;
-  FETCH cur_employees INTO lv_id, lv_name;
-  WHILE NOT cur_employees::NOTFOUND DO
-    -- Process row
-    SELECT :lv_id, :lv_name FROM DUMMY;
-    FETCH cur_employees INTO lv_id, lv_name;
-  END WHILE;
-  CLOSE cur_employees;
-END;
-```
-
-**FOR Loop Alternative:**
-```sql
-FOR row AS cur_employees DO
-  SELECT row.id, row.name FROM DUMMY;
-END FOR;
-```
+Detalle en `references/cursors.md`.
 
 ---
 
 ## Exception Handling
 
-### EXIT HANDLER
-Suspends execution and performs cleanup when exceptions occur.
-
-```sql
-DECLARE EXIT HANDLER FOR <condition_value>
-  <statement>;
-```
-
-**Condition values:**
-- `SQLEXCEPTION` - Any SQL exception
-- `SQL_ERROR_CODE <number>` - Specific error code
-
-**Access error details:**
-- `::SQL_ERROR_CODE` - Numeric error code
-- `::SQL_ERROR_MESSAGE` - Error message text
-
-**Example:**
-```sql
-CREATE PROCEDURE safe_insert (IN iv_id INTEGER, IN iv_name NVARCHAR(100))
-LANGUAGE SQLSCRIPT AS
-BEGIN
-  DECLARE EXIT HANDLER FOR SQLEXCEPTION
-  BEGIN
-    SELECT ::SQL_ERROR_CODE AS err_code,
-           ::SQL_ERROR_MESSAGE AS err_msg FROM DUMMY;
-  END;
-
-  INSERT INTO "MYTABLE" VALUES (:iv_id, :iv_name);
-END;
-```
-
-### CONDITION
-Associate user-defined names with error codes:
-
-```sql
-DECLARE <condition_name> CONDITION FOR SQL_ERROR_CODE <number>;
-
--- Example
-DECLARE duplicate_key CONDITION FOR SQL_ERROR_CODE 301;
-DECLARE EXIT HANDLER FOR duplicate_key
-  SELECT 'Duplicate key error' FROM DUMMY;
-```
-
-### SIGNAL and RESIGNAL
-Throw user-defined exceptions (codes 10000-19999):
-
-```sql
--- Throw exception
-SIGNAL <condition_name> SET MESSAGE_TEXT = '<message>';
-
--- Re-throw in handler
-RESIGNAL [<condition_name>] [SET MESSAGE_TEXT = '<message>'];
-```
-
-**Common Error Codes:**
-| Code | Description |
-|------|-------------|
-| 301 | Unique constraint violation |
-| 1299 | No data found |
+Detalle en `references/exception-handling-quick.md`: EXIT HANDLER · CONDITION · SIGNAL and RESIGNAL.
 
 ---
 
@@ -466,79 +368,19 @@ ENDCLASS.
 
 ## Performance Best Practices
 
-### 1. Reduce Data Volume Early
-```sql
--- Good: Filter and project early
-lt_filtered = SELECT col1, col2 FROM "BIGTABLE" WHERE status = 'A';
-lt_result = SELECT a.col1, b.name
-            FROM :lt_filtered AS a
-            JOIN "LOOKUP" AS b ON a.id = b.id;
-
--- Bad: Join then filter
-lt_result = SELECT a.col1, b.name
-            FROM "BIGTABLE" AS a
-            JOIN "LOOKUP" AS b ON a.id = b.id
-            WHERE a.status = 'A';
-```
-
-### 2. Prefer Declarative Over Imperative
-```sql
--- Good: Set-based operation
-lt_result = SELECT id, amount * 1.1 AS new_amount FROM "ORDERS";
-
--- Bad: Row-by-row processing
-FOR row AS cur_orders DO
-  UPDATE "ORDERS" SET amount = row.amount * 1.1 WHERE id = row.id;
-END FOR;
-```
-
-### 3. Avoid Engine Mixing
-- Don't mix Row Store and Column Store tables in same query
-- Avoid Calculation Engine functions with pure SQL
-- Use consistent storage types
-
-### 4. Use UNION ALL Instead of UNION
-```sql
--- Faster when duplicates impossible or acceptable
-SELECT * FROM table1 UNION ALL SELECT * FROM table2;
-
--- Slower: removes duplicates
-SELECT * FROM table1 UNION SELECT * FROM table2;
-```
-
-### 5. Avoid Dynamic SQL
-```sql
--- Bad: Re-optimized each execution
-EXECUTE IMMEDIATE 'SELECT * FROM ' || :lv_table;
-
--- Good: Static SQL with parameters
-SELECT * FROM "MYTABLE" WHERE id = :lv_id;
-```
-
-### 6. Position Imperative Logic Last
-Place control structures at the end of procedures to maximize parallel processing of declarative statements.
+Detalle en `references/performance-quick.md`: 1. Reduce Data Volume Early · 2. Prefer Declarative Over Imperative · 3. Avoid Engine Mixing · 4. Use UNION ALL Instead of UNION · 5. Avoid Dynamic SQL · 6. Position Imperative Logic Last.
 
 ---
 
 ## System Limits
 
-| Limit | Value |
-|-------|-------|
-| Table locks per transaction | 16,383 |
-| Tables in a statement | 4,095 |
-| SQL statement length | 2 GB |
-| Procedure size | Bounded by SQL statement length (2 GB) |
-
-> **Note:** Actual limits may vary by HANA version. Consult SAP documentation for version-specific limits.
+Detalle en `references/system-limits.md`.
 
 ---
 
 ## Debugging Tools
 
-- **SQLScript Debugger** - SAP Web IDE / Business Application Studio
-- **Plan Visualizer** - Analyze execution plans
-- **Expensive Statement Trace** - Identify bottlenecks
-- **SQL Analyzer** - Query optimization recommendations
+Detalle en `references/debugging-tools.md`.
 
 ---
 
@@ -603,6 +445,11 @@ For comprehensive SAP development, combine this skill with:
 - `references/performance-guide.md` - Optimization techniques
 - `references/advanced-features.md` - Lateral joins, JSON, query hints, currency conversion
 - `references/troubleshooting.md` - Common errors and solutions
+- `references/cursors.md` - Cursors: declaration, FOR loops, classic OPEN/FETCH
+- `references/exception-handling-quick.md` - Exception handling quick guide (moved from this file)
+- `references/performance-quick.md` - Performance best practices quick guide (moved from this file)
+- `references/system-limits.md` - System limits
+- `references/debugging-tools.md` - Debugging tools
 - `references/edge-cdp-control.md` - SQLScript-specific add-on (Edge/CDP inspection boundaries)
 
 ### Production-Ready Templates
@@ -616,20 +463,3 @@ Copy and customize these templates for common patterns:
 - `templates/cursor-iteration.sql` - Cursor patterns (classic and FOR loop)
 - `templates/bulk-operations.sql` - High-performance bulk operations
 
-### Specialized Agents
-- **sqlscript-analyzer** - Analyze code for performance issues and best practices
-- **procedure-generator** - Generate procedures interactively from requirements
-- **amdp-helper** - Assist with AMDP class creation and debugging
-
-### Slash Commands
-- `/sqlscript-validate` - Validate code with auto-fix capability
-- `/sqlscript-optimize` - Performance analysis and optimization suggestions
-- `/sqlscript-convert` - Convert between standalone and AMDP formats
-
-### Validation Hooks
-Automatic code quality checks on Write/Edit operations:
-- Error handling completeness
-- Security vulnerabilities
-- Performance anti-patterns
-- Naming conventions
-- AMDP compliance

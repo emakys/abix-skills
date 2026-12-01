@@ -15,6 +15,14 @@ Sobre las 32 skills de secondsky, ABIX cambia la `description` del frontmatter (
 activación) y agrega secciones propias marcadas con `<!-- ABIX … -->`. Cada `SKILL.md` lo declara en
 `metadata.abix_modifications`. Esos cambios se distribuyen bajo la misma GPL-3.0.
 
+## Skills mantenidas por ABIX (NO sincronizar)
+
+`core/sap-abap-cds` y `core/sap-sqlscript` se reestructuraron el 30-nov-2026 (secciones movidas a
+`references/` para bajar de 500 líneas, bloques de código corregidos, agentes y comandos inexistentes
+quitados). Desde entonces las mantiene ABIX: **no se sincronizan con secondsky**, porque el sync deshace
+la reestructuración. Siguen siendo GPL-3.0 (obra derivada) y lo declaran en `plugin.json` (`abix_fork`).
+Si secondsky publica una mejora útil, se incorpora a mano.
+
 ## Al sincronizar con los orígenes
 
 El sync reemplaza `SKILL.md`. Después de cada sync, correr:
