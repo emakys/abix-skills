@@ -51,6 +51,23 @@ ${FENCE}
 - **Credenciales del service key** (\`clientid\`, \`clientsecret\`): solo en variables de entorno o en
   un \`.env\` fuera de git; nunca en el repo ni en el chat.`,
 
+  'core/sap-cloud-sdk-ai': `## ABIX — Pasos para trabajar con el SAP Cloud SDK for AI
+
+${FENCE}
+Antes de escribir código con el SDK:
+- [ ] 0. Lenguaje y versión: package.json (@sap-ai-sdk/*) o pom.xml (com.sap.ai.sdk); Node.js 20+ o Java 17+
+- [ ] 1. v1 o v2: si el proyecto usa v1, leer references/v1-to-v2-migration.md antes de mezclar APIs
+- [ ] 2. Conexión: binding de AI Core en BTP; en local, AICORE_SERVICE_KEY o \`cds bind\`
+- [ ] 3. Deployment de orchestration en el resource group y modelos del tenant (los de esta skill son ejemplos)
+${FENCE}
+
+- **Desde ABAP no se usa este SDK** (es para Node.js y Java): ver la skill sap-abap,
+  references/generative-ai.md (ABAP AI SDK, solo ABAP Cloud).
+- **Sin acceso al tenant:** ABIX se conecta a SAP por ADT (ABAP); no ve AI Core. Lo que depende del
+  tenant (deployments, modelos) se le presenta al usuario como "a verificar".
+- **Credenciales:** \`AICORE_SERVICE_KEY\` solo en una variable de entorno o en un \`.env\` fuera de git;
+  nunca en el repo ni en el chat.`,
+
   'core/sap-hana-ml': `## ABIX — Pasos para trabajar con hana-ml
 
 ${FENCE}

@@ -33,6 +33,9 @@ const PHRASES = [
   [/ for the shared `sap-browser-automation` (Edge\/CDP and authentication layer|authentication, Edge\/CDP, and recovery layer)/g, ' (Edge/CDP inspection boundaries)'],
   [/validate page and widget readiness with `sap-sac-test-automation`\. If authenticated tenant control is unavailable, follow `sap-browser-automation` and the local/g,
     'validate page and widget readiness in the browser. If authenticated tenant control is unavailable, follow the local'],
+  // docs/project/package-evidence/*.json: archivos del repo de origen que ABIX no distribuye
+  [/Version evidence: `docs\/project\/package-evidence\/[^`]*`\. This is package-registry evidence only, not live AI Core runtime evidence\.\r?\n?/g, ''],
+  [/ in `docs\/project\/package-evidence\/([0-9-]+)\.json`/g, ' (package-registry evidence of $1)'],
   // references/edge-cdp-control.md: párrafo que apunta a la capa compartida
   [/Use the shared browser layer at\r?\n`[^`]*sap-browser-automation[^`]*`\r?\n[\s\S]*?when the user approves copying an authenticated Edge profile\./g,
     'The user signs in manually in the browser; ABIX does not bundle a shared browser-automation skill. Start\nEdge with remote debugging (loopback CDP) only with the user\'s approval, never copy an authenticated\nprofile without explicit consent, and keep to the boundaries below.'],

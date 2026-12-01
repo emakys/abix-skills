@@ -38,6 +38,25 @@ Use this skill when:
 - Managing prompts via Prompt Registry
 - Deploying AI models on SAP AI Core
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos para trabajar con el SAP Cloud SDK for AI
+
+```
+Antes de escribir código con el SDK:
+- [ ] 0. Lenguaje y versión: package.json (@sap-ai-sdk/*) o pom.xml (com.sap.ai.sdk); Node.js 20+ o Java 17+
+- [ ] 1. v1 o v2: si el proyecto usa v1, leer references/v1-to-v2-migration.md antes de mezclar APIs
+- [ ] 2. Conexión: binding de AI Core en BTP; en local, AICORE_SERVICE_KEY o `cds bind`
+- [ ] 3. Deployment de orchestration en el resource group y modelos del tenant (los de esta skill son ejemplos)
+```
+
+- **Desde ABAP no se usa este SDK** (es para Node.js y Java): ver la skill sap-abap,
+  references/generative-ai.md (ABAP AI SDK, solo ABAP Cloud).
+- **Sin acceso al tenant:** ABIX se conecta a SAP por ADT (ABAP); no ve AI Core. Lo que depende del
+  tenant (deployments, modelos) se le presenta al usuario como "a verificar".
+- **Credenciales:** `AICORE_SERVICE_KEY` solo en una variable de entorno o en un `.env` fuera de git;
+  nunca en el repo ni en el chat.
+<!-- /ABIX:pasos -->
+
 ## Table of Contents
 - [Quick Start](#quick-start)
 - [Prerequisites](#prerequisites)
@@ -364,7 +383,6 @@ For detailed guidance:
 | JavaScript | 2.11.0+ | Node.js 20+ |
 | Java | 1.19.0+ | Java 17+ (21 LTS recommended) |
 
-Version evidence: `docs/project/package-evidence/2026-06-15.json`. This is package-registry evidence only, not live AI Core runtime evidence.
 
 **Note**: Generated model classes (in `...model` packages) may change in minor releases but are safe to use.
 
