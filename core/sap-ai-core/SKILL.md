@@ -32,6 +32,24 @@ metadata:
 
 Use this skill when provisioning SAP AI Core, using SAP AI Launchpad, configuring Generative AI Hub orchestration, choosing model providers, building RAG or grounding flows, managing prompt templates, deploying training/inference workloads, or wiring AI capabilities into SAP applications.
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos para trabajar con SAP AI Core
+
+```
+Antes de configurar o llamar a SAP AI Core:
+- [ ] 0. Desde dónde se llama: ABAP (skill sap-abap, references/generative-ai.md), CAP/Node.js o Java (skill sap-cloud-sdk-ai) o la API REST directa
+- [ ] 1. Plan del servicio: Generative AI Hub solo con el plan Extended
+- [ ] 2. Resource group y deployment de orchestration existentes (GET /v2/lm/deployments) antes de crear otro
+- [ ] 3. Modelos disponibles en el tenant (GET /v2/lm/scenarios/foundation-models/models): los nombres de esta skill son ejemplos
+```
+
+- **Sin acceso al tenant:** ABIX se conecta a SAP por ADT (ABAP); no ve AI Core. Lo que depende del
+  tenant (plan, modelos, deployments) se le presenta al usuario como "a verificar", con el comando
+  para hacerlo.
+- **Credenciales del service key** (`clientid`, `clientsecret`): solo en variables de entorno o en
+  un `.env` fuera de git; nunca en el repo ni en el chat.
+<!-- /ABIX:pasos -->
+
 ## Table of Contents
 
 1. [Overview](#overview)

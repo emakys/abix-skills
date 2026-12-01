@@ -39,6 +39,26 @@ metadata:
 
 Use this skill when creating CAP projects, modeling CDS entities/services, implementing Node.js or Java event handlers, configuring HANA/SQLite/PostgreSQL persistence, deploying to BTP Cloud Foundry or Kyma, adding Fiori UIs, configuring authorization/multitenancy/messaging, or using CAP MCP/LSP tooling.
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos para trabajar en un proyecto CAP
+
+```
+Antes de crear o cambiar código CAP:
+- [ ] 0. Proyecto: package.json (versión de @sap/cds, Node.js) o pom.xml (Java); `cds version` si hay CLI
+- [ ] 1. Modelo y servicios: leer db/ y srv/ del repo antes de proponer entidades o servicios
+- [ ] 2. Persistencia: `cds.requires.db` (SQLite en desarrollo, HANA/HDI en producción)
+- [ ] 3. Validar en local: `cds compile` o `cds watch`
+- [ ] 4. Autorización: @requires / @restrict y los roles que los usan
+```
+
+- **Despliegue:** no ejecutes `cds deploy`, `cf deploy` ni `mbt build` por tu cuenta: propón el
+  comando y lo corre el usuario.
+- **Credenciales:** nunca en archivos versionados (`default-env.json`, `.cdsrc-private.json` y
+  `.env` van fuera de git).
+- **Versiones:** las de "Version Information" son de cuando se escribió la skill; manda el
+  `package.json` del proyecto.
+<!-- /ABIX:pasos -->
+
 ## Common Issues
 
 | Issue | First check |
@@ -118,34 +138,11 @@ service CatalogService @(path: '/browse') {
 
 ## MCP Integration
 
-This skill integrates with the official CAP MCP (Model Context Protocol) server, providing AI agents with live access to your project's compiled CDS model and CAP documentation.
-
-**Available MCP Tools**:
-- `search_model` - Fuzzy search for CDS entities, services, actions, and relationships in your compiled CSN model
-- `search_docs` - Semantic search through CAP documentation for syntax, patterns, and best practices
-
-**Key Benefits**:
-- **Instant Model Discovery**: Query your project's entities, associations, and services without reading files
-- **Context-Aware Documentation**: Find relevant CAP documentation based on semantic similarity, not keywords
-- **Zero Configuration**: No credentials or environment variables required
-- **Offline-Capable**: All searches are local (model) or cached (docs)
-
-**Setup**: See [MCP Integration Guide](references/mcp-integration.md) for configuration with Claude Code, opencode, or GitHub Copilot.
-
-**Use Cases**: See [MCP Use Cases](references/mcp-use-cases.md) for illustrative local workflow examples and planning assumptions, not repository-verified ROI.
-
-**Agent Integration**: The specialized agents (cap-cds-modeler, cap-service-developer, cap-project-architect, cap-performance-debugger) automatically use these MCP tools as part of their workflows.
-
-### CAP MCP and LSP Routing
-
-Use MCP first for local model and docs questions, then fall back to direct file search when MCP is unavailable. Use `rg -n "<entity|service|aspect|annotation|handler|cds compile|deployment>" references/*.md srv db app` to locate the narrowest reference before loading long CAP guides.
-
-- Use `references/mcp-integration.md` for MCP configuration and package pin checks.
-- Use `references/mcp-use-cases.md` only for workflow selection and illustrative impact examples.
-- Use `.lsp.json` as a Claude-compatible sidecar for CAP editor integration; other harnesses should not assume it is auto-loaded.
-- For Codex, OpenCode, editors, or other LSP-capable clients, configure the command manually as `node <sap-cap-capire-plugin-root>/lsp/cds-lsp-launcher.mjs --stdio`. This still requires `@sap/cds-lsp` to be installed through an approved project-local devDependency, user-local npm prefix, or enterprise-managed toolchain, with `cds-lsp` available on PATH.
-- Without LSP integration, use the Markdown guidance, bundled references, `rg`, and CAP CLI checks directly.
-- Mark live deployment, HANA, XSUAA, and multitenancy verification pending unless the target project or tenant evidence is available.
+<!-- ABIX: sección reemplazada por evals/apply-abix-blocks.mjs (ABIX no incluye el MCP de CAP) -->
+ABIX no incluye el MCP de CAP (`search_model`, `search_docs`), ni los agentes ni el lanzador de LSP que
+menciona el original: busca entidades, servicios, aspectos y handlers en los archivos `.cds` y en
+`db/`, `srv/` y `app/` del repo. Si el usuario configura el MCP de CAP por su cuenta, la guía está en
+`references/mcp-integration.md` y los casos de uso en `references/mcp-use-cases.md`.
 
 ## Project Structure
 ```

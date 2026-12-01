@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "updated": "2026-11-30",
   "repo": "abix-skills",
   "skills": [
@@ -51,7 +51,7 @@
       "id": "sap-cap-capire",
       "name": "sap-cap-capire",
       "description": "CAP · Node.js · Java · CDS Models",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "category": "core",
       "tier": "essential",
       "plan": "start",
@@ -62,7 +62,7 @@
       "id": "sap-ai-core",
       "name": "sap-ai-core",
       "description": "AI Core · GenAI Hub · ML · Orchestration",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "category": "core",
       "tier": "recommended",
       "plan": "start",
@@ -84,7 +84,7 @@
       "id": "sap-hana-ml",
       "name": "sap-hana-ml",
       "description": "HANA ML Library · Predictive Analysis",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "category": "core",
       "tier": "specialized",
       "plan": "start",

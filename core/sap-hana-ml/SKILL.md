@@ -27,6 +27,23 @@ metadata:
 
 Use this skill when building machine learning workflows with the `hana-ml` Python client, using PAL/APL algorithms, querying HANA DataFrames, training or scoring models in-database, using AutoML, visualizing model output, or troubleshooting Python-to-HANA ML connections.
 
+<!-- ABIX:pasos — lo escribe evals/apply-abix-blocks.mjs; re-aplicar tras cada sync con secondsky -->
+## ABIX — Pasos para trabajar con hana-ml
+
+```
+Antes de escribir código hana-ml:
+- [ ] 0. Base de datos: SAP HANA 2.0 SPS03+ o HANA Cloud, con PAL/APL instaladas y licenciadas
+- [ ] 1. Conexión: host, puerto SQL, TLS y un usuario de base de datos con permisos (para PAL, el rol AFL__SYS_AFL_AFLPAL_EXECUTE)
+- [ ] 2. Datos: filtrar y proyectar en HANA (el DataFrame es perezoso); `collect()` solo de resultados chicos
+- [ ] 3. Versión instalada: `pip show hana-ml` (la de esta skill es de cuando se escribió)
+```
+
+- **Sin acceso directo a HANA:** ABIX se conecta a SAP por ADT y `GetSqlQuery` corre ABAP SQL, no SQL
+  nativo de HANA: no puede comprobar si PAL/APL están instaladas. Pídele al usuario que lo confirme.
+- **Credenciales:** con `ConnectionContext(userkey=...)` (hdbuserstore) o variables de entorno; nunca
+  la contraseña en el código ni en el repo.
+<!-- /ABIX:pasos -->
+
 ## Common Issues
 
 | Issue | First check |
