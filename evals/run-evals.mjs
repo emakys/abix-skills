@@ -105,8 +105,11 @@ function buildContext(prompt, variant, module) {
     for (const s of selected) for (const f of refFiles(s)) {
       const c = fs.readFileSync(`${SKILLS_DIR}/${s}/references/${f}`, 'utf8');
       if (size < 12_000 && NEW.isReferenceRelevant(f, prompt)) {
-        const t = c.replace(/^---[\s\S]*?---\s*/, '').substring(0, 4000);
-        injected.push(`### Reference: ${s}/${f}\n${t}`); size += t.length; continue;
+        // Igual que ABIX: con formatPastedReference (dic-2026) una reference cortada dice dónde está completa.
+        const t = NEW.formatPastedReference
+          ? NEW.formatPastedReference(s, f, c, `${SKILLS_DIR.replace(/\\/g, '/')}/${s}/references/${f}`)
+          : `### Reference: ${s}/${f}\n${c.replace(/^---[\s\S]*?---\s*/, '').substring(0, 4000)}`;
+        injected.push(t); size += t.length; continue;
       }
       indexed.push({ skill: s, file: f, title: NEW.referenceTitle(c, f), sizeKb: Math.max(1, Math.round(c.length / 1024)) });
     }
