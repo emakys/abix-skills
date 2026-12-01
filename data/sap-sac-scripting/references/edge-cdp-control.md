@@ -1,10 +1,8 @@
 # SAC Scripting Edge/CDP Add-on
 
-Use the shared browser layer at
-`../../../../sap-browser-automation/skills/sap-browser-automation/references/edge-cdp-control.md`
-for in-app authentication, consent-gated Edge profile reuse, isolated Edge startup, loopback CDP,
-`DevToolsActivePort`, target selection, auth-state bootstrap, and cleanup. Load its
-`auth-state-bootstrap.md` when the user approves copying an authenticated Edge profile.
+The user signs in manually in the browser; ABIX does not bundle a shared browser-automation skill. Start
+Edge with remote debugging (loopback CDP) only with the user's approval, never copy an authenticated
+profile without explicit consent, and keep to the boundaries below.
 
 ## SAC scripting-specific boundaries
 
