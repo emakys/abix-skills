@@ -17,7 +17,7 @@ for (const p of prompts) {
   const sel = SEL.selectRelevantSkills(p, undefined, [...skills.keys()], meta).filter(s => target.includes(skills.get(s)?.cat));
   for (const s of sel) {
     count.set(s, (count.get(s) || 0) + 1);
-    for (const k of skills.get(s).kw.filter(k => SEL.matchesKeyword(p, k)).slice(0, 3)) why.set(`${s}::${k}`, (why.get(`${s}::${k}`) || 0) + 1);
+    for (const k of skills.get(s).kw.filter(k => (SEL.matchesSkillKeyword || SEL.matchesKeyword)(p, k)).slice(0, 3)) why.set(`${s}::${k}`, (why.get(`${s}::${k}`) || 0) + 1);
   }
   for (let i = 0; i < sel.length; i++) for (let j = i + 1; j < sel.length; j++) {
     const k = [sel[i], sel[j]].sort().join(' + '); pair.set(k, (pair.get(k) || 0) + 1);
