@@ -1,5 +1,16 @@
 # SQLScript Skill Reference Guide
 
+<!-- abix:toc -->
+## Contents
+
+- Reference Files Overview
+- Quick Navigation by Topic
+- Common Use Case Mapping
+- Search Patterns
+- Version Information
+- Related Skills
+<!-- /abix:toc -->
+
 This guide provides quick navigation to all reference documentation in the sap-sqlscript skill.
 
 ## Reference Files Overview

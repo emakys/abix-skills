@@ -1,5 +1,22 @@
 # ABAP CDS Built-in Functions Reference
 
+<!-- abix:toc -->
+## Contents
+
+- String Functions
+- Numeric Functions
+- Date and Time Functions
+- Timestamp Functions
+- COALESCE Function
+- CAST Expression
+- Aggregate Functions
+- Special Functions
+- Complex Function Examples
+- Function Nesting
+- Best Practices
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for all built-in functions available in ABAP CDS views.
 
 **Source**: [https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abencds_f1_builtin_functions.htm](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abencds_f1_builtin_functions.htm)

@@ -1,5 +1,21 @@
 # CAP Database Configuration Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Supported Databases
+- SQLite (Development)
+- SAP HANA (Production)
+- PostgreSQL
+- H2 (Java Development)
+- Database-Agnostic Queries
+- Initial Data (CSV)
+- Connection Pooling
+- Constraints
+- Native Queries
+- Profile-Based Configuration
+<!-- /abix:toc -->
+
 **Source**: [https://cap.cloud.sap/docs/guides/databases](https://cap.cloud.sap/docs/guides/databases)
 
 ## Supported Databases

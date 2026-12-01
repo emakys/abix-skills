@@ -1,5 +1,24 @@
 # Date and Time Processing - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Core Data Types
+- Retrieving Current Values
+- Date Calculations
+- Time Calculations
+- UTC Timestamp Operations
+- Time Zone Handling
+- CL_ABAP_TSTMP Class
+- Unix Timestamps
+- Date/Time in SQL
+- String Templates
+- Format Conversions
+- Validation
+- ABAP Cloud Restrictions
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/23_Date_and_Time.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/23_Date_and_Time.md)
 
 > **Version Note**: The `utclong` type and its associated functions (`utclong_current()`,

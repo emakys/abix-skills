@@ -1,5 +1,18 @@
 # Numeric Operations - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Numeric Types
+- Arithmetic Operators
+- Numeric Functions
+- Calculation Type Rules
+- Lossless Operations (EXACT)
+- Advanced Numeric Classes
+- Date/Time Calculations
+- ABAP SQL Numeric Functions
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/29_Numeric_Operations.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/29_Numeric_Operations.md)
 
 > **Version Note**: The `int8` type requires **7.50+**. `utclong_add()` requires **7.54+**.

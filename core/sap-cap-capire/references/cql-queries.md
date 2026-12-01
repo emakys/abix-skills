@@ -1,5 +1,23 @@
 # CDS Query Language (CQL) Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- SELECT Queries
+- Associations & Expands
+- INSERT
+- UPDATE
+- DELETE
+- UPSERT
+- Raw SQL
+- Query Building
+- Aggregations
+- Subqueries
+- Locking
+- Parameterized Views
+- Exists Predicate
+<!-- /abix:toc -->
+
 **Source**: [https://cap.cloud.sap/docs/cds/cql](https://cap.cloud.sap/docs/cds/cql)
 
 ## SELECT Queries

@@ -1,5 +1,25 @@
 # ABAP CDS Access Control Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Creating Access Control in ADT
+- Basic DCL Structure
+- Authorization Check Annotation
+- Condition Types
+- Operator Variants
+- Combining Conditions
+- Inheritance and Propagation
+- Common Authorization Objects
+- Activity Values (ACTVT)
+- Examples
+- Testing Access Control
+- Best Practices
+- Troubleshooting
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for implementing access control in ABAP CDS using DCL (Data Control Language).
 
 **Source**: [https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abencds_authorizations.htm](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abencds_authorizations.htm)

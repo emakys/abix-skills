@@ -1,5 +1,20 @@
 # Orchestration Modules Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Orchestration V2 API
+- Module Execution Order
+- 1. Templating Module (Mandatory)
+- 2. Model Configuration Module (Mandatory)
+- 3. Content Filtering Module
+- 4. Data Masking Module
+- 5. Grounding Module
+- 6. Translation Module
+- Complete Orchestration Example
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for all SAP AI Core orchestration modules.
 
 **Documentation Source:** [https://github.com/SAP-docs/sap-artificial-intelligence/tree/main/docs/sap-ai-core](https://github.com/SAP-docs/sap-artificial-intelligence/tree/main/docs/sap-ai-core)

@@ -1,5 +1,21 @@
 # ABAP Performance Optimization - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Database Access Optimization
+- Internal Table Performance
+- Memory Management
+- String Processing
+- Type Handling
+- Procedure Calls
+- Parallel Processing
+- RAP/EML Optimization
+- CDS Views
+- Quick Reference: Do's and Don'ts
+- Analysis Tools
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/32_Performance_Notes.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/32_Performance_Notes.md)
 
 ---

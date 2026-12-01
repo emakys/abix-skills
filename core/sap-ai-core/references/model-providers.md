@@ -1,5 +1,24 @@
 # Model Providers Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Provider Summary
+- 1. Azure OpenAI
+- 2. SAP-Hosted Open Source
+- 3. Google Vertex AI
+- 4. AWS Bedrock
+- 5. Mistral AI
+- 6. IBM
+- 7. Perplexity
+- Model Selection Guide
+- Model Version Management
+- Pricing Considerations
+- Rate Limits
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for SAP AI Core model providers and available models.
 
 **Documentation Source:** [SAP Help Portal - SAP AI Core](https://help.sap.com/docs/sap-ai-core)

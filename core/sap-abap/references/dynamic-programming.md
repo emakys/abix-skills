@@ -1,5 +1,19 @@
 # ABAP Dynamic Programming - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Field Symbols
+- Data References
+- RTTI (Run-Time Type Information)
+- RTTC (Run-Time Type Creation)
+- Dynamic SQL
+- Dynamic Method Calls
+- Dynamic Function Calls
+- Generic Types Reference
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/06_Dynamic_Programming.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/06_Dynamic_Programming.md)
 
 ---

@@ -1,5 +1,26 @@
 # RAP and EML - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Core Definitions
+- Implementation Types
+- RAP Behavior Definition (BDEF)
+- ABAP Behavior Pools (ABP)
+- BDEF Derived Types
+- EML CREATE Operations
+- EML UPDATE Operations
+- EML DELETE Operations
+- EML READ Operations
+- Deep Create (Parent + Child)
+- Action Execution
+- COMMIT and ROLLBACK
+- IN LOCAL MODE
+- Constants Reference
+- RAP Response Parameters
+- Testing RAP with ABAP Unit
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/08_EML_ABAP_for_RAP.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/08_EML_ABAP_for_RAP.md)
 
 ---

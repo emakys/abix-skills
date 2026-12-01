@@ -1,5 +1,26 @@
 # ABAP CDS Annotations Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Annotation Syntax
+- 1. AbapCatalog Annotations
+- 2. AccessControl Annotations
+- 3. EndUserText Annotations
+- 4. Metadata Annotations
+- 5. Semantics Annotations
+- 6. UI Annotations
+- 7. Consumption Annotations
+- 8. ObjectModel Annotations
+- 9. Analytics Annotations
+- 10. Search Annotations
+- 11. Environment Annotations
+- Finding Annotations in Eclipse/ADT
+- System Tables
+- Best Practices
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for ABAP CDS annotations organized by category.
 
 **Source**: [https://help.sap.com/doc/abapdocu_cp_index_htm/CLOUD/en-US/abencds_annotations.html](https://help.sap.com/doc/abapdocu_cp_index_htm/CLOUD/en-US/abencds_annotations.html)

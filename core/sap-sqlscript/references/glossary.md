@@ -1,5 +1,30 @@
 # SQLScript Glossary
 
+<!-- abix:toc -->
+## Contents
+
+- A
+- B
+- C
+- D
+- E
+- F
+- H
+- I
+- L
+- N
+- O
+- P
+- R
+- S
+- T
+- U
+- V
+- W
+- Common Abbreviations
+- Related Terms
+<!-- /abix:toc -->
+
 Comprehensive glossary of SQLScript and SAP HANA database terminology.
 
 ---

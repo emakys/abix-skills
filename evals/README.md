@@ -20,6 +20,7 @@ ABIX que toque la selección o inyección de skills (`src/services/skillSelectio
 | `apply-descriptions.mjs` | Fuente de las descripciones en español de las 53 skills (marca `# ABIX:`). Re-aplicarlo después de sincronizar con secondsky. |
 | `apply-licenses.mjs` | `LICENSE` de las 36 skills de terceros (GPL-3.0 de secondsky, MIT de likweitan) y aviso de modificación GPL en el frontmatter. Ver `LICENSES.md`. **Re-aplicarlo después de cada sync.** |
 | `fix-dead-skill-links.mjs` | Quita menciones a skills que ABIX no distribuye (`sap-dependency-security`…) y al script `validate:mcp-security` del repo de origen. `--check` solo informa. **Re-aplicarlo después de cada sync.** |
+| `add-reference-tocs.mjs` | Índice (`## Contents`, entre marcas `abix:toc`) en las references de más de 100 líneas que no tienen uno. Uso: `node evals/add-reference-tocs.mjs core`. **Re-aplicarlo después de cada sync.** |
 | `add-cases-batch2.mjs` | Cómo se agregó el lote 2 de casos (idempotente). |
 | `audit-sql-columns.mjs` | Verifica las consultas SQL de una skill contra el diccionario real (DD02L/DD03L): tablas y campos inexistentes, y alias con punto (`A.CAMPO`; el SQL libre de ADT exige `A~CAMPO`). |
 | `fix-ession-corruption.mjs` | Detecta y propone la reconstrucción de nombres de campo corrompidos con "ESSION" (defecto del texto original de may-2026). **Solo propone**: la revisión manual mostró ~25% de propuestas erróneas aun con un único candidato. |

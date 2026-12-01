@@ -1,5 +1,14 @@
 # CDS Schema & Query Notations Reference
 
+<!-- abix:toc -->
+## Contents
+
+- CSN - Core Schema Notation
+- CQN - Core Query Notation
+- CXN - Core Expression Notation
+- Common CDS Built-in Functions
+<!-- /abix:toc -->
+
 > Source: [https://cap.cloud.sap/docs/cds/csn,](https://cap.cloud.sap/docs/cds/csn,) [https://cap.cloud.sap/docs/cds/cqn,](https://cap.cloud.sap/docs/cds/cqn,) [https://cap.cloud.sap/docs/cds/cxn](https://cap.cloud.sap/docs/cds/cxn)
 
 ## CSN - Core Schema Notation

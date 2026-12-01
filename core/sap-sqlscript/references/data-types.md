@@ -1,5 +1,18 @@
 # SQLScript Data Types Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Numeric Types
+- Character Types
+- Date/Time Types
+- Binary Types
+- Type Conversion
+- NULL Handling
+- Special Considerations
+- Best Practices
+<!-- /abix:toc -->
+
 ## Numeric Types
 
 | Type | Description | Range |

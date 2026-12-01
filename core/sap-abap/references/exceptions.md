@@ -1,5 +1,24 @@
 # ABAP Exception Handling - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Exception Class Hierarchy
+- Exception Class Components
+- TRY-CATCH Structure
+- Raising Exceptions
+- CLEANUP Block
+- RETRY Statement
+- Resumable Exceptions
+- Exception Chaining (PREVIOUS)
+- Using Messages as Exception Texts
+- Runtime Errors
+- Assertions
+- Common Exception Classes
+- RAP Messages (%msg)
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/27_Exceptions.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/27_Exceptions.md)
 
 ---

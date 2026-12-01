@@ -1,5 +1,14 @@
 # ABAP SQL Hierarchies - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- CTE Hierarchies
+- HIERARCHY Generator
+- Hierarchy Navigators
+- Implicit Hierarchy Columns
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/10_ABAP_SQL_Hierarchies.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/10_ABAP_SQL_Hierarchies.md)
 
 > **Version Note**: SQL hierarchies require CTEs (`WITH`) which are available from **7.51+**.

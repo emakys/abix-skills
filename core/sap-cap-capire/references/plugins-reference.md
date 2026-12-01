@@ -1,5 +1,31 @@
 # CAP Plugins Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- All Available Plugins (15)
+- 1. OData V2 Adapter
+- 2. WebSocket
+- 3. UI5 Dev Server
+- 4. GraphQL Adapter
+- 5. Attachments
+- 6. SAP Document Management (SDM)
+- 7. Audit Logging
+- 8. Change Tracking
+- 9. Notifications
+- 10. Telemetry
+- 11. ORD (Open Resource Discovery)
+- 12. CAP Operator for Kubernetes
+- 13. SAP Cloud Application Event Hub
+- 14. SAP Integration Suite, Advanced Event Mesh
+- 15. ABAP RFC
+- Database Plugins
+- Creating Custom Plugins
+- Plugin Configuration Patterns
+- Community Resources
+- Support
+<!-- /abix:toc -->
+
 > Source: [https://cap.cloud.sap/docs/plugins/](https://cap.cloud.sap/docs/plugins/)
 
 ## All Available Plugins (15)

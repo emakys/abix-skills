@@ -1,5 +1,23 @@
 # Generative AI Hub Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Global Scenarios
+- Model Providers
+- API: List Available Models
+- Deploying a Model
+- Using the Harmonized API
+- Orchestration Deployment
+- Model Version Management
+- SAP AI Launchpad UI
+- Model Library
+- Rate Limits and Quotas
+- Best Practices
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for SAP AI Core Generative AI Hub.
 
 **Documentation Source:** [SAP Help Portal - SAP AI Core](https://help.sap.com/docs/sap-ai-core)

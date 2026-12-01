@@ -1,5 +1,25 @@
 # HANA ML Visualizers Reference
 
+<!-- abix:toc -->
+## Contents
+
+- EDA (Exploratory Data Analysis)
+- Metrics Visualization
+- Model Debriefing
+- SHAP Visualization
+- Dataset Reports
+- Unified Reports
+- Time Series Reports
+- Pipeline Visualization
+- Word Cloud
+- AutoML Progress Monitoring
+- AutoML Reports
+- M4 Sampling (Time Series Visualization)
+- Forecast Visualization
+- Common Patterns
+- Dependencies
+<!-- /abix:toc -->
+
 **Module**: `hana_ml.visualizers`
 **Documentation**: [https://help.sap.com/doc/1d0ebfe5e8dd44d09606814d83308d4b/2.0.07/en-US/hana_ml.visualizers.html](https://help.sap.com/doc/1d0ebfe5e8dd44d09606814d83308d4b/2.0.07/en-US/hana_ml.visualizers.html)
 

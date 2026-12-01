@@ -1,5 +1,22 @@
 # Released ABAP Classes - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Execution & Output
+- UUID Management
+- Numeric Operations
+- String Processing
+- Date & Time
+- Data Encoding
+- Regular Expressions
+- RAP Classes
+- Type Services (RTTI)
+- Dynamic Programming
+- Calendar Functions
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/22_Released_ABAP_Classes.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/22_Released_ABAP_Classes.md)
 
 > **Version Note**: Released ABAP classes are primarily for **ABAP Cloud** development.

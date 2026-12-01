@@ -1,5 +1,16 @@
 # Authorization Checks - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- AUTHORITY-CHECK Statement
+- Standard Activity Codes (ACTVT)
+- CDS Access Control
+- RAP Authorization Control
+- Important Notes
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/25_Authorization_Checks.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/25_Authorization_Checks.md)
 
 ---

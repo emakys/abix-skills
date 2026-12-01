@@ -1,5 +1,20 @@
 # Generative AI in ABAP - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Basic Usage
+- Parameter Configuration
+- Message-Based Prompting
+- Prompt Templates
+- Result Analytics
+- Exception Handling
+- Complete Example
+- Key Classes
+- Documentation Links
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/30_Generative_AI.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/30_Generative_AI.md)
 
 > **Version Note**: The ABAP AI SDK requires **ABAP Cloud** (SAP BTP ABAP Environment or

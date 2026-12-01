@@ -1,5 +1,21 @@
 # SAP Fiori Integration Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Project Structure
+- Enabling Drafts
+- UI Annotations
+- Value Helps
+- Field Control
+- Criticality (Colors)
+- Actions
+- Common Annotations
+- Fiori Elements Manifest
+- Fiori Preview
+- Separation of Concerns
+<!-- /abix:toc -->
+
 **Source**: [https://cap.cloud.sap/docs/advanced/fiori](https://cap.cloud.sap/docs/advanced/fiori)
 
 ## Project Structure

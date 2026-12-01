@@ -1,5 +1,28 @@
 # SAP AI Core API Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Authentication
+- Base URLs
+- API Versioning
+- Scenarios
+- Models
+- Configurations
+- Deployments
+- Executions
+- Artifacts
+- Resource Groups
+- Secrets
+- Meta API
+- Orchestration API
+- Grounding API
+- Error Responses
+- Bulk Operations
+- Schedules
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete API reference for SAP AI Core.
 
 **Documentation Source:** [https://github.com/SAP-docs/sap-artificial-intelligence/tree/main/docs/sap-ai-core](https://github.com/SAP-docs/sap-artificial-intelligence/tree/main/docs/sap-ai-core)

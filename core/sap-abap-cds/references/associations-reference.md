@@ -1,5 +1,25 @@
 # ABAP CDS Associations Reference
 
+<!-- abix:toc -->
+## Contents
+
+- What Are Associations?
+- Association Syntax
+- Cardinality
+- Join Condition
+- Exposing Associations
+- Using Associations
+- Association vs Join Comparison
+- Default Association
+- Propagated Associations
+- Composition Associations
+- Accessing Associations in ABAP
+- Performance Optimization
+- Common Patterns
+- Restrictions
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for defining and using associations in ABAP CDS views.
 
 **Source**: [https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-us/abencds_f1_association.htm](https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-us/abencds_f1_association.htm)

@@ -1,5 +1,13 @@
 # Localization and Temporal Data Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Internationalization (i18n)
+- Localized Data
+- Temporal Data
+<!-- /abix:toc -->
+
 **Source**: [https://cap.cloud.sap/docs/guides/](https://cap.cloud.sap/docs/guides/)
 
 ## Internationalization (i18n)

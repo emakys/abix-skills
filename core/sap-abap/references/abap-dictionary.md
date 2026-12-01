@@ -1,5 +1,19 @@
 # ABAP Dictionary - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Data Elements
+- Domains
+- Structures
+- Table Types
+- Database Tables
+- CDS Simple Types
+- CDS Enumerated Types
+- Predefined Types
+- Released APIs Query
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/26_ABAP_Dictionary.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/26_ABAP_Dictionary.md)
 
 ---

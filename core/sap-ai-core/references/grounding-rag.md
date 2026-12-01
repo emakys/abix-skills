@@ -1,5 +1,23 @@
 # Grounding and RAG Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Architecture
+- Supported Data Sources
+- Document Specifications
+- Data Management APIs
+- Implementation Options
+- Creating Secrets
+- Using Grounding in Orchestration
+- Search Configuration Options
+- Managing Pipelines
+- Best Practices
+- Troubleshooting
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for SAP AI Core grounding capabilities (Retrieval-Augmented Generation).
 
 **Documentation Source:** [https://github.com/SAP-docs/sap-artificial-intelligence/tree/main/docs/sap-ai-core](https://github.com/SAP-docs/sap-artificial-intelligence/tree/main/docs/sap-ai-core)

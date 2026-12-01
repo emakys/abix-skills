@@ -1,5 +1,26 @@
 # Program Flow Logic - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- IF Statements
+- Comparison Operators
+- Predicate Expressions
+- Boolean Functions
+- COND Operator
+- CASE Statement
+- CASE TYPE OF
+- SWITCH Operator
+- DO Loop
+- WHILE Loop
+- Loop Control Statements
+- Function Modules
+- RETURN Statement
+- WAIT Statement
+- ASSERT Statement
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/13_Program_Flow_Logic.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/13_Program_Flow_Logic.md)
 
 > **Version Note**: `IS INSTANCE OF` and `CASE TYPE OF` require **7.50+**.

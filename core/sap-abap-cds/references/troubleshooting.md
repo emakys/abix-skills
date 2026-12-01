@@ -1,5 +1,23 @@
 # ABAP CDS Troubleshooting Guide
 
+<!-- abix:toc -->
+## Contents
+
+- Error: SD_CDS_ENTITY105 - Missing Reference Information
+- Warning: Cardinality Mismatch
+- Error: View Activation Failed
+- Error: Association Target Not Found
+- Error: Annotation Syntax Error
+- Error: DCL Compilation Failed
+- Warning: No Access Control
+- Performance Issues
+- Runtime Errors
+- Debugging Tips
+- Useful Transactions
+- Common Mistakes Checklist
+- Documentation Links
+<!-- /abix:toc -->
+
 Common errors, warnings, and solutions for ABAP CDS development.
 
 ---

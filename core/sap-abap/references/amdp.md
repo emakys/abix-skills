@@ -1,5 +1,19 @@
 # ABAP Managed Database Procedures (AMDP) - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- AMDP Class Structure
+- AMDP Procedures
+- AMDP Table Functions
+- AMDP Scalar Functions
+- ABAP Cloud Requirements
+- Calling AMDP Scalar Functions
+- Complete Example
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/12_AMDP.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/12_AMDP.md)
 
 ---

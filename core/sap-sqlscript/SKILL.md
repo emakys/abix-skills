@@ -30,6 +30,29 @@ Use this skill when writing SQLScript procedures, anonymous blocks, table/scalar
 
 For browser-based Datasphere or HANA Cloud SQL editor triage, the user signs in manually in the browser (no shared browser-automation skill is bundled). Load local `references/edge-cdp-control.md` for SQLScript-specific boundaries. Use CDP only for local UI inspection, console diagnostics, deployment messages, and approved screenshots; default database validation still belongs in SQL/HANA tooling.
 
+<!-- ABIX: sección propia de ABIX sobre una skill sincronizada desde secondsky. Re-aplicar tras cada sync. -->
+## ABIX — Antes de escribir SQLScript o AMDP: el sistema
+
+```
+Antes de crear o corregir SQLScript/AMDP:
+- [ ] 0. Producto y base de datos: S/4HANA (siempre HANA) o ECC (HANA o no) → ¿se puede usar AMDP?
+- [ ] 1. Release: SAP_BASIS (bloque <sistema_sap> o CVERS) → qué AMDP admite
+- [ ] 2. Tablas y campos del USING verificados en SAP (DD03L), no supuestos
+```
+
+- **S/4HANA:** la base de datos siempre es HANA; AMDP disponible.
+- **ECC:** AMDP y SQLScript **solo** funcionan si la base de datos es HANA (Suite on HANA). Un ECC sobre
+  Oracle, DB2, SQL Server o MaxDB no los admite: ahí la lógica va en ABAP SQL. La base de datos no se
+  puede leer con `GetSqlQuery` (corre ABAP SQL, no SQL nativo): mírala en el bloque `<sistema_sap>`
+  (versión HANA) y, si no está, **pregúntale al usuario** (SAP GUI → Sistema → Status → Base de datos)
+  antes de proponer AMDP.
+- **Release:** `SELECT COMPONENT, RELEASE, EXTRELEASE FROM CVERS WHERE COMPONENT = 'SAP_BASIS'` (tool
+  `GetSqlQuery`: Claude Code `mcp__sap-adt__GetSqlQuery`, Codex `mcp__sap_adt__GetSqlQuery`). AMDP
+  requiere 7.40 SP05 o mayor; las funciones AMDP para CDS table functions, 7.50 o mayor.
+- **Versión de HANA:** varias funciones de SQLScript de esta skill son de HANA 2.0. En un ECC sobre HANA
+  1.0, o si no sabes la versión, usa la sintaxis más conservadora y dilo.
+<!-- /ABIX -->
+
 ## Overview
 
 SQLScript is SAP HANA's procedural extension to SQL, enabling complex data-intensive logic execution directly within the database layer. It follows the **code-to-data paradigm**, pushing computation to where data resides rather than moving data to the application layer.

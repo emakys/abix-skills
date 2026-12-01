@@ -1,5 +1,16 @@
 # OO Design Patterns - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Factory Method Pattern
+- Singleton Pattern
+- Strategy Pattern
+- Template Method Pattern
+- Pattern Comparison
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/34_OO_Design_Patterns.md)
 
 ---

@@ -1,5 +1,23 @@
 # CDS View Entities - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Basic Syntax
+- Field Selection
+- Expressions
+- Built-in Functions
+- Aggregate Functions
+- Joins
+- Associations
+- Annotations
+- Input Parameters
+- Composition and Hierarchy
+- Extension Views
+- ABAP Consumption
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/15_CDS_View_Entities.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/15_CDS_View_Entities.md)
 
 ---

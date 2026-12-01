@@ -1,5 +1,21 @@
 # CAP MCP Server Integration Guide
 
+<!-- abix:toc -->
+## Contents
+
+- Operation Safety
+- Overview
+- Installation
+- Available MCP Tools
+- Integration with Claude Code
+- Rules for LLM Usage
+- Troubleshooting
+- Performance
+- Advanced Usage
+- Security
+- References
+<!-- /abix:toc -->
+
 ## Operation Safety
 
 - **Classification**: `local-only`

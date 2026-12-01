@@ -1,5 +1,25 @@
 # ABAP CDS Expressions Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Projection List Elements
+- Field References
+- Literals
+- Session Variables
+- Comparison Operators
+- Arithmetic Operations
+- CASE Expressions
+- Logical Operators
+- Aggregate Expressions
+- Path Expressions
+- Conditional Navigation
+- NULL Handling
+- Type Conversion
+- Best Practices
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for expressions, operators, and conditional logic in ABAP CDS views.
 
 **Source**: [https://discoveringabap.com/2021/10/13/exploring-abap-on-hana-7-expressions-operations-in-cds-views/](https://discoveringabap.com/2021/10/13/exploring-abap-on-hana-7-expressions-operations-in-cds-views/)

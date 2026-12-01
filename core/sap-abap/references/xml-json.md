@@ -1,5 +1,19 @@
 # XML and JSON Processing - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- XML Processing Libraries
+- CALL TRANSFORMATION
+- JSON Processing
+- XCO Library for JSON
+- /ui2/cl_json Class
+- String/XString Conversion
+- Compression
+- Object Serialization
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/21_XML_JSON.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/21_XML_JSON.md)
 
 ---

@@ -1,5 +1,25 @@
 # ABAP Object Orientation - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Class Definition
+- Visibility Modifiers
+- CREATE Additions
+- Class Types
+- Object Instantiation
+- Method Signatures
+- Method Calls
+- Inheritance
+- Interfaces
+- Polymorphism
+- Type Checking and Casting
+- Events
+- Friendship
+- Class-Based Exception Handling
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/04_ABAP_Object_Orientation.md)
 
 > **Version Note**: `IS INSTANCE OF` and `CASE TYPE OF` require **7.50+**. On 7.40, use

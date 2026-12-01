@@ -1,5 +1,26 @@
 # CAP MCP Server: Local Use Cases and Illustrative Impact
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Operation Safety
+- Use Case 1: CDS Entity Discovery (Model Exploration)
+- Use Case 2: Service Endpoint Discovery
+- Use Case 3: Documentation Lookup for Custom Handlers
+- Use Case 4: Association Validation
+- Use Case 5: OData Operation Implementation
+- Use Case 6: Deployment Troubleshooting
+- Use Case 7: Query Optimization (Performance Debugging)
+- Use Case 8: Multitenancy Configuration
+- Total Annual ROI Calculation
+- Additional Benefits Beyond Time Savings
+- Cost-Benefit Analysis
+- Comparison: With vs Without MCP
+- Getting Started
+- References
+<!-- /abix:toc -->
+
 ## Overview
 
 The CAP MCP server transforms AI-assisted CAP development by providing instant access to your compiled model and official documentation. Instead of manually searching files or navigating documentation, agents can semantically query your exact project structure and find relevant guidance in milliseconds.

@@ -1,5 +1,18 @@
 # Internal Table Grouping - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Basic Grouping
+- Multiple Column Grouping
+- Explicit Group Key Binding
+- Group Metadata
+- WITHOUT MEMBERS
+- Binding Types Comparison
+- Advanced Patterns
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/11_Internal_Tables_Grouping.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/11_Internal_Tables_Grouping.md)
 
 ---

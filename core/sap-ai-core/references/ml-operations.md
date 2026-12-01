@@ -1,5 +1,23 @@
 # ML Operations Reference
 
+<!-- abix:toc -->
+## Contents
+
+- Overview
+- Workflow Engine
+- Prerequisites
+- Workflow Template
+- Artifacts
+- Configurations
+- Executions
+- Metrics
+- Training Schedules
+- SAP AI Launchpad
+- Best Practices
+- Troubleshooting
+- Documentation Links
+<!-- /abix:toc -->
+
 Complete reference for SAP AI Core ML training and operations.
 
 **Documentation Source:** [https://github.com/SAP-docs/sap-artificial-intelligence/tree/main/docs/sap-ai-core](https://github.com/SAP-docs/sap-artificial-intelligence/tree/main/docs/sap-ai-core)

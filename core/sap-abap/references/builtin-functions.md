@@ -1,5 +1,17 @@
 # ABAP Built-in Functions - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- String Functions
+- Numeric Functions
+- Table Functions
+- Logical Functions
+- Timestamp Functions
+- ABAP SQL Functions
+- Best Practices
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/24_Builtin_Functions.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/24_Builtin_Functions.md)
 
 > **Version Note**: `utclong` functions (`utclong_current`, `utclong_add`, `utclong_diff`)

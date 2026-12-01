@@ -1,5 +1,20 @@
 # CAP Tools Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- CDS Editors & IDEs
+- CDS Command Line Interface
+- CDS Lint
+- CDS Typer
+- CDS Source Formatter
+- CAP Console
+- CAP Notebooks
+- Compilation API (Node.js)
+- Reflection API (Node.js)
+- Server Bootstrap (Node.js)
+<!-- /abix:toc -->
+
 > Source: [https://cap.cloud.sap/docs/tools/](https://cap.cloud.sap/docs/tools/)
 
 ## CDS Editors & IDEs

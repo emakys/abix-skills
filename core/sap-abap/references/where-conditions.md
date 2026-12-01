@@ -1,5 +1,17 @@
 # WHERE Conditions - Complete Reference
 
+<!-- abix:toc -->
+## Contents
+
+- ABAP SQL WHERE Conditions
+- Internal Table WHERE Conditions
+- DELETE with WHERE
+- READ TABLE with WHERE
+- FILTER Operator
+- Table Comprehensions (VALUE...FOR)
+- REDUCE with WHERE
+<!-- /abix:toc -->
+
 **Source**: [https://github.com/SAP-samples/abap-cheat-sheets/blob/main/31_WHERE_Conditions.md](https://github.com/SAP-samples/abap-cheat-sheets/blob/main/31_WHERE_Conditions.md)
 
 > **Version Note**: `SELECT FROM @itab` (internal table as data source) requires **7.52+**.
