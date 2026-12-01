@@ -66,7 +66,9 @@ en ECC (SAP_BASIS 7.50) ADT une las líneas sin espacio y agrega su propio `INTO
 línea, así que una consulta más larga falla con errores engañosos ("Field ROWS is unknown"); en S/4HANA
 el mismo formato funciona. Alias `A~CAMPO` (no `A.CAMPO`) y espacios dentro de las listas `IN ( … )`.
 **Si no entra en 200 caracteres** (por ejemplo, una lista larga en `IN ( … )`), parte la consulta en
-varias de ≤200, cada una en su propio bloque; nunca entregues una línea más larga.
+varias de ≤200, cada una en su propio bloque; nunca entregues una línea más larga. Cuenta los
+caracteres antes de entregar: pide solo las columnas necesarias, y con una lista de nombres largos
+(`I_…` de 20-30 caracteres) entran unos 3 o 4 por consulta.
 <!-- /ABIX -->
 
 ## Version Compatibility

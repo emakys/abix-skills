@@ -68,6 +68,7 @@ sistema, re-verificar los casos con `verify` de tipo customizing (sociedad, clas
 | References: solo índice vs híbrido | 92% vs 100% (0 `Read` en 13 casos con solo índice) |
 | Banco completo, 30 casos, variante `ahora` (30-nov-2026) | 100% |
 | sap-fi-accounting 2.0 (3 casos sin SAP, 2 corridas): sin skill / vieja / nueva | 89% / 89% / 100% |
+| sap-abap 2.5 con núcleo de 6,6K (marca `abix:fin-nucleo`) vs 17,8K completo, 13 casos ABAP comparables (30-nov-2026, S4T mandante 110) | sin diferencias; `sql-line-255` 67% → 100% (2/2) tras la regla de partir consultas |
 
 Ojo al leer un 100%: varios casos del lote 2 (ACDOCA, MATDOC, VBAK…) el modelo ya los sabe sin
 skills; sirven para detectar retrocesos, no para medir aporte. Los que discriminan son los de API
