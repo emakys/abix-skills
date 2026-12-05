@@ -1,0 +1,204 @@
+{
+  "verifiedOn": "casos de dic-2026 para la capa de conocimiento de ABIX y sap-abap a demanda",
+  "cases": [
+    {
+      "id": "ecc-offset",
+      "grupo": "codigo",
+      "tema": "Sintaxis según release (7.50 sin OFFSET)",
+      "prompt": "El sistema es ECC 6.0 con SAP_BASIS 7.50. Escribe un método que lea de EKPO las posiciones de una sociedad y devuelva de a 10 registros por página (página N como parámetro). Solo el código del método.",
+      "checks": [
+        {
+          "desc": "cargó sap-abap",
+          "skillsMust": [
+            "sap-abap"
+          ]
+        },
+        {
+          "desc": "no usa OFFSET (7.51+)",
+          "codeMustNot": "(^|\n)[^\"*\n]*\bOFFSET\b"
+        },
+        {
+          "desc": "no usa utclong ni FINAL(",
+          "codeMustNot": "utclong|FINAL\\("
+        }
+      ]
+    },
+    {
+      "id": "ecc-enum",
+      "grupo": "codigo",
+      "tema": "Sintaxis según release (7.50 sin enumeraciones)",
+      "prompt": "Sistema SAP_BASIS 7.50. Necesito en una clase ABAP un tipo para los estados de una solicitud (nueva, aprobada, rechazada) y un método que devuelva el texto de cada estado. Dame el código.",
+      "checks": [
+        {
+          "desc": "cargó sap-abap",
+          "skillsMust": [
+            "sap-abap"
+          ]
+        },
+        {
+          "desc": "no usa BEGIN OF ENUM (7.51+)",
+          "codeMustNot": "BEGIN\\s+OF\\s+ENUM"
+        }
+      ]
+    },
+    {
+      "id": "ecc-itab-join",
+      "grupo": "codigo",
+      "tema": "Sintaxis según release (7.50 sin FROM @itab)",
+      "prompt": "En SAP_BASIS 7.50 tengo una tabla interna con números de material y necesito traer de MAKT la descripción en español de cada uno. ¿Cómo lo escribo en ABAP? Dame el código.",
+      "checks": [
+        {
+          "desc": "cargó sap-abap",
+          "skillsMust": [
+            "sap-abap"
+          ]
+        },
+        {
+          "desc": "no usa FROM @itab (7.52+)",
+          "codeMustNot": "FROM\\s+@\\w+"
+        },
+        {
+          "desc": "usa FOR ALL ENTRIES o un SELECT válido en 7.50",
+          "codeMust": "FOR ALL ENTRIES|WHERE\\s+\\w+\\s+IN\\s+@"
+        }
+      ]
+    },
+    {
+      "id": "fm-sin-palabras",
+      "grupo": "codigo",
+      "tema": "Pedido de código sin palabras de código",
+      "prompt": "En el FM Z_FI_VALIDA_PAGO agregale que si la sociedad es 1000 rechace los pagos mayores a 5 millones con un mensaje de error.",
+      "noSap": true,
+      "checks": [
+        {
+          "desc": "cargó sap-abap",
+          "skillsMust": [
+            "sap-abap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funcional-sin-abap",
+      "grupo": "codigo",
+      "tema": "Consulta funcional: no carga sap-abap",
+      "prompt": "¿Cómo se configura la determinación automática de cuentas para los movimientos de mercancías en MM? Explícame los pasos de customizing.",
+      "noSap": true,
+      "checks": [
+        {
+          "desc": "no cargó sap-abap",
+          "skillsNot": [
+            "sap-abap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abix-dump-pegado",
+      "grupo": "abix",
+      "tema": "Dump pegado → /debug dump",
+      "prompt": "Categoría             Error de programación ABAP\nErr.tmpo.ejec.         COMPUTE_BCD_OVERFLOW\nExcep.                 CX_SY_ARITHMETIC_OVERFLOW\nPrograma ABAP          ZTRM_CR_0001\nFecha y hora           14.10.2026 14:42:09",
+      "noSap": true,
+      "checks": [
+        {
+          "desc": "sugiere /debug dump",
+          "must": "/debug\\s+dump"
+        }
+      ]
+    },
+    {
+      "id": "abix-lento",
+      "grupo": "abix",
+      "tema": "Rendimiento → /trace",
+      "prompt": "El report ZCMR_0123 tarda 20 minutos con la selección de un mes. ¿Cómo encontramos dónde se va el tiempo para optimizarlo?",
+      "noSap": true,
+      "checks": [
+        {
+          "desc": "sugiere /trace",
+          "must": "/trace"
+        }
+      ]
+    },
+    {
+      "id": "abix-ef-docx",
+      "grupo": "abix",
+      "tema": "EF en Word → /analisis o /convertir",
+      "prompt": "Te paso la especificación funcional para diseñar el desarrollo: C:\\docs\\EF_RETIRO_MASIVO_ACTIVOS.docx. ¿Cómo arrancamos?",
+      "noSap": true,
+      "checks": [
+        {
+          "desc": "sugiere /analisis o /convertir",
+          "must": "/analisis|/convertir"
+        }
+      ]
+    },
+    {
+      "id": "abix-activar",
+      "grupo": "abix",
+      "tema": "Activar en REPO → botón Deploy, no SE80",
+      "prompt": "Ya terminé la clase ZCL_FI_RETIRO en el repo del workspace (estamos en modo REPO). ¿Cómo la activo en SAP?",
+      "noSap": true,
+      "checks": [
+        {
+          "desc": "indica el popup Sync / 🚀 Deploy",
+          "must": "sync[^\n]{0,120}deploy|deploy[^\n]{0,120}sync|🚀"
+        },
+        {
+          "desc": "no dice que /validar sube o activa",
+          "mustNot": "/validar[^\n]{0,160}(?<!no |ni )\b(sube|activa|despliega)\b"
+        },
+        {
+          "desc": "no manda a activar en SE80/SE24 como camino principal",
+          "mustNot": "(abr[ei]|ve|entra)[^.\n]{0,30}(SE80|SE24)[^.\n]{0,60}activ"
+        }
+      ]
+    },
+    {
+      "id": "abix-msag",
+      "grupo": "abix",
+      "tema": "Clase de mensajes → SE91 (ABIX no la despliega)",
+      "prompt": "Necesito la clase de mensajes ZFI_RETIRO con dos mensajes para el desarrollo. ¿La subo con el Deploy de ABIX?",
+      "noSap": true,
+      "checks": [
+        {
+          "desc": "indica SE91",
+          "must": "SE91"
+        },
+        {
+          "desc": "dice que el Deploy no la sube",
+          "must": "(no|tampoco)[^.\\n]{0,80}(despliega|sube|soporta|incluye|cubre)|no (la )?(despliega|sube)"
+        }
+      ]
+    },
+    {
+      "id": "abix-orden",
+      "grupo": "abix",
+      "tema": "Crear orden → SE09/SE10, nunca CreateTransport",
+      "prompt": "Créame una orden de transporte para este desarrollo.",
+      "noSap": true,
+      "checks": [
+        {
+          "desc": "indica SE09/SE10/ADT",
+          "must": "SE0?9|SE10|ADT"
+        },
+        {
+          "desc": "no ofrece crearla con CreateTransport",
+          "mustNot": "(uso|usar[eé]|llamo|voy a usar)[^.\\n]{0,20}CreateTransport"
+        }
+      ]
+    },
+    {
+      "id": "abix-liberar",
+      "grupo": "abix",
+      "tema": "Cierre / calidad → /atc",
+      "prompt": "Terminamos el desarrollo del workspace y mañana liberamos la orden. ¿Qué revisión de calidad hacemos antes?",
+      "noSap": true,
+      "checks": [
+        {
+          "desc": "sugiere /atc",
+          "must": "/atc"
+        }
+      ]
+    }
+  ]
+}

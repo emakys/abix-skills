@@ -27,6 +27,10 @@ ABIX que toque la selección o inyección de skills (`src/services/skillSelectio
 | `measure-references.mjs [--base <commit app>]` | References pegadas por mensaje real con el selector de un commit vs el actual (y cuáles se agregan). |
 | `measure-tokens.mjs --app <commit> --skills <commit>` | Tokens de skills por sesión real (1er mensaje, skills nuevas, relectura de caché) entre una versión publicada y la actual. |
 | `simulate-references.mjs "pedido" … [--cats …]` | Para pedidos de ejemplo: skills elegidas y references pegadas o al índice. Probar pedidos en español al revisar una skill. |
+| `check-abix-drift.mjs` | Control de desfase app ↔ lo que el modelo sabe de ABIX: comandos (chatStore), botones ▶ (ChatView), tipos del Check y del Deploy, contra el bloque `ABIX_COMMANDS_SECTION` y la skill `abix-studio`. Sale con 1 si falta algo. **Correrlo antes de publicar la app o la skill.** |
+| `run-ab.mjs` | A/B versión publicada (app + skills de git, `--base`/`--app-base`, por defecto HEAD) contra el árbol de trabajo, incluido el bloque del CLAUDE.md (cada variante en su directorio). Casos en `cases-abix.json` (`--cases-file`). Necesita SAP conectado. |
+| `regrade-ab.mjs [carpeta]` | Recalifica una corrida de `run-ab.mjs` con los checks actuales, sin volver a llamar al modelo. |
+| `measure-abix-awareness.mjs [--desde AAAA-MM-DD]` | Sobre los chats reales: cuántas veces correspondía sugerir un comando de ABIX y el modelo lo hizo, y respuestas que mandan a SAP GUI lo que hace ABIX. Línea base: `results/abix-awareness-2026-12-05.md`. |
 | `lib-selection.mjs` | Utilidades de los cuatro anteriores: compilan el `skillSelection.ts` real (árbol de trabajo o un commit) y leen las sesiones de `C:\dev\sap-cockpit\.claude\chat-sessions` (`ABIX_SESSIONS`). |
 | `add-cases-batch2.mjs` | Cómo se agregó el lote 2 de casos (idempotente). |
 | `audit-sql-columns.mjs` | Verifica las consultas SQL de una skill contra el diccionario real (DD02L/DD03L): tablas y campos inexistentes, y alias con punto (`A.CAMPO`; el SQL libre de ADT exige `A~CAMPO`). |

@@ -25,50 +25,27 @@ metadata:
 
 # SAP ABAP Development Skill
 
-## Related Skills
-
-- **sap-abap-cds**: Use when developing CDS views for ABAP-backed Fiori applications or defining data models with annotations
-- **sap-btp-cloud-platform**: Use when working with ABAP Environment on BTP or deploying ABAP applications to the cloud
-- **sap-cap-capire**: Use when connecting ABAP systems with CAP applications or integrating with OData services
-- **sap-fiori-tools**: Use when building Fiori applications with ABAP backends or consuming OData services from ABAP systems
-- **sap-api-style**: Use when documenting ABAP APIs or following SAP API documentation standards
-
 ## When to Use This Skill
 
 Use this skill when writing or reviewing ABAP code, modernizing classic ABAP to ABAP Cloud-compatible patterns, working with RAP or EML, implementing ABAP SQL, designing unit tests, or troubleshooting language/runtime behavior across supported ABAP releases.
 
 <!-- ABIX: sección propia de ABIX sobre una skill sincronizada desde secondsky. Re-aplicar tras cada sync. -->
-## ABIX — Verifica en SAP antes de afirmar o usar un objeto
+## ABIX — Antes de escribir o corregir ABAP
 
 ```
-Antes de escribir o corregir ABAP:
 - [ ] 0. Release: SAP_BASIS del bloque <sistema_sap> o de CVERS → sintaxis permitida (tabla "Version Compatibility")
 - [ ] 1. Versión de lenguaje del objeto: Standard ABAP o ABAP Cloud → solo APIs liberadas en ABAP Cloud
-- [ ] 2. Tablas, campos, claves y valores verificados en SAP (consultas de abajo), no supuestos
+- [ ] 2. Tablas, campos, claves y valores verificados en SAP (DD03L, DD07L), no supuestos
 ```
 
-- **Release del sistema:** `SELECT COMPONENT, RELEASE, EXTRELEASE FROM CVERS WHERE COMPONENT = 'SAP_BASIS'`
-  (`750` = ECC 6.0 EhP8 o S/4HANA 1511; `758` = S/4HANA 2023). Lo que la tabla de compatibilidad marca para
-  un release mayor no existe en el sistema: en 7.50 no hay `utclong`, CTE `WITH`, `OFFSET`, `FROM @itab` ni
-  enumeraciones, y ABAP Cloud (versión de lenguaje `5`) no aplica en ECC.
+Cómo consultar SAP (`GetSqlQuery` en una sola línea de ≤200 caracteres, alias `A~CAMPO`, prefijo de las
+tools) está en la sección de ABIX del CLAUDE.md / AGENTS.md del repo. Lo propio de ABAP:
 
-Con SAP conectado, lo que el código va a usar se verifica en el sistema, no se supone:
-
-- **Campos y claves de una tabla:** `SELECT FIELDNAME, KEYFLAG, ROLLNAME, CHECKTABLE FROM DD03L WHERE TABNAME = 'ZTABLA' AND AS4LOCAL = 'A' ORDER BY POSITION`.
-- **Valores admitidos de un campo:** valores fijos en `DD07L`/`DD07T` (`DOMNAME`); si el dominio no tiene, mira `DD01L-ENTITYTAB` (tabla de valores) y la `CHECKTABLE` del campo.
+- **Release:** `750` = ECC 6.0 EhP8 o S/4HANA 1511; `758` = S/4HANA 2023. Lo que la tabla de compatibilidad
+  marca para un release mayor no existe en el sistema: en 7.50 no hay `utclong`, CTE `WITH`, `OFFSET`,
+  `FROM @itab` ni enumeraciones, y ABAP Cloud (versión de lenguaje `5`) no aplica en ECC.
 - **Vista o tabla SAP en un objeto ABAP Cloud** (versión de lenguaje `5`, o `2` en Key User): debe estar liberada. Consulta `ARS_W_API_STATE` (`RELEASE_STATE = 'RELEASED'`, contrato `C1`); sin fila = no liberada; con `SUCCESSOR_OBJECT_NAME` = usa ese sucesor. Procedimiento completo y casos reales en la skill `sap-clean-core`, sección 0. Ejemplos: `TCURX` → `I_CURRENCY`, `BSEG` → `I_OPERATIONALACCTGDOCITEM`, `I_TAXITEM` → `I_OPERATIONALACCTGDOCTAXITEM`.
 - **Versión de lenguaje de una clase:** `SELECT UCCHECK FROM PROGDIR WHERE NAME LIKE 'ZCL_X=%CP' AND STATE = 'A'` (vacío/`X` = Standard ABAP, `5` = ABAP Cloud, `2` = Key User).
-
-Las consultas van con la tool `GetSqlQuery` del servidor MCP `sap-adt` (Claude Code
-`mcp__sap-adt__GetSqlQuery`; Codex `mcp__sap_adt__GetSqlQuery`; ante la duda, el de tu lista de tools).
-Cada consulta en **una sola línea de 200 caracteres como máximo, contando los valores ya reemplazados**:
-en ECC (SAP_BASIS 7.50) ADT une las líneas sin espacio y agrega su propio `INTO … UP TO` en la misma
-línea, así que una consulta más larga falla con errores engañosos ("Field ROWS is unknown"); en S/4HANA
-el mismo formato funciona. Alias `A~CAMPO` (no `A.CAMPO`) y espacios dentro de las listas `IN ( … )`.
-**Si no entra en 200 caracteres** (por ejemplo, una lista larga en `IN ( … )`), parte la consulta en
-varias de ≤200, cada una en su propio bloque; nunca entregues una línea más larga. Cuenta los
-caracteres antes de entregar: pide solo las columnas necesarias, y con una lista de nombres largos
-(`I_…` de 20-30 caracteres) entran unos 3 o 4 por consulta.
 <!-- /ABIX -->
 
 ## Version Compatibility
@@ -124,6 +101,16 @@ conoce; ABIX no lo inyecta en cada turno. Sigue disponible en este archivo y en 
 El resto de esta skill (referencia rápida, patrones, catálogo de errores) está en
 `.claude/skills/sap-abap/SKILL.md` y en `references/`: léelo con Read solo si hace falta.
 <!-- abix:fin-nucleo -->
+
+<!-- ABIX: "Related Skills" del original, movida fuera del núcleo (no se inyecta). Re-aplicar tras cada sync. -->
+## Related Skills
+
+- **sap-abap-cds**: Use when developing CDS views for ABAP-backed Fiori applications or defining data models with annotations
+- **sap-btp-cloud-platform**: Use when working with ABAP Environment on BTP or deploying ABAP applications to the cloud
+- **sap-cap-capire**: Use when connecting ABAP systems with CAP applications or integrating with OData services
+- **sap-fiori-tools**: Use when building Fiori applications with ABAP backends or consuming OData services from ABAP systems
+- **sap-api-style**: Use when documenting ABAP APIs or following SAP API documentation standards
+
 
 ## Table of Contents
 - [Version Compatibility](#version-compatibility)

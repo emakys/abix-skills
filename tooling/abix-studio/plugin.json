@@ -1,0 +1,20 @@
+{
+  "name": "abix-studio",
+  "version": "1.0.0",
+  "description": "Qué hace ABIX Studio por el modelo y por el usuario: los 11 comandos del chat con requisitos, archivos y botones; lo que ABIX hace solo después de cada turno; los botones (Deploy, descarga, Git, Versiones, Archivos, Tareas); los modos (Chat, Architect, Functional, REPO/SAP, Web) y lo que ABIX NO hace (para indicar SAP GUI sin dudar).",
+  "author": {
+    "name": "ABIX Studio",
+    "email": "soporte@abix.studio"
+  },
+  "license": "Propietaria — ABIX Studio",
+  "keywords": [
+    "abix",
+    "abix studio",
+    "comando de abix",
+    "comandos de abix",
+    "boton deploy",
+    "botón deploy",
+    "popup sync"
+  ],
+  "category": "tooling"
+}

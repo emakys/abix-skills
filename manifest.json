@@ -1,6 +1,6 @@
 {
-  "version": "2.8.0",
-  "updated": "2026-11-30",
+  "version": "2.9.0",
+  "updated": "2026-12-05",
   "repo": "abix-skills",
   "skills": [
     {
@@ -376,6 +376,17 @@
       "plan": "personal",
       "path": "tooling/sap-hana-cli",
       "color": "#fb7185"
+    },
+    {
+      "id": "abix-studio",
+      "name": "abix-studio",
+      "description": "ABIX Studio · Comandos · Botones · Modos · Lo que ABIX no hace",
+      "version": "1.0.0",
+      "category": "tooling",
+      "tier": "essential",
+      "plan": "start",
+      "path": "tooling/abix-studio",
+      "color": "#2B7CD6"
     },
     {
       "id": "sap-mcp-tools",
