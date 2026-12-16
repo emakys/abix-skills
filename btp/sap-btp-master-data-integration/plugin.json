@@ -9,19 +9,9 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "api",
-    "authentication",
-    "btp",
-    "cloud foundry",
-    "cloud platform",
-    "data",
-    "hana",
-    "integration",
-    "kyma",
-    "master",
-    "oauth",
-    "sap",
-    "sap-btp-master-data-integration"
+    "sap-btp-master-data-integration",
+    "master data integration",
+    "mdi"
   ],
   "category": "btp"
 }

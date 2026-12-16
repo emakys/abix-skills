@@ -9,15 +9,10 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "analytics",
-    "btp",
-    "dashboard",
-    "data",
-    "datasphere",
-    "sac",
-    "sap",
     "sap-datasphere",
-    "visualization"
+    "datasphere",
+    "data warehouse cloud",
+    "dwc"
   ],
   "category": "data"
 }

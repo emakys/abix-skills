@@ -9,19 +9,13 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "api",
-    "btp",
-    "cloud foundry",
-    "cloud platform",
-    "deployment",
-    "edge",
-    "integration",
-    "javascript",
-    "kyma",
-    "migration",
-    "sap",
     "sap-btp-integration-suite",
-    "suite"
+    "integration suite",
+    "cloud integration",
+    "iflow",
+    "i-flow",
+    "cpi",
+    "api management"
   ],
   "category": "btp"
 }

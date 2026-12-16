@@ -9,19 +9,10 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "abap",
-    "api",
-    "btp",
-    "cap",
-    "cloud",
-    "cloud foundry",
-    "cloud platform",
-    "deployment",
-    "kyma",
-    "management",
-    "sap",
     "sap-btp-cloud-transport-management",
-    "transport"
+    "cloud transport management",
+    "ctms",
+    "transport management service"
   ],
   "category": "btp"
 }

@@ -9,15 +9,10 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "analytics",
-    "api",
-    "dashboard",
-    "data",
-    "sac",
-    "sap",
     "sap-sac-scripting",
-    "scripting",
-    "visualization"
+    "sac scripting",
+    "analytics designer",
+    "optimized story"
   ],
   "category": "data"
 }

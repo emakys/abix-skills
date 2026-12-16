@@ -9,19 +9,11 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "api",
-    "authentication",
-    "btp",
-    "cloud foundry",
-    "cloud platform",
-    "edge",
-    "kyma",
-    "manager",
-    "oauth",
-    "rest",
-    "sap",
     "sap-btp-service-manager",
-    "service"
+    "btp service manager",
+    "service manager",
+    "smctl",
+    "service broker"
   ],
   "category": "btp"
 }

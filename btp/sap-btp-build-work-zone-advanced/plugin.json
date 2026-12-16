@@ -9,19 +9,10 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "advanced",
-    "api",
-    "btp",
-    "build",
-    "cloud foundry",
-    "cloud platform",
-    "deployment",
-    "kyma",
-    "odata",
-    "sap",
     "sap-btp-build-work-zone-advanced",
-    "work",
-    "zone"
+    "work zone",
+    "build work zone",
+    "sap build work zone"
   ],
   "category": "btp"
 }

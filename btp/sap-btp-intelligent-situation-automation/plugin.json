@@ -9,16 +9,9 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "automation",
-    "btp",
-    "cloud foundry",
-    "cloud platform",
-    "hana",
-    "intelligent",
-    "kyma",
-    "sap",
     "sap-btp-intelligent-situation-automation",
-    "situation"
+    "intelligent situation automation",
+    "situation handling"
   ],
   "category": "btp"
 }

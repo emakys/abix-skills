@@ -9,15 +9,9 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "btp",
+    "sap-btp-cias",
     "cias",
-    "cloud foundry",
-    "cloud platform",
-    "hana",
-    "kyma",
-    "oauth",
-    "sap",
-    "sap-btp-cias"
+    "cloud integration automation"
   ],
   "category": "btp"
 }

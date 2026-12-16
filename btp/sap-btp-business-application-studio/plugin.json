@@ -9,24 +9,10 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "abap",
-    "application",
-    "btp",
-    "business",
-    "cap",
-    "cloud foundry",
-    "cloud platform",
-    "fiori",
-    "hana",
-    "java",
-    "kyma",
-    "node.js",
-    "oauth",
-    "odata",
-    "python",
-    "sap",
     "sap-btp-business-application-studio",
-    "studio"
+    "business application studio",
+    "sap bas",
+    "dev space"
   ],
   "category": "btp"
 }

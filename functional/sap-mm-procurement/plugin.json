@@ -50,7 +50,6 @@
     "purchasing organization",
     "grupo compra",
     "purchasing group",
-    "centro",
     "plant",
     "almacen",
     "storage location",
@@ -80,8 +79,7 @@
     "OMR6",
     "OMJJ",
     "OMGQ",
-    "playbooks",
-    "Fase 1"
+    "playbooks"
   ],
   "author": {
     "name": "ABIX Studio",

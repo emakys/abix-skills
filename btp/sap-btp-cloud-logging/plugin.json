@@ -9,18 +9,9 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "api",
-    "authentication",
-    "btp",
-    "cloud",
-    "cloud foundry",
-    "cloud platform",
-    "json",
-    "kyma",
-    "logging",
-    "saml",
-    "sap",
-    "sap-btp-cloud-logging"
+    "sap-btp-cloud-logging",
+    "cloud logging",
+    "sap cloud logging"
   ],
   "category": "btp"
 }

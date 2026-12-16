@@ -9,19 +9,9 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "abap",
-    "cloud",
-    "data",
-    "database",
-    "hana",
-    "hdi",
-    "intelligence",
-    "node.js",
-    "python",
-    "sap",
     "sap-hana-cloud-data-intelligence",
-    "sql",
-    "sqlscript"
+    "data intelligence",
+    "sap data intelligence"
   ],
   "category": "data"
 }

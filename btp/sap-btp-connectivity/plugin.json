@@ -9,15 +9,12 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "btp",
-    "cloud foundry",
-    "cloud platform",
-    "connectivity",
-    "http",
-    "kyma",
-    "oauth",
-    "sap",
-    "sap-btp-connectivity"
+    "sap-btp-connectivity",
+    "cloud connector",
+    "connectivity service",
+    "destination service",
+    "btp destination",
+    "principal propagation"
   ],
   "category": "btp"
 }

@@ -9,17 +9,15 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "abap",
-    "authentication",
-    "best",
-    "btp",
+    "sap-btp-best-practices",
+    "btp best practices",
+    "buenas prácticas btp",
     "cloud foundry",
-    "cloud platform",
     "kyma",
-    "practices",
-    "production",
-    "sap",
-    "sap-btp-best-practices"
+    "subaccount",
+    "subcuenta",
+    "global account",
+    "btp account model"
   ],
   "category": "btp"
 }

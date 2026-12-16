@@ -9,15 +9,11 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "cloud",
-    "database",
-    "hana",
-    "hdi",
-    "python",
-    "sap",
     "sap-hana-ml",
-    "sql",
-    "sqlscript"
+    "hana-ml",
+    "hana ml",
+    "predictive analysis library",
+    "automated predictive library"
   ],
   "category": "core"
 }

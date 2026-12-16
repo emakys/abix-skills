@@ -9,17 +9,10 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "analytics",
-    "custom",
-    "dashboard",
-    "data",
-    "javascript",
-    "json",
-    "sac",
-    "sap",
     "sap-sac-custom-widget",
-    "visualization",
-    "widget"
+    "custom widget",
+    "sac widget",
+    "widget sac"
   ],
   "category": "data"
 }

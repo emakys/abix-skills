@@ -9,17 +9,11 @@
   "license": "GPL-3.0",
   "repository": "https://github.com/secondsky/sap-skills",
   "keywords": [
-    "analytics",
-    "api",
-    "dashboard",
-    "data",
-    "hana",
-    "javascript",
-    "planning",
-    "sac",
-    "sap",
     "sap-sac-planning",
-    "visualization"
+    "sac",
+    "sac planning",
+    "analytics cloud planning",
+    "planificación sac"
   ],
   "category": "data"
 }
