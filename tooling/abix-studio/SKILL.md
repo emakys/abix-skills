@@ -2,14 +2,15 @@
 name: abix-studio
 # ABIX: descripción propia (español, frases de activación). Conservar al sincronizar con secondsky.
 description: >-
-  Qué hace ABIX Studio por el modelo y por el usuario: los 11 comandos del chat (/analisis,
-  /convertir, /pipeline, /validar, /atc, /trace, /debug, /etecnica, /documentar, /adobeform, /brf)
-  con requisitos, archivos y botones; lo que ABIX hace solo después de cada turno (Check de
-  sintaxis, auto-corrección, auto-push en modo SAP); los botones (popup Sync con Deploy y descarga,
-  Git, Versiones, Archivos, Tareas); los modos (Chat, Architect, Functional, REPO/SAP, Web) y lo que
-  ABIX NO hace (para indicar SAP GUI sin dudar). Se usa cuando el usuario pregunta cómo hacer algo
-  en ABIX, antes de sugerir un comando o un botón, o antes de pedirle al usuario un paso manual en
-  SAP GUI. No es para escribir ABAP (sap-abap) ni para las tools MCP (sap-mcp-tools).
+  Qué hace ABIX Studio por el modelo y por el usuario: los 12 comandos del chat (/analisis,
+  /convertir, /pipeline, /validar, /atc, /trace, /debug, /etecnica, /documentar, /adobeform, /brf,
+  /drc) con requisitos, archivos y botones; lo que ABIX hace solo después de cada turno (Check de
+  sintaxis, auto-corrección, auto-push en modo SAP); los botones (popup Sync con Deploy y
+  descarga, Git, Versiones, Archivos, Tareas); los modos (Chat, Architect, Functional, REPO/SAP,
+  Web) y lo que ABIX NO hace (para indicar SAP GUI sin dudar). Se usa cuando el usuario pregunta
+  cómo hacer algo en ABIX, antes de sugerir un comando o un botón, o antes de pedirle al usuario
+  un paso manual en SAP GUI. No es para escribir ABAP (sap-abap) ni para las tools MCP
+  (sap-mcp-tools).
 ---
 
 # ABIX Studio — lo que la app hace por ti
@@ -58,4 +59,4 @@ Functional (`especificacion-funcional.md`) → `/convertir` si hay Word/PDF/Exce
 (`fuente-de-verdad.md`) → `/pipeline` → **Ejecutar Pipeline ▶** (el Check de sintaxis corre solo)
 → popup Sync **🚀 Deploy** → `/validar` → `/atc` → `/documentar` o `/etecnica`.
 Diagnóstico: `/debug dump`, `/trace`, `/debug vivo`, `/debug <objetivo>`. Formularios y reglas:
-`/adobeform`, `/brf`.
+`/adobeform`, `/brf`. Cumplimiento legal (SAP DRC, solo lectura): `/drc`.

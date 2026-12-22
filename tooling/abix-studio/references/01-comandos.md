@@ -117,10 +117,31 @@ Todos los carriles requieren SAP conectado.
 - `crear` y `excel` funcionan sin SAP; el resto lo requiere.
 - ⚠️ En tablas de decisión *multiple match* (OPD) no gana la primera fila.
 
+## /drc
+SAP DRC (reportes estatutarios del framework SRF, eDocument). **Solo lectura**, cualquier S/4HANA, incluido
+productivo. `/drc` o `/drc ayuda` = ayuda. Requiere SAP conectado y workspace activo. ABIX lee por SQL, el
+modelo interpreta y **ABIX guarda el informe** en `src/{ws}/_drc/` (respuesta + anexo con los datos leídos):
+- `estado [país|reporte|entidad] [desde AAAA-MM-DD]`: ejecuciones por reporte y estado, las que tienen
+  problema, resumen de eDocuments → `_drc/estado-{fecha}[-alcance].md`.
+- `diagnosticar <reporte> [ejecución]`: sin número, la última con problema; log con textos (los hitos que SAP
+  marca como error vienen señalados como informativos), parámetros, definición, customizing DIAN si es
+  `CO_*` → `_drc/diagnostico-{reporte}-{ejecución}.md`.
+- `reporte <ID> [pregunta]`: consultas CDS, documentos, esquema y mapeo; el modelo lee las CDS para rastrear
+  un campo → `_drc/reporte-{id}.md`.
+- `config [sociedad]`: entidades de reporting, activación de eDocument; Colombia: resoluciones DIAN (vencidas
+  o por vencer), rangos, contingencia, `DIAN_C_FORMATS` → `_drc/config-{fecha}[-sociedad].md`.
+- `badi <BAdI> [país] <necesidad>` (solo BAdIs `EDOC*`/`EDOCUMENT*`/`SRF*`): ABIX lee la interfaz real, filtros e
+  implementaciones; el modelo escribe la clase en el repo; un gate por código revisa que implemente la interfaz
+  exacta → `_drc/se19-{badi}[-país].md`. El usuario despliega la clase con **🚀 Deploy** y crea la implementación
+  en **SE19** (ABIX no crea ENHO).
+- `estado` y `config` se pueden programar como paso de una **Tarea** (monitor de cumplimiento).
+- No escribe en SAP (`badi` solo escribe la clase en el repo); no cambia definiciones de reportes (apps Fiori de
+  DRC) ni crea implementaciones de BAdI (SE19). Detalle técnico: skill `sap-drc`.
+
 ## Prompts que manda la app
 Estos mensajes los envía ABIX como si fueran del usuario; no los escribió la persona:
 `[MODO EJECUCIÓN ACTIVADO …]` (Architect → **Ejecutar Plan ▶**, pasa a modo Chat),
 `[MODO EJECUCION DE PIPELINE …]`, `[MODO ANÁLISIS DE TRACE …]`, los de revisión tras Ejecutar en
 SAP / Pre-validar / Desplegar / Simular / Proponer corrección, los turnos de corrección del Check de
-sintaxis, y las Tareas programadas (que lanzan `/analisis`, `/pipeline`, `/validar`, `/trace`).
+sintaxis, y las Tareas programadas (que lanzan `/analisis`, `/pipeline`, `/validar`, `/trace`, `/drc`).
 Los accesos rápidos del Dashboard y del chat solo cargan un texto en el cuadro de entrada.

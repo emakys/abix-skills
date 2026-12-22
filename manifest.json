@@ -1,6 +1,6 @@
 {
-  "version": "2.10.0",
-  "updated": "2026-12-16",
+  "version": "2.11.0",
+  "updated": "2026-12-22",
   "repo": "abix-skills",
   "skills": [
     {
@@ -381,7 +381,7 @@
       "id": "abix-studio",
       "name": "abix-studio",
       "description": "ABIX Studio · Comandos · Botones · Modos · Lo que ABIX no hace",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "category": "tooling",
       "tier": "essential",
       "plan": "start",
@@ -419,6 +419,17 @@
       "tier": "essential",
       "plan": "personal+",
       "path": "tooling/sap-brfplus",
+      "color": "#2B7CD6"
+    },
+    {
+      "id": "sap-drc",
+      "name": "sap-drc",
+      "description": "SAP DRC · Document and Reporting Compliance · Reportes estatutarios SRF · eDocument · DIAN Colombia · Medios magnéticos · EDOC_ADAPTOR",
+      "version": "1.2.0",
+      "category": "tooling",
+      "tier": "essential",
+      "plan": "personal+",
+      "path": "tooling/sap-drc",
       "color": "#2B7CD6"
     },
     {

@@ -7,7 +7,7 @@ Este repositorio reúne skills de tres orígenes. Cada skill de terceros lleva s
 |---|---|---|---|
 | [secondsky/sap-skills](https://github.com/secondsky/sap-skills) (Eduard Jiglau, sap-ai-skills.com) | GPL-3.0 | 32: todas las de `core/`, `btp/`, `ui/`, `data/`, y `tooling/sap-api-style`, `tooling/sap-hana-cli` | Texto de la licencia junto a la skill, autoría original intacta, cambios marcados y distribuidos también bajo GPL-3.0 |
 | [likweitan/abap-skills](https://github.com/likweitan/abap-skills) (Lik Wei) | MIT | 4: `tooling/sap-abap-cloud`, `tooling/sap-abap-cloud-migration`, `tooling/sap-atc-cloudification`, `tooling/sap-badi-enhancement` | Aviso de copyright y de permiso junto a la skill |
-| ABIX Studio | Propia (no GPL) | 19: todas las de `functional/`, y `tooling/abix-studio`, `tooling/sap-adobe-forms`, `tooling/sap-brfplus`, `tooling/sap-clean-core`, `tooling/sap-mcp-tools` | — |
+| ABIX Studio | Propia (no GPL) | 20: todas las de `functional/`, y `tooling/abix-studio`, `tooling/sap-adobe-forms`, `tooling/sap-brfplus`, `tooling/sap-clean-core`, `tooling/sap-drc`, `tooling/sap-mcp-tools` | — |
 
 ## Cambios de ABIX sobre las skills GPL-3.0
 
